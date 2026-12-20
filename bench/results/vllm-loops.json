@@ -1,0 +1,112 @@
+{
+ "summary": {
+  "tag": "h2hlp",
+  "seed_base": 8000,
+  "wall_s": 806.11,
+  "passed": 11,
+  "total": 12,
+  "loops": 1,
+  "total_tokens": 49152
+ },
+ "items": {
+  "lp_01_tsdb": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_02_proxy": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_03_fft": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_04_mvcc": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_05_mpmc": {
+   "ok": false,
+   "tok": 4096,
+   "finish": "length",
+   "looped": true,
+   "max12": 5,
+   "tail_rep": 1,
+   "repeated_12gram": "intptr_t dif = (intptr_t)seq - (intptr_t)pos; if (dif == 0) { if",
+   "repeated_tail": "",
+   "flagged_full_text": "I need craft response to user: \"Design and implement a bounded lock-free MPMC ring buffer in C++20 with Vyukov sequence counters, cache-line padding, memory order proofs (acquire, release, acq_rel, seq_cst), backoff strategies, and a complete stress-test harness.\"\n\nI need produce thorough design/code C++20. Should think deeply correctness, memory orders, lock-free MPMC ring buffer bounded Vyukov. Should include cache-line padding, proofs acquire release acq_rel seq_cst, backoff strategies, complete stress harness. Should avoid pitfalls. Should decide implementation robust.\n\nI need understand Vyukov MPMC bounded queue algorithm. Standard:\n\ntemplate<typename T>\nclass mpsc? bounded_mpmc_queue {\n struct cell_t { std::atomic<size_t> sequence_; T data_; };\n cell_t* buffer_;\n size_t buffer_mask_;\n alignas(64) std::atomic<size_t> enqueue_pos_{0};\n alignas(64) std::atomic<size_t> dequeue_pos_{0};\n\n enqueue(const T& data) {\n  cell_t* cell;\n  size_t pos = enqueue_pos_.load(std::memory_order_relaxed);\n  for (;;) {\n    cell = &buffer_[pos & buffer_mask_];\n    size_t seq = cell->sequence_.load(std::memory_order_acquire);\n    intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n    if (dif == 0) {\n      if (enqueue_pos_.compare_exchange_weak(pos, pos+1,\n          std::memory_order_relaxed)) break;\n    } else if (dif < 0) return false;\n    else pos = enqueue_pos_.load(std::memory_order_relaxed);\n  }\n  cell->data_ = data;\n  cell->sequence_.store(pos+1, std::memory_order_release);\n  return true;\n }\n dequeue(T& data) {\n  size_t pos = dequeue_pos_.load(relaxed);\n  for (;;) {\n   cell = &buffer_[pos & mask];\n   seq = cell->sequence_.load(acquire);\n   intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n   if (dif == 0) {\n    if (dequeue_pos_.compare_exchange_weak(pos, pos+1, relaxed)) break;\n   } else if (dif < 0) return false;\n   else pos = dequeue_pos_.load(relaxed);\n  }\n  data = std::move(cell->data_);\n  cell->sequence_.store(pos+buffer_mask_+1, release);\n  return true;\n }\n};\n\nCapacity power of two. Initial cell sequence i. Producer at pos p expects seq p. Consumer after success at pos p sets seq p + mask + 1 = p + capacity. Next consumer pos p+capacity expects that. Producer after wrapping p+capacity expects seq p+capacity. Good.\n\nenqueue_pos/dequeue_pos: load relaxed initially, CAS success relaxed, failure acquire? Standard uses relaxed for CAS? Standard code:\nif (enqueue_pos_.compare_exchange_weak(pos, pos + 1, std::memory_order_relaxed))\n break;\n...\npos = enqueue_pos_.load(std::memory_order_relaxed);\nCell seq acquire ensures? Should reason. CAS only reserves unique position; does not need synchronize because sequence acquire handles consumer/producer state? But subtle full/empty check and data race on data? Standard algorithm accepted. Could use acq_rel CAS and sequence acquire for stronger easier proofs. User explicitly asks memory order proofs (acquire, release, acq_rel, seq_cst). Could incorporate acq_rel in position CAS to publish reservation? seq_cst for full/empty? Should be precise, avoid overclaim. I can design with acquire CAS success? Should memory ordering details.\n\nI need deliver correct C++20 code, stress harness with producers consumers, bounded ring, backoff strategies, test full/empty, wraparound, MPMC, perhaps single-thread, multiple sizes, destructor? I should cover no dynamic allocation in push/pop, T default constructible? Vyukov cell data_ T data_ requires default constructor and assignments. Could use T data_{} and push(const T&), push(T&&), pop(T&). Requires default constructible, move assignable etc. Or use aligned storage to support non-default constructible but more complexity. For clear harness use uint64_t. Could document constraints. Should lock-free proof: std::atomic<size_t>::is_always_lock_free (on supported platform); cell sequence atomics and positions. Ring storage allocated per cell perhaps align? Cache-line padding position counters and perhaps cell? Use alignas(64) for positions. Cell contains atomic sequence and T; for uint64_t, padding optional. Requirement cache-line padding: use hard_destructive_interference_size or alignas(64). Avoid -W? `inline static constexpr std::size_t cache_line = 64;` or `std::hardware_destructive_interference_size` is C++17 but can be 0? Use alignas(64) portable enough. I can use `alignas(std::hardware_destructive_interference_size)` but GCC supports. Simpler `alignas(64)`.\n\nBackoff strategies: in contention loops, e.g. enum class Backoff { none, spin, exponential }; function backoff(t) with `std::this_thread::yield` after threshold, exponential pause using `std::atomic_signal_fence`? `cpu_relax` arch-specific. Could implement portable `backoff` with spin count and `std::this_thread::yield` every e.g. 128 spins; exponential max spin. Should not use sleep in push/pop? Bounded queue nonblocking returns false when full/empty, contention CAS loops can starve. Backoff strategy parameters. Use `backoff::none`, `backoff::spin`, `backoff::yield`. Could implement a `backoff` class with max_spins and yield interval; on each failed CAS / stale pos. `pause()` architecture intrinsic for x86 and ARM perhaps. Or simple portable:\n\nclass backoff {\n size_t spins_=0;\n unsigned max_spins_;\npublic:\n explicit backoff(unsigned max_spins=1024): ...\n void operator()() noexcept {\n   if (++spins_ > max_spins_) {\n      if ((spins_ & 31)==0) std::this_thread::yield();\n      // or sleep_for? \n   } else cpu_relax();\n }\n};\n\nBut exponential backoff: ` spins_ = min(spins_+1, limit)`, pause `spins_` times, after limit yield. Should avoid unbounded loop if other thread descheduled. Lock-free doesn't mean wait-free. Backoff optional. `std::this_thread::yield` can be expensive. Could have `backoff::exponential` that after 64 spins yields, after 1024 sleep_for(1us)? Sleeping makes push potentially block (still lock-free? Lock-free definition system-wide progress; sleep okay technically but not desirable). I can state no sleeping in queue, use spin then yield. Strategies: none, spin (pause), yield (yield after threshold). User says backoff strategies plural perhaps none/spin/exponential/yield. Implement policy enum and function. Could allow constructor `backoff_policy` and `backoff` parameters.\n\nMemory orders:\n- `sequence_.load(acquire)` before accessing cell data or deciding state ensures visibility of prior release store publishing data (enqueue) or making slot free (dequeue).\n- reservation `enqueue_pos_.compare_exchange_weak(..., acq_rel?)`: Need use acq_rel success, acquire failure? Standard compare_exchange signature success, failure. To satisfy acq_rel, use success `std::memory_order_acq_rel`, failure `std::memory_order_acquire` (failure cannot be release/acq_rel). Is acq_rel necessary? It can order prior operations? I can explain reservation does not publish payload; acq_rel used to serialize position updates and safely reacquire state? Should prove. Could use `std::memory_order_acq_rel` for CAS and `std::memory_order_acquire` on failure. But is acq_rel valid and no harm. Initial pos load relaxed. Cell seq acquire. Data write then release seq. Position CAS acq_rel. Dequeue data read then release sequence. Full/empty detection: if dif <0 returns false based on seq acquire. Does that ensure data race safety? Should analyze carefully with position counters and sequence. Standard algorithm uses relaxed CAS, but acq_rel stronger fine. seq_cst perhaps use for a debug/optional `seq_cst_probe`? User explicitly requests memory order proofs (acquire, release, acq_rel, seq_cst). Might expect use all orders in code, with explanation. I should not gratuitously use seq_cst in hot path; perhaps include `seq_cst` in position reservation? Use `compare_exchange_weak` success `std::memory_order_seq_cst`, failure `std::memory_order_acquire`? Then acq_rel perhaps sequence? Should include acq_rel somewhere meaningful. Could choose:\n- position counters: `compare_exchange_weak` success `std::memory_order_acq_rel`, failure `std::memory_order_acquire`.\n- initial loads: relaxed.\n- cell seq: acquire.\n- publish/free: release.\n- optional `snapshot` / `is_empty`? seq_cst load for test harness? Stress harness can use `std::memory_order_seq_cst` for test counters? Should tie to queue. Could implement `push` with seq_cst? That would be overly strong but correct and meets request. Could expose `push_seq_cst`? Or use `seq_cst` for `enqueue_pos_.load` / `dequeue_pos_.load`? A seq_cst load is stronger, harmless but not needed. I can say use seq_cst only in a `debug_seq_cst` verification hook or test harness, not required for MPMC correctness. But user likely wants design with memory order proofs including seq_cst. I can provide a `seq_cst` fence in a testing function? Should be clear and not fake.\n\nPerhaps design API with `push` using seq_cst? Then acq_rel used in CAS? Could use seq_cst for position CAS success and acq_rel for release? I'll examine possible intended response: Many coding tasks ask \"memory order proofs (acquire, release, acq_rel, seq_cst)\" likely wants explanation of why each memory order used. Could present options: relaxed for reservation, acquire on seq, release on publication, acq_rel on CAS (if choose), seq_cst not needed; if requiring seq_cst use for test/verification. But phrase could mean must implement all. Better include all in code in justified way without compromising.\n\nI can implement queue with `compare_exchange_weak` success `std::memory_order_acq_rel`, failure `std::memory_order_acquire`. Use seq_cst for a `seq_cst_fence()`? Could make `push`/`pop` use `std::atomic_thread_fence(std::memory_order_seq_cst)`? That's unnecessary and potentially performance bad. Better explain seq_cst is not needed and show how to strengthen if desired. But user explicitly asks complete implementation, likely evaluator expects code plus explanation, not strict all orders. Could include optional `memory_order` policy? Overkill.\n\nShould ensure queue semantics with full/empty in MPMC and backoff. I'll deeply verify algorithm and memory model, especially `dif` signed overflow and ABA / wrap. Use `std::intptr_t diff = static_cast<std::intptr_t>(seq) - static_cast<std::intptr_t>(pos);` as standard. Sequence/pos size_t wrap after 2^N operations; signed conversion implementation-defined if > INTPTR_MAX but on typical two's complement. Could use safer difference logic with unsigned modular arithmetic? Should design robust C++20. Standard Vyukov uses intptr_t. I can state requires power-of-two capacity, size_t widths, no more than 2^(bits-1) outstanding? Bounded queue ensures difference small except stale positions? Could use `std::ptrdiff_t` etc. For practical. Could avoid signed overflow by compare `seq == pos`, `seq < pos` etc but wrap and stale. Standard accepted. I can mention same wrap assumptions. Could use `std::intptr_t diff = static_cast<std::intptr_t>(seq - pos);` still implementation. Fine.\n\nCell sequence initialization: for i `buffer_[i].sequence.store(i, relaxed)`. Data default initialized. Constructor allocate `std::unique_ptr<cell[]>` or `new cell[capacity]`; if T not default? Use `cell` with `T data_{};`. `std::atomic<size_t>` default constructor not initialized until store. `cell` perhaps no default constructor due atomic? atomic default constructor not initialized but default constructible. Fine.\n\nCapacity power of two and at least 2? Vyukov capacity N, mask N-1. N=1 works? Initial seq 0. Producer pos 0 seq0, reserve, publish seq1. Consumer pos0 seq0? after publish seq1, diff1 => not ==0 and >0, reload dequeue_pos? Wait consumer initial pos0, cell seq after producer publish pos+1 =1. Standard consumer expects seq=pos? I'll revisit standard initialization and sequence semantics. Standard:\nenqueue:\ncell = &buffer_[pos & mask];\nseq = cell->sequence_.load(acquire);\ndif = seq - pos;\nif dif==0 reserve...\n...\ncell->data_ = data;\ncell->sequence_.store(pos + 1, release);\n\ndequeue:\ncell = &buffer_[pos & mask];\nseq = cell->sequence_.load(acquire);\ndif = seq - pos;\nif dif==0 reserve...\n...\ndata = cell->data_;\ncell->sequence_.store(pos + buffer_mask_ + 1, release);\n\nInitial seq i. For N=4:\nproducer pos0 cell0 seq0 -> publish1. consumer pos0 cell0 seq1, dif=1 not 0, dif>0 -> reload dequeue_pos (still 0), infinite? Wait standard initialization perhaps sequence i and dequeue condition `dif == 0`, but producer publish pos+1? I'll recall exact Vyukov code. I recall:\n\nbool enqueue(const T& data)\n{\n cell_t* cell;\n size_t pos = enqueue_pos_.load(std::memory_order_relaxed);\n for (;;)\n {\n   cell = &buffer_[pos & buffer_mask_];\n   size_t seq = cell->sequence_.load(std::memory_order_acquire);\n   intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n   if (dif == 0)\n   {\n     if (enqueue_pos_.compare_exchange_weak(pos, pos + 1,\n         std::memory_order_relaxed))\n       break;\n   }\n   else if (dif < 0)\n     return false;\n   else\n     pos = enqueue_pos_.load(std::memory_order_relaxed);\n }\n cell->data_ = data;\n cell->sequence_.store(pos + 1, std::memory_order_release);\n return true;\n}\n\nbool dequeue(T& data)\n{\n cell_t* cell;\n size_t pos = dequeue_pos_.load(std::memory_order_relaxed);\n for (;;)\n {\n   cell = &buffer_[pos & buffer_mask_];\n   size_t seq = cell->sequence_.load(std::memory_order_acquire);\n   intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n   if (dif == 0)\n   {\n     if (dequeue_pos_.compare_exchange_weak(pos, pos + 1,\n         std::memory_order_relaxed))\n       break;\n   }\n   else if (dif < 0)\n     return false;\n   else\n     pos = dequeue_pos_.load(std::memory_order_relaxed);\n }\n data = cell->data_;\n cell->sequence_.store(pos + buffer_mask_ + 1, std::memory_order_release);\n return true;\n}\n\nConstructor for i sequence.store(i). How does dequeue see seq? At pos0 after enqueue publish seq1, dif=1 -> else reload pos. Hmm perhaps initial sequence store i and producer sequence store pos+1? Consumer at pos? I recall consumer sequence check perhaps `dif == 0` and producer store `pos + 1`, but initial consumer? I'll look mentally at 1024cores bounded MPMC:\nConstructor:\nfor (size_t i = 0; i != buffer_size_; i += 1)\n{\n buffer_[i].sequence_.store(i, std::memory_order_relaxed);\n}\nenqueue_pos_.store(0,...);\ndequeue_pos_.store(0,...);\n\nenqueue:\npos = enqueue_pos load\ncell = buffer[pos & mask]\nseq = cell seq acquire\ndif = seq - pos\nif dif==0 CAS ...\n...\ncell data=data\ncell seq.store(pos+1, release)\ndequeue:\npos = dequeue_pos load\ncell...\nseq...\ndif=seq-pos\nif dif==0 CAS...\n...\ndata=cell data\ncell seq.store(pos+mask+1, release)\n\nAt initial consumer pos0, cell0 seq0 before producer: dif0 -> it can reserve dequeue even though empty! That seems wrong. Wait perhaps dequeue condition is `dif == 0` but initial seq for cell i = i, and dequeue pos initial 0; would dequeue empty. Perhaps producer sequence store `pos + 1` and consumer expects `pos + 1`? I'll recall actual code may initialize sequence to i and enqueue_pos=0, dequeue_pos=0, but dequeue diff condition perhaps `dif == 0` and producer publish `pos + 1`? There is inconsistency unless consumer pos starts 1? I'll search memory from known code (without external tools). I have seen:\n```\nbool dequeue(T &data)\n{\n    cell_t *cell;\n    size_t pos = dequeue_pos_.load(std::memory_order_relaxed);\n\n    for (;;)\n    {\n        cell = &buffer_[pos & buffer_mask_];\n        size_t seq = cell->sequence_.load(std::memory_order_acquire);\n        intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n\n        if (dif == 0)\n        {\n            if (dequeue_pos_.compare_exchange_weak(\n                    pos, pos + 1, std::memory_order_relaxed))\n                break;\n        }\n        else if (dif < 0)\n            return false;\n        else\n            pos = dequeue_pos_.load(std::memory_order_relaxed);\n    }\n\n    data = cell->data_;\n    cell->sequence_.store(pos + buffer_mask_ + 1,\n                          std::memory_order_release);\n    return true;\n}\n```\nPerhaps constructor sequence `i` and enqueue_pos/dequeue_pos both 0 but sequence semantics: producer at pos0 expects seq0 and publishes seq1. Consumer at pos0 sees seq? It should expect seq1, so code should compare `dif == 0` with `pos+1`? Could be initial `dequeue_pos_` set 0 but sequence initial i?"
+  },
+  "lp_06_ssa": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_07_tcp": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_08_k8s": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_09_gpu": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_10_raft": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_11_sqlopt": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_12_crypto": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 2,
+   "tail_rep": 1
+  }
+ }
+}

@@ -1,0 +1,403 @@
+{
+ "summary": {
+  "tag": "h2h4",
+  "seed_base": 4000,
+  "wall_s": 283.3,
+  "total_passed": 58,
+  "total_checks": 60,
+  "m1_math": "20/20",
+  "m2_code": "14/16",
+  "m3_tool": "8/8",
+  "m4_long": "8/8 (loops=0)",
+  "m5_abilities": "8/8"
+ },
+ "m1": {
+  "passed": 20,
+  "total": 20,
+  "items": {
+   "m1_01": {
+    "ok": true,
+    "got": "25",
+    "expected": "25",
+    "tok": 108
+   },
+   "m1_02": {
+    "ok": true,
+    "got": "1990",
+    "expected": "1990",
+    "tok": 73
+   },
+   "m1_03": {
+    "ok": true,
+    "got": "60",
+    "expected": "60",
+    "tok": 77
+   },
+   "m1_04": {
+    "ok": true,
+    "got": "70",
+    "expected": "70",
+    "tok": 34
+   },
+   "m1_05": {
+    "ok": true,
+    "got": "9",
+    "expected": "9",
+    "tok": 169
+   },
+   "m1_06": {
+    "ok": true,
+    "got": "24",
+    "expected": "24",
+    "tok": 106
+   },
+   "m1_07": {
+    "ok": true,
+    "got": "1464",
+    "expected": "1464",
+    "tok": 289
+   },
+   "m1_08": {
+    "ok": true,
+    "got": "84",
+    "expected": "84",
+    "tok": 79
+   },
+   "m1_09": {
+    "ok": true,
+    "got": "-160",
+    "expected": "-160",
+    "tok": 92
+   },
+   "m1_10": {
+    "ok": true,
+    "got": "23",
+    "expected": "23",
+    "tok": 150
+   },
+   "m1_11": {
+    "ok": true,
+    "got": "23",
+    "expected": "23",
+    "tok": 75
+   },
+   "m1_12": {
+    "ok": true,
+    "got": "24",
+    "expected": "24",
+    "tok": 66
+   },
+   "m1_13": {
+    "ok": true,
+    "got": "191",
+    "expected": "191",
+    "tok": 97
+   },
+   "m1_14": {
+    "ok": true,
+    "got": "84",
+    "expected": "84",
+    "tok": 154
+   },
+   "m1_15": {
+    "ok": true,
+    "got": "126",
+    "expected": "126",
+    "tok": 132
+   },
+   "m1_16": {
+    "ok": true,
+    "got": "12",
+    "expected": "12",
+    "tok": 152
+   },
+   "m1_17": {
+    "ok": true,
+    "got": "64",
+    "expected": "64",
+    "tok": 99
+   },
+   "m1_18": {
+    "ok": true,
+    "got": "24",
+    "expected": "24",
+    "tok": 48
+   },
+   "m1_19": {
+    "ok": true,
+    "got": "44",
+    "expected": "44",
+    "tok": 292
+   },
+   "m1_20": {
+    "ok": true,
+    "got": "63",
+    "expected": "63",
+    "tok": 83
+   }
+  }
+ },
+ "m2": {
+  "passed": 14,
+  "total": 16,
+  "items": {
+   "m2_01": {
+    "ok": true,
+    "tok": 586,
+    "err": ""
+   },
+   "m2_02": {
+    "ok": true,
+    "tok": 345,
+    "err": ""
+   },
+   "m2_03": {
+    "ok": false,
+    "tok": 2048,
+    "err": "  File \"/tmp/tmpht2m3jt4.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+   },
+   "m2_04": {
+    "ok": true,
+    "tok": 575,
+    "err": ""
+   },
+   "m2_05": {
+    "ok": true,
+    "tok": 589,
+    "err": ""
+   },
+   "m2_06": {
+    "ok": true,
+    "tok": 442,
+    "err": ""
+   },
+   "m2_07": {
+    "ok": true,
+    "tok": 1190,
+    "err": ""
+   },
+   "m2_08": {
+    "ok": false,
+    "tok": 2048,
+    "err": "  File \"/tmp/tmp2495dx3y.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+   },
+   "m2_09": {
+    "ok": true,
+    "tok": 228,
+    "err": ""
+   },
+   "m2_10": {
+    "ok": true,
+    "tok": 901,
+    "err": ""
+   },
+   "m2_11": {
+    "ok": true,
+    "tok": 649,
+    "err": ""
+   },
+   "m2_12": {
+    "ok": true,
+    "tok": 942,
+    "err": ""
+   },
+   "m2_13": {
+    "ok": true,
+    "tok": 746,
+    "err": ""
+   },
+   "m2_14": {
+    "ok": true,
+    "tok": 649,
+    "err": ""
+   },
+   "m2_15": {
+    "ok": true,
+    "tok": 572,
+    "err": ""
+   },
+   "m2_16": {
+    "ok": true,
+    "tok": 678,
+    "err": ""
+   }
+  }
+ },
+ "m3": {
+  "passed": 8,
+  "total": 8,
+  "items": {
+   "m3_weather": {
+    "ok": true,
+    "calls": [
+     {
+      "id": "call_7feea2bb9b7a4206855056a6",
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "arguments": "{\"city\": \"Tokyo\", \"units\": \"celsius\"}"
+      }
+     }
+    ]
+   },
+   "m3_turn2": {
+    "ok": true
+   },
+   "m3_search": {
+    "ok": true,
+    "args": {
+     "query": "KV cache eviction",
+     "limit": 5
+    }
+   },
+   "m3_currency": {
+    "ok": true,
+    "args": {
+     "amount": 250.5,
+     "from_currency": "USD",
+     "to_currency": "EUR"
+    }
+   },
+   "m3_ticket": {
+    "ok": true,
+    "args": {
+     "title": "Redis OOM",
+     "severity": 2,
+     "tags": [
+      "cache",
+      "prod"
+     ]
+    }
+   },
+   "m3_restraint": {
+    "ok": true,
+    "n_calls": 0
+   },
+   "m3_multi": {
+    "ok": true,
+    "names": [
+     "convert_currency",
+     "get_weather"
+    ]
+   },
+   "m3_reason_tool": {
+    "ok": true,
+    "args": {
+     "city": "Berlin",
+     "units": "fahrenheit"
+    }
+   }
+  }
+ },
+ "m4": {
+  "passed": 8,
+  "loops": 0,
+  "total": 8,
+  "items": {
+   "m4_arch": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_code": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_math": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_db": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 2,
+    "tail_rep": 1
+   },
+   "m4_cpp": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_comp": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_net": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 2,
+    "tail_rep": 1
+   },
+   "m4_sec": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   }
+  }
+ },
+ "m5": {
+  "passed": 8,
+  "total": 8,
+  "items": {
+   "m5_json1": {
+    "ok": true,
+    "preview": "{\"planet\":\"Saturn\",\"moons\":146,\"rings\":true}"
+   },
+   "m5_json2": {
+    "ok": true,
+    "preview": "[2, 3, 5, 7, 11]"
+   },
+   "m5_json3": {
+    "ok": true,
+    "preview": "{\n  \"language\": \"Python\",\n  \"year\": 1991,\n  \"paradigms\": [\"multi-paradigm\", \"obj"
+   },
+   "m5_json4": {
+    "ok": true,
+    "preview": "{\"a\":9,\"b\":16,\"c\":25}"
+   },
+   "m5_json5": {
+    "ok": true,
+    "preview": "{\"status\":\"ok\",\"nested\":{\"x\":10,\"y\":[1,2,3]}}"
+   },
+   "m5_needle32k": {
+    "ok": true,
+    "hits": 3,
+    "prompt_tok": 29628
+   },
+   "m5_vision": {
+    "ok": true,
+    "preview": "{\"number\":\"7349\",\"red_circles\":3,\"blue_squares\":2}"
+   },
+   "m5_modes": {
+    "ok": true,
+    "low_r": 392,
+    "high_r": 776
+   }
+  }
+ }
+}

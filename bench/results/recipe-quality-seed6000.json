@@ -1,0 +1,406 @@
+{
+ "summary": {
+  "tag": "h2h6",
+  "seed_base": 6000,
+  "wall_s": 282.38,
+  "total_passed": 58,
+  "total_checks": 60,
+  "m1_math": "20/20",
+  "m2_code": "16/16",
+  "m3_tool": "8/8",
+  "m4_long": "7/8 (loops=1)",
+  "m5_abilities": "7/8"
+ },
+ "m1": {
+  "passed": 20,
+  "total": 20,
+  "items": {
+   "m1_01": {
+    "ok": true,
+    "got": "25",
+    "expected": "25",
+    "tok": 165
+   },
+   "m1_02": {
+    "ok": true,
+    "got": "1990",
+    "expected": "1990",
+    "tok": 79
+   },
+   "m1_03": {
+    "ok": true,
+    "got": "60",
+    "expected": "60",
+    "tok": 71
+   },
+   "m1_04": {
+    "ok": true,
+    "got": "70",
+    "expected": "70",
+    "tok": 84
+   },
+   "m1_05": {
+    "ok": true,
+    "got": "9",
+    "expected": "9",
+    "tok": 222
+   },
+   "m1_06": {
+    "ok": true,
+    "got": "24",
+    "expected": "24",
+    "tok": 86
+   },
+   "m1_07": {
+    "ok": true,
+    "got": "1464",
+    "expected": "1464",
+    "tok": 517
+   },
+   "m1_08": {
+    "ok": true,
+    "got": "84",
+    "expected": "84",
+    "tok": 65
+   },
+   "m1_09": {
+    "ok": true,
+    "got": "-160",
+    "expected": "-160",
+    "tok": 212
+   },
+   "m1_10": {
+    "ok": true,
+    "got": "23",
+    "expected": "23",
+    "tok": 166
+   },
+   "m1_11": {
+    "ok": true,
+    "got": "23",
+    "expected": "23",
+    "tok": 55
+   },
+   "m1_12": {
+    "ok": true,
+    "got": "24",
+    "expected": "24",
+    "tok": 53
+   },
+   "m1_13": {
+    "ok": true,
+    "got": "191",
+    "expected": "191",
+    "tok": 177
+   },
+   "m1_14": {
+    "ok": true,
+    "got": "84",
+    "expected": "84",
+    "tok": 62
+   },
+   "m1_15": {
+    "ok": true,
+    "got": "126",
+    "expected": "126",
+    "tok": 120
+   },
+   "m1_16": {
+    "ok": true,
+    "got": "12",
+    "expected": "12",
+    "tok": 149
+   },
+   "m1_17": {
+    "ok": true,
+    "got": "64",
+    "expected": "64",
+    "tok": 117
+   },
+   "m1_18": {
+    "ok": true,
+    "got": "24",
+    "expected": "24",
+    "tok": 71
+   },
+   "m1_19": {
+    "ok": true,
+    "got": "44",
+    "expected": "44",
+    "tok": 314
+   },
+   "m1_20": {
+    "ok": true,
+    "got": "63",
+    "expected": "63",
+    "tok": 52
+   }
+  }
+ },
+ "m2": {
+  "passed": 16,
+  "total": 16,
+  "items": {
+   "m2_01": {
+    "ok": true,
+    "tok": 808,
+    "err": ""
+   },
+   "m2_02": {
+    "ok": true,
+    "tok": 340,
+    "err": ""
+   },
+   "m2_03": {
+    "ok": true,
+    "tok": 1287,
+    "err": ""
+   },
+   "m2_04": {
+    "ok": true,
+    "tok": 526,
+    "err": ""
+   },
+   "m2_05": {
+    "ok": true,
+    "tok": 496,
+    "err": ""
+   },
+   "m2_06": {
+    "ok": true,
+    "tok": 572,
+    "err": ""
+   },
+   "m2_07": {
+    "ok": true,
+    "tok": 811,
+    "err": ""
+   },
+   "m2_08": {
+    "ok": true,
+    "tok": 1876,
+    "err": ""
+   },
+   "m2_09": {
+    "ok": true,
+    "tok": 226,
+    "err": ""
+   },
+   "m2_10": {
+    "ok": true,
+    "tok": 658,
+    "err": ""
+   },
+   "m2_11": {
+    "ok": true,
+    "tok": 1032,
+    "err": ""
+   },
+   "m2_12": {
+    "ok": true,
+    "tok": 1308,
+    "err": ""
+   },
+   "m2_13": {
+    "ok": true,
+    "tok": 375,
+    "err": ""
+   },
+   "m2_14": {
+    "ok": true,
+    "tok": 743,
+    "err": ""
+   },
+   "m2_15": {
+    "ok": true,
+    "tok": 658,
+    "err": ""
+   },
+   "m2_16": {
+    "ok": true,
+    "tok": 720,
+    "err": ""
+   }
+  }
+ },
+ "m3": {
+  "passed": 8,
+  "total": 8,
+  "items": {
+   "m3_weather": {
+    "ok": true,
+    "calls": [
+     {
+      "id": "call_c471d85666ff43319f46c475",
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "arguments": "{\"city\": \"Tokyo\", \"units\": \"celsius\"}"
+      }
+     }
+    ]
+   },
+   "m3_turn2": {
+    "ok": true
+   },
+   "m3_search": {
+    "ok": true,
+    "args": {
+     "query": "KV cache eviction",
+     "limit": 5
+    }
+   },
+   "m3_currency": {
+    "ok": true,
+    "args": {
+     "amount": 250.5,
+     "from_currency": "USD",
+     "to_currency": "EUR"
+    }
+   },
+   "m3_ticket": {
+    "ok": true,
+    "args": {
+     "severity": 2,
+     "tags": [
+      "cache",
+      "prod"
+     ],
+     "title": "Redis OOM"
+    }
+   },
+   "m3_restraint": {
+    "ok": true,
+    "n_calls": 0
+   },
+   "m3_multi": {
+    "ok": true,
+    "names": [
+     "convert_currency",
+     "get_weather"
+    ]
+   },
+   "m3_reason_tool": {
+    "ok": true,
+    "args": {
+     "city": "Berlin",
+     "units": "fahrenheit"
+    }
+   }
+  }
+ },
+ "m4": {
+  "passed": 7,
+  "loops": 1,
+  "total": 8,
+  "items": {
+   "m4_arch": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_code": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_math": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_db": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_cpp": {
+    "ok": false,
+    "tok": 2048,
+    "finish": "length",
+    "looped": true,
+    "max12": 4,
+    "tail_rep": 1,
+    "repeated_12gram": "size_t seq = cell->sequence.load(memory_order_acquire); intptr_t dif = (intptr_t)seq - (intptr_t)pos; if (dif",
+    "repeated_tail": "",
+    "flagged_full_text": "I need respond to user asking to design and write lock-free bounded MPMC ring buffer in modern C++20. Explain memory orderings acquire release acq_rel, ABA prevention, false sharing mitigation, wrap-around safety. Should provide robust code compileable and explanation. Should think carefully about design options.\n\nI need design lock-free bounded MPMC ring buffer. Options:\n1. Dmitry Vyukov MPMC bounded queue using per-cell sequence numbers, enqueue/dequeue positions atomic size_t, cells with data and sequence. Classic algorithm. Supports multiple producers/consumers, bounded capacity, lock-free (actually not wait-free; individual operation may loop). ABA prevention via sequence numbers and monotonic positions. Wrap-around safety needs handle size_t overflow and sequence comparison. Classic code uses size_t pos and seq diff with intptr_t. At wrap of size_t, sequence diff works if sequence values differ by at most ... Should analyze thoroughly. Provide modern C++20 code, alignment, vector issues, initialization, destructor, move etc.\n\nCould also use atomic<position> head/tail with packed sequence in 128-bit? Not portable. Vyukov sequence per slot is elegant and standard. Should explain memory orders: enqueue_pos fetch_add(relaxed) reserves position; cell seq acquire? I'll recall exact algorithm and memory ordering.\n\nVyukov implementation:\nstruct cell_t {\n atomic<size_t> sequence;\n void* data;\n};\ninit:\nfor i: cells[i].sequence.store(i, memory_order_relaxed);\nenqueue:\ncell_t* cell;\nsize_t pos = enqueue_pos.load(memory_order_relaxed);\nfor (;;) {\n cell = &buffer[pos & mask];\n size_t seq = cell->sequence.load(memory_order_acquire);\n intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n if (dif == 0) {\n   if (enqueue_pos.compare_exchange_weak(pos, pos+1,\n       memory_order_relaxed)) break;\n } else if (dif < 0) return false;\n else pos = enqueue_pos.load(memory_order_relaxed);\n}\ncell->data = data;\ncell->sequence.store(pos+1, memory_order_release);\nreturn true;\n\ndequeue:\npos = dequeue_pos.load(relaxed);\nfor:\n cell = &buffer[pos & mask];\n seq = cell->sequence.load(acquire);\n dif = (intptr_t)seq - (intptr_t)pos;\n if dif==0:\n   if dequeue_pos.CAS_weak(pos,pos+1, relaxed) break;\nelif dif<0 return false;\n else pos=dequeue_pos.load(relaxed);\ndata = cell->data;\ncell->sequence.store(pos+mask+1, release);\nreturn data.\n\nCapacity must be power of 2 in classic for mask. Can generalize modulo with % capacity, avoiding power-of-two restriction. User says ring buffer bounded; no need power of two. Use pos % capacity. More expensive but correct. Could support arbitrary capacity > 0 and sequence initial i. Wrap-around safety with unsigned arithmetic and modular sequence? Should examine.\n\nClassic uses intptr_t dif = (intptr_t)seq - (intptr_t)pos (signed subtraction of unsigned? In C++ code often `intptr_t dif = (intptr_t)seq - (intptr_t)pos;`). This relies on two's complement and no more than half range outstanding. At natural wrap of size_t, casting yields modular difference if difference small. But C++ conversion unsigned to signed when not representable implementation-defined pre C++20? C++20 maybe modulo? C++20? Should avoid UB and ensure correctness. I can implement sequence comparison using unsigned differences to avoid signed overflow and handle wrap.\n\nI need be precise. Positions and sequences monotonically increase modulo 2^N. For each slot cycle, expected sequence values:\n- Initially sequence = i (the position first claiming slot i).\n- Producer at pos p claims slot when seq == p. After writing, seq = p+1 (meaning next free position for that slot? Consumer expects p? I'll map).\nFor producer pos p, slot index p % N. Initially seq=i. p=i -> match. Producer writes, seq=p+1. Next cycle p=i+N, seq after previous = i+1. Consumer at pos i sees seq=i+1 = pos+1? Wait dequeue formula dif seq-pos: after producer seq=p+1, consumer pos=p -> dif=1 not 0? Hmm recall actual code maybe enqueue sequence store(pos+1), dequeue expects seq == pos+1? I'll recall exact Vyukov code:\nenqueue:\nseq = cell->sequence.load(acquire);\ndif = (intptr_t)seq - (intptr_t)pos;\nif (dif == 0) { CAS enqueue pos...}\nelse if (dif < 0) return false;\nelse pos = enqueue_pos.load(relaxed);\n...\ncell->data = data;\ncell->sequence.store(pos + 1, memory_order_release);\n\ndequeue:\npos = dequeue_pos.load(relaxed);\nfor:\n cell = buffer[pos & mask];\n seq= cell->sequence.load(acquire);\n dif = (intptr_t)seq - (intptr_t)pos;\n if (dif == 0) { CAS dequeue...}\n else if (dif < 0) return false;\n else pos = dequeue_pos.load(relaxed);\n...\ndata = cell->data;\ncell->sequence.store(pos + mask + 1, release);\n\nWait if producer store pos+1, consumer at pos sees seq=pos+1, dif=1, would not match. So perhaps producer stores pos+1 and consumer expects pos+1? I'll retrieve from memory exact code:\nbool enqueue(void const* data) {\n cell_t* cell;\n size_t pos = enqueue_pos_.load(memory_order_relaxed);\n for (;;) {\n  cell = &buffer_[pos & buffer_mask_];\n  size_t seq = cell->sequence.load(memory_order_acquire);\n  intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n  if (dif == 0) {\n   if (enqueue_pos_.compare_exchange_weak(pos, pos+1,\n       memory_order_relaxed))\n    break;\n  }\n  else if (dif < 0)\n   return false;\n  else\n   pos = enqueue_pos_.load(memory_order_relaxed);\n }\n cell->data = data;\n cell->sequence.store(pos+1, memory_order_release);\n return true;\n}\nbool dequeue(void** data) {\n cell_t* cell;\n size_t pos = dequeue_pos_.load(memory_order_relaxed);\n for (;;) {\n  cell = &buffer_[pos & buffer_mask_];\n  size_t seq = cell->sequence.load(memory_order_acquire);\n  intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n  if (dif == 0) {\n   if (dequeue_pos_.compare_exchange_weak(pos, pos+1,\n       memory_order_relaxed))\n    break;\n  }\n  else if (dif < 0)\n   return false;\n  else\n   pos = dequeue_pos_.load(memory_order_relaxed);\n }\n *data = cell->data;\n cell->sequence.store(pos + buffer_mask_ + 1, memory_order_release);\n return true;\n}\nHmm mismatch? I'll revisit sequence semantics perhaps enqueue cell seq initial i, producer CAS pos i, then stores i+1. Consumer pos? dequeue_pos initial 0. For pos 0, seq=1, dif=1. It would return? dif >0 -> pos=dequeue_pos.load (0), loop forever. So memory wrong. Perhaps enqueue store pos+1 and dequeue dif calculation seq - pos, but consumer expects seq == pos? Could initial seq = i+1? Init sequence.store(i, relaxed). Hmm.\n\nPerhaps actual enqueue sequence.store(pos+1) and dequeue sequence compare dif==0 where pos starts? Consumer pos = dequeue_pos load; after? Could dequeue stores pos+mask+1. For N=2 mask=1: initial seq [0,1]. Enq pos0 writes seq1. Deq pos0: seq? Perhaps dequeue compares `dif = (intptr_t)seq - (intptr_t)(pos + 1)`? I'll look up mentally from known code. I remember from 1024cores:\nbool dequeue(void** pdata)\n{\n cell_t* cell;\n size_t pos = dequeue_pos_.load(memory_order_relaxed);\n for (;;)\n {\n  cell = &buffer_[pos & buffer_mask_];\n  size_t seq = cell->sequence.load(memory_order_acquire);\n  intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n  if (dif == 0)\n  {\n   if (dequeue_pos_.compare_exchange_weak(pos, pos+1,\n       memory_order_relaxed))\n    break;\n  }\n  else if (dif < 0)\n   return false;\n  else\n   pos = dequeue_pos_.load(memory_order_relaxed);\n }\n *pdata = cell->data;\n cell->sequence.store(pos + buffer_mask_ + 1, memory_order_release);\n return true;\n}\nEnqueue perhaps cell->sequence.store(pos+1? Then inconsistent. Could be enqueue stores pos+1 and dequeue initial pos? Wait perhaps enqueue sequence store pos+1 and dequeue dif = seq - pos, but consumer pos loaded is dequeue_pos and initial `dequeue_pos_` 0. Something off. Could be enqueue stores `pos + 1` and dequeue CAS at `"
+   },
+   "m4_comp": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_net": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_sec": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   }
+  }
+ },
+ "m5": {
+  "passed": 7,
+  "total": 8,
+  "items": {
+   "m5_json1": {
+    "ok": false,
+    "preview": ""
+   },
+   "m5_json2": {
+    "ok": true,
+    "preview": "[2, 3, 5, 7, 11]"
+   },
+   "m5_json3": {
+    "ok": true,
+    "preview": "{\"language\":\"Python\",\"year\":1991,\"paradigms\":[\"object-oriented\",\"imperative\",\"fu"
+   },
+   "m5_json4": {
+    "ok": true,
+    "preview": "{\"a\":9,\"b\":16,\"c\":25}"
+   },
+   "m5_json5": {
+    "ok": true,
+    "preview": "{\"status\":\"ok\",\"nested\":{\"x\":10,\"y\":[1,2,3]}}"
+   },
+   "m5_needle32k": {
+    "ok": true,
+    "hits": 3,
+    "prompt_tok": 29628
+   },
+   "m5_vision": {
+    "ok": true,
+    "preview": "{\"number\":\"7349\",\"red_circles\":3,\"blue_squares\":2}"
+   },
+   "m5_modes": {
+    "ok": true,
+    "low_r": 679,
+    "high_r": 979
+   }
+  }
+ }
+}

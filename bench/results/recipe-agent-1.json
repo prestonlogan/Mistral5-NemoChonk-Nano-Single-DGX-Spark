@@ -1,0 +1,280 @@
+{
+ "benchmark": "nemochonk_agent_v1",
+ "timestamp_utc": "2026-12-20T07:22:26Z",
+ "url": "http://127.0.0.1:8000",
+ "model": "NemoChonk-Nano-95B",
+ "reps": 2,
+ "mem_available_gib": {
+  "start": 14.03,
+  "end": 14.1
+ },
+ "summary": {
+  "median_tok_s": 72.12,
+  "mean_tok_s": 72.12,
+  "stdev_tok_s": 3.06,
+  "turn2_median_tok_s": 71.6,
+  "median_turn2_ttft_s": 0.2469,
+  "tool_call_rate": "8/8",
+  "degenerated_trajectories": 0,
+  "total_output_tokens": 2748
+ },
+ "trajectories": [
+  {
+   "scenario": "agent_retry_bug",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 242,
+   "weighted_decode_tok_s": 73.64,
+   "turn1": {
+    "decode_tok_s": 72.39,
+    "ttft_s": 0.302,
+    "prompt_tokens": 542,
+    "cached_tokens": 0,
+    "completion_tokens": 116,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file",
+     "search_code"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 74.82,
+    "ttft_s": 0.2592,
+    "prompt_tokens": 815,
+    "cached_tokens": 512,
+    "completion_tokens": 126,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "search_code",
+     "list_files"
+    ]
+   },
+   "rep": 0
+  },
+  {
+   "scenario": "agent_kv_allocator",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 193,
+   "weighted_decode_tok_s": 70.48,
+   "turn1": {
+    "decode_tok_s": 70.78,
+    "ttft_s": 0.2776,
+    "prompt_tokens": 532,
+    "cached_tokens": 64,
+    "completion_tokens": 56,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 70.35,
+    "ttft_s": 0.25,
+    "prompt_tokens": 783,
+    "cached_tokens": 512,
+    "completion_tokens": 137,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "list_files",
+     "search_code"
+    ]
+   },
+   "rep": 0
+  },
+  {
+   "scenario": "agent_sql_migration",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 256,
+   "weighted_decode_tok_s": 70.79,
+   "turn1": {
+    "decode_tok_s": 88.59,
+    "ttft_s": 0.2262,
+    "prompt_tokens": 533,
+    "cached_tokens": 448,
+    "completion_tokens": 74,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "list_files"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 65.48,
+    "ttft_s": 0.2438,
+    "prompt_tokens": 633,
+    "cached_tokens": 512,
+    "completion_tokens": 182,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file",
+     "read_file",
+     "read_file"
+    ]
+   },
+   "rep": 0
+  },
+  {
+   "scenario": "agent_cuda_align",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 262,
+   "weighted_decode_tok_s": 72.55,
+   "turn1": {
+    "decode_tok_s": 71.73,
+    "ttft_s": 0.2323,
+    "prompt_tokens": 536,
+    "cached_tokens": 448,
+    "completion_tokens": 70,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "search_code"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 72.86,
+    "ttft_s": 0.2966,
+    "prompt_tokens": 701,
+    "cached_tokens": 512,
+    "completion_tokens": 192,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file",
+     "read_file",
+     "list_files",
+     "search_code"
+    ]
+   },
+   "rep": 0
+  },
+  {
+   "scenario": "agent_retry_bug",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 700,
+   "weighted_decode_tok_s": 66.45,
+   "turn1": {
+    "decode_tok_s": 74.05,
+    "ttft_s": 0.1314,
+    "prompt_tokens": 542,
+    "cached_tokens": 512,
+    "completion_tokens": 108,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file",
+     "search_code"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 65.24,
+    "ttft_s": 0.1528,
+    "prompt_tokens": 815,
+    "cached_tokens": 768,
+    "completion_tokens": 592,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "search_code",
+     "list_files"
+    ]
+   },
+   "rep": 1
+  },
+  {
+   "scenario": "agent_kv_allocator",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 299,
+   "weighted_decode_tok_s": 74.89,
+   "turn1": {
+    "decode_tok_s": 75.23,
+    "ttft_s": 0.1168,
+    "prompt_tokens": 532,
+    "cached_tokens": 512,
+    "completion_tokens": 124,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 74.65,
+    "ttft_s": 0.2548,
+    "prompt_tokens": 788,
+    "cached_tokens": 512,
+    "completion_tokens": 175,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "list_files",
+     "list_files",
+     "search_code"
+    ]
+   },
+   "rep": 1
+  },
+  {
+   "scenario": "agent_sql_migration",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 421,
+   "weighted_decode_tok_s": 71.7,
+   "turn1": {
+    "decode_tok_s": 84.57,
+    "ttft_s": 0.118,
+    "prompt_tokens": 533,
+    "cached_tokens": 512,
+    "completion_tokens": 111,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "list_files"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 68.02,
+    "ttft_s": 0.162,
+    "prompt_tokens": 633,
+    "cached_tokens": 576,
+    "completion_tokens": 310,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file",
+     "read_file",
+     "read_file",
+     "search_code"
+    ]
+   },
+   "rep": 1
+  },
+  {
+   "scenario": "agent_cuda_align",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 375,
+   "weighted_decode_tok_s": 76.45,
+   "turn1": {
+    "decode_tok_s": 70.59,
+    "ttft_s": 0.1253,
+    "prompt_tokens": 536,
+    "cached_tokens": 512,
+    "completion_tokens": 82,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "search_code"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 78.25,
+    "ttft_s": 0.1687,
+    "prompt_tokens": 701,
+    "cached_tokens": 640,
+    "completion_tokens": 293,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file",
+     "read_file",
+     "list_files"
+    ]
+   },
+   "rep": 1
+  }
+ ]
+}

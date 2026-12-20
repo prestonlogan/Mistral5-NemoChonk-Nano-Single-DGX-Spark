@@ -1,0 +1,97 @@
+{
+ "bench": {
+  "c1_median_tps": 20.94,
+  "c1_min_tps": 17.66,
+  "c1_max_tps": 22.47,
+  "c1_median_ttft_ms": 452.36,
+  "c1_rows": [
+   {
+    "name": "chat_arch",
+    "effort": "high",
+    "prompt_tokens": 65,
+    "completion_tokens": 512,
+    "ttft_ms": 451.59,
+    "decode_tps": 19.99,
+    "wall_s": 26.018,
+    "finish_reason": "length",
+    "looped": false
+   },
+   {
+    "name": "reason_math",
+    "effort": "high",
+    "prompt_tokens": 75,
+    "completion_tokens": 512,
+    "ttft_ms": 483.29,
+    "decode_tps": 22.47,
+    "wall_s": 23.226,
+    "finish_reason": "length",
+    "looped": false
+   },
+   {
+    "name": "code_lru",
+    "effort": "high",
+    "prompt_tokens": 75,
+    "completion_tokens": 512,
+    "ttft_ms": 453.13,
+    "decode_tps": 20.81,
+    "wall_s": 25.014,
+    "finish_reason": "length",
+    "looped": false
+   },
+   {
+    "name": "code_sql",
+    "effort": "high",
+    "prompt_tokens": 71,
+    "completion_tokens": 512,
+    "ttft_ms": 453.33,
+    "decode_tps": 21.07,
+    "wall_s": 24.702,
+    "finish_reason": "length",
+    "looped": false
+   },
+   {
+    "name": "reason_sys",
+    "effort": "high",
+    "prompt_tokens": 65,
+    "completion_tokens": 512,
+    "ttft_ms": 436.71,
+    "decode_tps": 21.94,
+    "wall_s": 23.733,
+    "finish_reason": "length",
+    "looped": false
+   },
+   {
+    "name": "chat_debug",
+    "effort": "high",
+    "prompt_tokens": 67,
+    "completion_tokens": 512,
+    "ttft_ms": 438.46,
+    "decode_tps": 17.66,
+    "wall_s": 29.375,
+    "finish_reason": "length",
+    "looped": false
+   }
+  ],
+  "c4_agg_tps": 66.11,
+  "c4_wall_s": 23.235,
+  "c4_total_tokens": 1536,
+  "prefill_4k_cold": {
+   "prompt_tokens": 3463,
+   "ttft_ms": 1705.33,
+   "prefill_tps": 2030.7,
+   "cached_tokens": 0
+  },
+  "prefill_4k_warm": {
+   "prompt_tokens": 3462,
+   "ttft_ms": 634.98,
+   "prefill_tps": 5452.1,
+   "cached_tokens": 0
+  },
+  "prefill_32k_cold": {
+   "prompt_tokens": 27482,
+   "ttft_ms": 10962.9,
+   "prefill_tps": 2506.8,
+   "cached_tokens": 0
+  }
+ }
+}

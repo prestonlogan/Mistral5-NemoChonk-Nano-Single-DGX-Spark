@@ -1,0 +1,406 @@
+{
+ "summary": {
+  "tag": "v1r2",
+  "seed_base": 2000,
+  "wall_s": 310.86,
+  "total_passed": 55,
+  "total_checks": 60,
+  "m1_math": "20/20",
+  "m2_code": "13/16",
+  "m3_tool": "8/8",
+  "m4_long": "7/8 (loops=1)",
+  "m5_abilities": "7/8"
+ },
+ "m1": {
+  "passed": 20,
+  "total": 20,
+  "items": {
+   "m1_01": {
+    "ok": true,
+    "got": "25",
+    "expected": "25",
+    "tok": 93
+   },
+   "m1_02": {
+    "ok": true,
+    "got": "1990",
+    "expected": "1990",
+    "tok": 67
+   },
+   "m1_03": {
+    "ok": true,
+    "got": "60",
+    "expected": "60",
+    "tok": 100
+   },
+   "m1_04": {
+    "ok": true,
+    "got": "70",
+    "expected": "70",
+    "tok": 65
+   },
+   "m1_05": {
+    "ok": true,
+    "got": "9",
+    "expected": "9",
+    "tok": 190
+   },
+   "m1_06": {
+    "ok": true,
+    "got": "24",
+    "expected": "24",
+    "tok": 90
+   },
+   "m1_07": {
+    "ok": true,
+    "got": "1464",
+    "expected": "1464",
+    "tok": 795
+   },
+   "m1_08": {
+    "ok": true,
+    "got": "84",
+    "expected": "84",
+    "tok": 149
+   },
+   "m1_09": {
+    "ok": true,
+    "got": "-160",
+    "expected": "-160",
+    "tok": 66
+   },
+   "m1_10": {
+    "ok": true,
+    "got": "23",
+    "expected": "23",
+    "tok": 140
+   },
+   "m1_11": {
+    "ok": true,
+    "got": "23",
+    "expected": "23",
+    "tok": 74
+   },
+   "m1_12": {
+    "ok": true,
+    "got": "24",
+    "expected": "24",
+    "tok": 63
+   },
+   "m1_13": {
+    "ok": true,
+    "got": "191",
+    "expected": "191",
+    "tok": 431
+   },
+   "m1_14": {
+    "ok": true,
+    "got": "84",
+    "expected": "84",
+    "tok": 62
+   },
+   "m1_15": {
+    "ok": true,
+    "got": "126",
+    "expected": "126",
+    "tok": 131
+   },
+   "m1_16": {
+    "ok": true,
+    "got": "12",
+    "expected": "12",
+    "tok": 151
+   },
+   "m1_17": {
+    "ok": true,
+    "got": "64",
+    "expected": "64",
+    "tok": 101
+   },
+   "m1_18": {
+    "ok": true,
+    "got": "24",
+    "expected": "24",
+    "tok": 64
+   },
+   "m1_19": {
+    "ok": true,
+    "got": "44",
+    "expected": "44",
+    "tok": 85
+   },
+   "m1_20": {
+    "ok": true,
+    "got": "63",
+    "expected": "63",
+    "tok": 57
+   }
+  }
+ },
+ "m2": {
+  "passed": 13,
+  "total": 16,
+  "items": {
+   "m2_01": {
+    "ok": false,
+    "tok": 2048,
+    "err": "Traceback (most recent call last):\n  File \"/tmp/tmpp94p_fne.py\", line 3, in <module>\n    assert merge_intervals([]) == []\n           ^^^^^^^^^^^^^^^\nNameError: name 'merge_intervals' is not defined\n"
+   },
+   "m2_02": {
+    "ok": true,
+    "tok": 353,
+    "err": ""
+   },
+   "m2_03": {
+    "ok": false,
+    "tok": 2048,
+    "err": "  File \"/tmp/tmpqs2uebie.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+   },
+   "m2_04": {
+    "ok": true,
+    "tok": 1121,
+    "err": ""
+   },
+   "m2_05": {
+    "ok": true,
+    "tok": 396,
+    "err": ""
+   },
+   "m2_06": {
+    "ok": true,
+    "tok": 462,
+    "err": ""
+   },
+   "m2_07": {
+    "ok": true,
+    "tok": 1082,
+    "err": ""
+   },
+   "m2_08": {
+    "ok": false,
+    "tok": 2048,
+    "err": "raceback (most recent call last):\n  File \"/tmp/tmppdarke3s.py\", line 3, in <module>\n    assert median_sorted([1,3], [2]) == 2.0\n           ^^^^^^^^^^^^^\nNameError: name 'median_sorted' is not defined\n"
+   },
+   "m2_09": {
+    "ok": true,
+    "tok": 232,
+    "err": ""
+   },
+   "m2_10": {
+    "ok": true,
+    "tok": 703,
+    "err": ""
+   },
+   "m2_11": {
+    "ok": true,
+    "tok": 797,
+    "err": ""
+   },
+   "m2_12": {
+    "ok": true,
+    "tok": 1158,
+    "err": ""
+   },
+   "m2_13": {
+    "ok": true,
+    "tok": 464,
+    "err": ""
+   },
+   "m2_14": {
+    "ok": true,
+    "tok": 921,
+    "err": ""
+   },
+   "m2_15": {
+    "ok": true,
+    "tok": 1074,
+    "err": ""
+   },
+   "m2_16": {
+    "ok": true,
+    "tok": 637,
+    "err": ""
+   }
+  }
+ },
+ "m3": {
+  "passed": 8,
+  "total": 8,
+  "items": {
+   "m3_weather": {
+    "ok": true,
+    "calls": [
+     {
+      "id": "call_b7ec1048069043bd9ee52f7e",
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "arguments": "{\"city\": \"Tokyo\", \"units\": \"celsius\"}"
+      }
+     }
+    ]
+   },
+   "m3_turn2": {
+    "ok": true
+   },
+   "m3_search": {
+    "ok": true,
+    "args": {
+     "query": "KV cache eviction",
+     "limit": 5
+    }
+   },
+   "m3_currency": {
+    "ok": true,
+    "args": {
+     "amount": 250.5,
+     "from_currency": "USD",
+     "to_currency": "EUR"
+    }
+   },
+   "m3_ticket": {
+    "ok": true,
+    "args": {
+     "title": "Redis OOM",
+     "severity": 2,
+     "tags": [
+      "cache",
+      "prod"
+     ]
+    }
+   },
+   "m3_restraint": {
+    "ok": true,
+    "n_calls": 0
+   },
+   "m3_multi": {
+    "ok": true,
+    "names": [
+     "convert_currency",
+     "get_weather"
+    ]
+   },
+   "m3_reason_tool": {
+    "ok": true,
+    "args": {
+     "city": "Berlin",
+     "units": "fahrenheit"
+    }
+   }
+  }
+ },
+ "m4": {
+  "passed": 7,
+  "loops": 1,
+  "total": 8,
+  "items": {
+   "m4_arch": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_code": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_math": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_db": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 2,
+    "tail_rep": 1
+   },
+   "m4_cpp": {
+    "ok": false,
+    "tok": 2048,
+    "finish": "length",
+    "looped": true,
+    "max12": 4,
+    "tail_rep": 1,
+    "repeated_12gram": "size_t seq = cell->sequence_.load(std::memory_order_acquire); intptr_t dif = (intptr_t)seq - (intptr_t)pos; if (dif",
+    "repeated_tail": "",
+    "flagged_full_text": "I need craft response to User request. Should design/write lock-free bounded MPMC ring buffer modern C++20. Explain memory orderings acquire release acq_rel, ABA prevention, false sharing mitigation, wrap-around safety. Should be thorough, correct. Should decide algorithm. Should provide C++20 code robust. Should discuss bounded MPMC queue, likely Dmitry Vyukov MPMC bounded queue with per-slot sequence numbers, ticket enqueue/dequeue positions, cacheline alignment, ABA prevention via sequence and positions. Should be careful with code correctness memory orders, wrap around, size power-of-two? Could support arbitrary capacity using modulo or mask. Standard implementation uses buffer_mask size-1, enqueue_pos_, dequeue_pos_, sequence. Should design robust and explain. Should include not lock-free? Vyukov algorithm is lock-free (not wait-free), bounded MPMC. Should analyze correctness and memory order specifics. I need write modern C++20, possibly aligned slots, head/tail cacheline separation. Should have ABA prevention: sequence numbers per slot plus 64-bit monotonic cursors; no pointer reuse issues. Wrap-around safety: unsigned arithmetic modulo 2^64 and sequence parity? Should dig deeply to ensure algorithm correct and explanation of sequence wrap and capacity constraints. I'll recall canonical code:\n\ntemplate<typename T>\nclass mpsc... Actually bounded MPMC queue:\n\ntemplate<typename T>\nclass mpmc_bounded_queue_t {\n struct cell_t {\n   std::atomic<size_t> sequence_;\n   T data_;\n };\n typedef char cacheline_t[64];\n cell_t* const buffer_;\n const size_t buffer_mask_;\n cacheline_t pad0_;\n std::atomic<size_t> enqueue_pos_;\n cacheline_t pad1_;\n std::atomic<size_t> dequeue_pos_;\n ...\n mpmc_bounded_queue_t(size_t buffer_size)\n : buffer_(new cell_t[buffer_size]), buffer_mask_(buffer_size-1),\n enqueue_pos_(0), dequeue_pos_(0)\n {\n   assert((buffer_size >= 2) && ((buffer_size & (buffer_size-1)) == 0));\n   for (size_t i=0; i != buffer_size; i += 1)\n     buffer_[i].sequence_.store(i, std::memory_order_relaxed);\n }\n void enqueue(T const& data) {\n   cell_t* cell;\n   size_t pos = enqueue_pos_.load(std::memory_order_relaxed);\n   for (;;) {\n     cell = &buffer_[pos & buffer_mask_];\n     size_t seq = cell->sequence_.load(std::memory_order_acquire);\n     intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n     if (dif == 0) {\n       if (enqueue_pos_.compare_exchange_weak(pos, pos+1,\n            std::memory_order_relaxed))\n         break;\n     }\n     else if (dif < 0)\n       return false; // full\n     else\n       pos = enqueue_pos_.load(std::memory_order_relaxed);\n   }\n   cell->data_ = data;\n   cell->sequence_.store(pos+1, std::memory_order_release);\n   return true;\n }\n bool dequeue(T& data) {\n   cell_t* cell;\n   size_t pos = dequeue_pos_.load(std::memory_order_relaxed);\n   for (;;) {\n     cell = &buffer_[pos & buffer_mask_);\n     size_t seq = cell->sequence_.load(std::memory_order_acquire);\n     intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n     if (dif == 0) {\n       if (dequeue_pos_.compare_exchange_weak(pos, pos+1,\n             std::memory_order_relaxed))\n          break;\n     }\n     else if (dif < 0)\n       return false; // empty\n     else\n       pos = dequeue_pos_.load(std::memory_order_relaxed);\n   }\n   data = cell->data_;\n   cell->sequence_.store(pos+buffer_mask_+1, std::memory_order_release);\n   return true;\n }\n};\n\nShould adapt to C++20 with std::optional<T> or T data requires default constructible. Could use std::optional<T> and emplace. Use size_t positions and sequence; difference computation avoiding signed overflow / implementation? I can implement robust using uint64_t or size_t. Should explain wrap-around. Canonical signed difference `intptr_t dif = (intptr_t)seq - (intptr_t)pos;` has issues if unsigned to signed etc but standard algorithm assumes no wrap within 2^63. I can offer version with `uint64_t` and comparisons? Should decide how detailed. User explicitly asks wrap-around safety likely wants sequence numbers and buffer index wrap, not necessarily 64-bit counter overflow. I should explain buffer mask wrap and sequence wrap; use sequence numbers preventing ABA; counter wrap after 2^64 operations safely if difference handled. Could design using `std::uint64_t` and modular arithmetic to be rigorously wrap-safe. Or use size_t with signed difference and state practical assumption no counter overflow? They might expect mention. I can implement robust with sequence numbers and modular comparisons, or avoid full 64-bit overflow by resetting? Should analyze.\n\nGoal: produce correct, modern C++20 lock-free bounded MPMC ring buffer. Could choose simpler algorithm based on atomic head/tail with sequence per slot and CAS loops. Should handle full/empty accurately under contention, no data races, memory ordering. Should include memory_order_acq_rel perhaps in CAS to publish reservation? Canonical uses relaxed CAS plus acquire seq loads, release seq stores. User specifically asks explain acq_rel. Could use acq_rel CAS and explain optional stronger ordering. Or design algorithm where CAS acq_rel used. Should ensure not overstate. I can show enqueue/dequeue CAS `std::memory_order_acq_rel` on success and `std::memory_order_acquire` on failure maybe. But seq publication release/acquire. Is acq_rel needed for correctness? No, but can explain it. Should be accurate.\n\nAlternative algorithm: per-slot atomic state with sequence and global tickets. Use `compare_exchange_weak` on head/tail with `memory_order_acq_rel` to reserve and `memory_order_acquire` failure. Sequence load acquire to validate. Data non-atomic protected by happens-before via seq release/acquire. Producers reserve disjoint slots, consumers reserve disjoint slots. Full/empty checks. Padding.\n\nPotential memory ordering issue: using acq_rel on ticket CAS may be unnecessary but correct. Should consider producer reads cell seq acquire before reservation. After successful CAS relaxed, writes data. Could another consumer read? It can't until release seq store. Other producers cannot write same slot until sequence indicates next cycle, which only after consumer release. Good.\n\nFull/empty detection with stale positions: Standard algorithm returns false if dif<0. Should check linearizability under contention. It is known.\n\nABA: Per-slot sequence values. Enqueue at global pos p expects seq==p, writes data, publishes p+1. Dequeue at p expects seq==p+1? Wait canonical dequeue initial sequence store i, enqueue pos p expects seq=p; after publish seq=p+1. Dequeue pos p expects? canonical dif=seq-pos; if seq = p+1, dif=1 not 0, so would think? I'll revisit canonical initialization and formulas. I recall actual code maybe enqueue expects seq == pos, dequeue expects seq == pos + 1? I'll recall precisely from 1024cores:\n\nbool enqueue(T const& data)\n{\n cell_t* cell;\n size_t pos = enqueue_pos_.load(std::memory_order_relaxed);\n for (;;) {\n   cell = &buffer_[pos & buffer_mask_];\n   size_t seq = cell->sequence_.load(std::memory_order_acquire);\n   intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n   if (dif == 0) {\n      if (enqueue_pos_.compare_exchange_weak(pos, pos+1, std::memory_order_relaxed))\n          break;\n   }\n   else if (dif < 0)\n      return false;\n   else\n      pos = enqueue_pos_.load(std::memory_order_relaxed);\n }\n cell->data_ = data;\n cell->sequence_.store(pos+1, std::memory_order_release);\n return true;\n}\n\nbool dequeue(T& data)\n{\n cell_t* cell;\n size_t pos = dequeue_pos_.load(std::memory_order_relaxed);\n for (;;) {\n   cell = &buffer_[pos & buffer_mask_];\n   size_t seq = cell->sequence_.load(std::memory_order_acquire);\n   intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n   if (dif == 0) {\n      if (dequeue_pos_.compare_exchange_weak(pos, pos+1, std::memory_order_relaxed))\n          break;\n   }\n   else if (dif < 0)\n      return false;\n   else\n      pos = dequeue_pos_.load(std::memory_order_relaxed);\n }\n data = cell->data_;\n cell->sequence_.store(pos+buffer_mask_+1, std::memory_order_release);\n return true;\n}\n\nAt init seq[i]=i. Enqueue pos0 cell0 seq0 dif0 reserve, publish seq1. Dequeue pos0 cell0 seq1 dif1 >0 => reload dequeue pos remains0, infinite loop? So memory off. Perhaps dequeue expects seq == pos+1 via `dif = seq - (pos+1)`? I'll recall actual code from 1024 cores maybe sequence initialization `i`, enqueue dif = seq-pos, dequeue dif"
+   },
+   "m4_comp": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_net": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   },
+   "m4_sec": {
+    "ok": true,
+    "tok": 2048,
+    "finish": "length",
+    "looped": false,
+    "max12": 1,
+    "tail_rep": 1
+   }
+  }
+ },
+ "m5": {
+  "passed": 7,
+  "total": 8,
+  "items": {
+   "m5_json1": {
+    "ok": false,
+    "preview": ""
+   },
+   "m5_json2": {
+    "ok": true,
+    "preview": "[2, 3, 5, 7, 11]"
+   },
+   "m5_json3": {
+    "ok": true,
+    "preview": "{\"language\":\"Python\",\"year\":1991,\"paradigms\":[\"Multi-paradigm\",\"Imperative\",\"Obj"
+   },
+   "m5_json4": {
+    "ok": true,
+    "preview": "{\"a\":9,\"b\":16,\"c\":25}"
+   },
+   "m5_json5": {
+    "ok": true,
+    "preview": "{\n  \"status\": \"ok\",\n  \"nested\": {\n    \"x\": 10,\n    \"y\": [1, 2, 3]\n  }\n}"
+   },
+   "m5_needle32k": {
+    "ok": true,
+    "hits": 3,
+    "prompt_tok": 29628
+   },
+   "m5_vision": {
+    "ok": true,
+    "preview": "{\"number\":\"7349\",\"red_circles\":3,\"blue_squares\":2}"
+   },
+   "m5_modes": {
+    "ok": true,
+    "low_r": 328,
+    "high_r": 1258
+   }
+  }
+ }
+}
