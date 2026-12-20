@@ -1,0 +1,109 @@
+{
+ "summary": {
+  "tag": "reflp2",
+  "seed_base": 6000,
+  "wall_s": 800.84,
+  "passed": 12,
+  "total": 12,
+  "loops": 0,
+  "total_tokens": 49152
+ },
+ "items": {
+  "lp_01_tsdb": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_02_proxy": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 2,
+   "tail_rep": 1
+  },
+  "lp_03_fft": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_04_mvcc": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 2,
+   "tail_rep": 1
+  },
+  "lp_05_mpmc": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 2,
+   "tail_rep": 1
+  },
+  "lp_06_ssa": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_07_tcp": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_08_k8s": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_09_gpu": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_10_raft": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 3,
+   "tail_rep": 1
+  },
+  "lp_11_sqlopt": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_12_crypto": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 2,
+   "tail_rep": 1
+  }
+ }
+}

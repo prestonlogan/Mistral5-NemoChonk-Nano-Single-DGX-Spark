@@ -1,0 +1,279 @@
+{
+ "benchmark": "nemochonk_agent_v1",
+ "timestamp_utc": "2026-12-20T04:44:48Z",
+ "url": "http://127.0.0.1:8091",
+ "model": "NemoChonk-Nano-95B",
+ "reps": 2,
+ "mem_available_gib": {
+  "start": 19.15,
+  "end": 18.92
+ },
+ "summary": {
+  "median_tok_s": 26.46,
+  "mean_tok_s": 26.69,
+  "stdev_tok_s": 2.63,
+  "turn2_median_tok_s": 25.56,
+  "median_turn2_ttft_s": 0.6741,
+  "tool_call_rate": "8/8",
+  "degenerated_trajectories": 0,
+  "total_output_tokens": 2010
+ },
+ "trajectories": [
+  {
+   "scenario": "agent_retry_bug",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 282,
+   "weighted_decode_tok_s": 27.23,
+   "turn1": {
+    "decode_tok_s": 28.07,
+    "ttft_s": 0.6999,
+    "prompt_tokens": 542,
+    "cached_tokens": 0,
+    "completion_tokens": 144,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file",
+     "search_code"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 26.4,
+    "ttft_s": 0.837,
+    "prompt_tokens": 815,
+    "cached_tokens": 0,
+    "completion_tokens": 138,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "search_code"
+    ]
+   },
+   "rep": 0
+  },
+  {
+   "scenario": "agent_kv_allocator",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 235,
+   "weighted_decode_tok_s": 23.14,
+   "turn1": {
+    "decode_tok_s": 22.78,
+    "ttft_s": 0.6101,
+    "prompt_tokens": 532,
+    "cached_tokens": 0,
+    "completion_tokens": 91,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 23.37,
+    "ttft_s": 0.7314,
+    "prompt_tokens": 762,
+    "cached_tokens": 0,
+    "completion_tokens": 144,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "search_code",
+     "list_files"
+    ]
+   },
+   "rep": 0
+  },
+  {
+   "scenario": "agent_sql_migration",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 154,
+   "weighted_decode_tok_s": 25.15,
+   "turn1": {
+    "decode_tok_s": 25.0,
+    "ttft_s": 0.5986,
+    "prompt_tokens": 533,
+    "cached_tokens": 0,
+    "completion_tokens": 46,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "list_files"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 25.22,
+    "ttft_s": 0.6598,
+    "prompt_tokens": 633,
+    "cached_tokens": 0,
+    "completion_tokens": 108,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file",
+     "read_file",
+     "read_file"
+    ]
+   },
+   "rep": 0
+  },
+  {
+   "scenario": "agent_cuda_align",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 285,
+   "weighted_decode_tok_s": 31.06,
+   "turn1": {
+    "decode_tok_s": 29.45,
+    "ttft_s": 0.6147,
+    "prompt_tokens": 536,
+    "cached_tokens": 0,
+    "completion_tokens": 78,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "search_code"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 31.71,
+    "ttft_s": 0.6812,
+    "prompt_tokens": 701,
+    "cached_tokens": 0,
+    "completion_tokens": 207,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file",
+     "read_file",
+     "list_files"
+    ]
+   },
+   "rep": 0
+  },
+  {
+   "scenario": "agent_retry_bug",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 247,
+   "weighted_decode_tok_s": 25.7,
+   "turn1": {
+    "decode_tok_s": 26.34,
+    "ttft_s": 0.5893,
+    "prompt_tokens": 542,
+    "cached_tokens": 0,
+    "completion_tokens": 110,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file",
+     "search_code"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 25.2,
+    "ttft_s": 0.6804,
+    "prompt_tokens": 815,
+    "cached_tokens": 0,
+    "completion_tokens": 137,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "search_code",
+     "list_files",
+     "list_files"
+    ]
+   },
+   "rep": 1
+  },
+  {
+   "scenario": "agent_kv_allocator",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 207,
+   "weighted_decode_tok_s": 29.16,
+   "turn1": {
+    "decode_tok_s": 28.54,
+    "ttft_s": 0.5866,
+    "prompt_tokens": 532,
+    "cached_tokens": 0,
+    "completion_tokens": 86,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 29.62,
+    "ttft_s": 0.6658,
+    "prompt_tokens": 762,
+    "cached_tokens": 0,
+    "completion_tokens": 121,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "search_code",
+     "list_files"
+    ]
+   },
+   "rep": 1
+  },
+  {
+   "scenario": "agent_sql_migration",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 363,
+   "weighted_decode_tok_s": 24.28,
+   "turn1": {
+    "decode_tok_s": 21.47,
+    "ttft_s": 0.586,
+    "prompt_tokens": 533,
+    "cached_tokens": 0,
+    "completion_tokens": 63,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "list_files"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 24.96,
+    "ttft_s": 0.6233,
+    "prompt_tokens": 633,
+    "cached_tokens": 0,
+    "completion_tokens": 300,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file",
+     "read_file",
+     "read_file",
+     "search_code"
+    ]
+   },
+   "rep": 1
+  },
+  {
+   "scenario": "agent_cuda_align",
+   "called_tool_turn1": true,
+   "degenerated": false,
+   "total_completion_tokens": 237,
+   "weighted_decode_tok_s": 27.79,
+   "turn1": {
+    "decode_tok_s": 33.26,
+    "ttft_s": 0.5892,
+    "prompt_tokens": 536,
+    "cached_tokens": 0,
+    "completion_tokens": 73,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "search_code"
+    ]
+   },
+   "turn2": {
+    "decode_tok_s": 25.9,
+    "ttft_s": 0.6678,
+    "prompt_tokens": 701,
+    "cached_tokens": 0,
+    "completion_tokens": 164,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+     "read_file",
+     "read_file",
+     "list_files",
+     "search_code"
+    ]
+   },
+   "rep": 1
+  }
+ ]
+}
