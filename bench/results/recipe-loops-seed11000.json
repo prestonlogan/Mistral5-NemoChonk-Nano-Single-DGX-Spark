@@ -1,0 +1,112 @@
+{
+ "summary": {
+  "tag": "x11000",
+  "seed_base": 11000,
+  "wall_s": 447.02,
+  "passed": 11,
+  "total": 12,
+  "loops": 1,
+  "total_tokens": 49152
+ },
+ "items": {
+  "lp_01_tsdb": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_02_proxy": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_03_fft": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_04_mvcc": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 2,
+   "tail_rep": 1
+  },
+  "lp_05_mpmc": {
+   "ok": false,
+   "tok": 4096,
+   "finish": "length",
+   "looped": true,
+   "max12": 5,
+   "tail_rep": 1,
+   "repeated_12gram": "} else if (dif < 0) { return false; } else {",
+   "repeated_tail": "",
+   "flagged_full_text": "I need craft response C++20 bounded lock-free MPMC ring buffer Vyukov sequence counters cache line padding memory order proofs acquire release acq_rel seq_cst backoff complete stress harness. Should deeply reason correct implementation, proof, caveats. Should likely user expects code and explanation. Should design robust.\n\nI need produce implementation. Should consider Vyukov bounded MPMC queue algorithm. Standard:\ntemplate<typename T, size_t Size>\nclass mpsc? Dmitry Vyukov bounded MPMC:\nstruct cell_t { mutex? atomic<size_t> sequence_; T data_; };\ncell_t buffer_[buffer_mask+1];\nenqueue_pos_, dequeue_pos_ aligned.\nenqueue:\npos = enqueue_pos_.load(relaxed);\nfor (;;) {\n cell = &buffer_[pos & mask];\n seq = cell->sequence_.load(acquire);\n intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n if (dif == 0) {\n   if (enqueue_pos_.compare_exchange_weak(pos, pos+1, relaxed)) break;\n } else if (dif < 0) return false;\n else pos = enqueue_pos_.load(relaxed);\n}\ncell->data_ = data;\ncell->sequence_.store(pos+1, release);\nreturn true;\n\ndequeue:\npos = dequeue_pos_.load(relaxed);\nfor {\n cell = &buffer_[pos & mask];\n seq = cell->sequence_.load(acquire);\n dif = (intptr_t)seq - (intptr_t)pos;\n if (dif == 0) {\n   if (dequeue_pos_.compare_exchange_weak(pos, pos+1, relaxed)) break;\n } else if ( dif < 0) return false;\n else pos = dequeue_pos_.load(relaxed);\n}\ndata = cell->data_;\ncell->sequence_.store(pos + mask + 1, release); // pos + buffer_mask + 1\nreturn true.\n\nSize power of 2. Sequence init i. enqueue initial pos 0, cell seq 0 => claim, publish seq 1. dequeue pos 0 sees seq 1, diff=1? Wait standard algorithm initial dequeue pos=0, cell sequence initial 0? I'll recall actual code exactly. Vyukov:\nenum {\n buffer_size = 1024,\n buffer_mask = buffer_size - 1\n};\nstruct cell_t {\n std::atomic<size_t> sequence_;\n volatile void * data_;\n};\ncell_t buffer_[buffer_size];\nstd::atomic<size_t> enqueue_pos_;\nstd::atomic<size_t> dequeue_pos_;\nconstructor:\nfor (size_t i = 0; i != buffer_size; i += 1) {\n buffer_[i].sequence_.store(i, std::memory_order_relaxed);\n buffer_[i].data_ = NULL;\n}\nenqueue_pos_.store(0, relaxed);\ndequeue_pos_.store(0, relaxed);\n\nbool enqueue(void * data) {\n cell_t * cell;\n size_t pos = enqueue_pos_.load(relaxed);\n for (;;) {\n  cell = &buffer_[pos & buffer_mask];\n  size_t seq = cell->sequence_.load(acquire);\n  intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n  if (dif == 0) {\n    if (enqueue_pos_.compare_exchange_weak(pos, pos+1, relaxed)) {\n      break;\n    }\n  } else if (dif < 0) {\n    return false;\n  } else {\n    pos = enqueue_pos_.load(relaxed);\n  }\n }\n cell->data_ = data;\n cell->sequence_.store(pos+1, release);\n return true;\n}\nbool dequeue(void * & data) {\n cell_t * cell;\n size_t pos = dequeue_pos_.load(relaxed);\n for {\n  cell=&buffer_[pos & mask];\n  seq=cell->sequence_.load(acquire);\n  intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n  if (dif == 0) {\n   if (dequeue_pos_.compare_exchange_weak(pos,pos+1,relaxed)) break;\n  } else if (dif < 0) return false;\n  else pos=dequeue_pos_.load(relaxed);\n }\n data=cell->data_;\n cell->sequence_.store(pos+buffer_mask+1, release);\n return true;\n}\nYes for dequeue initially cell seq 0 and dequeue pos 0, dif=0, so CAS claims and reads data before any enqueue? That seems wrong? Wait standard algorithm cell sequence after init i, dequeue pos 0 dif 0, claims, reads empty? I recall actual dequeue condition is if (dif == 0) then CAS, else if (dif < 0) return false. Initially seq=0 pos=0 -> dif 0, seems yes. Hmm perhaps producer publish sequence pos+1 and consumer expected sequence pos+1? I'll re-evaluate memory from known code. I have seen:\nintptr_t dif = (intptr_t)seq - (intptr_t)pos;\nif (dif == 0) {if (dequeue_pos_.compare_exchange_weak(pos, pos + 1, relaxed))\n break;\n} else if (dif < 0) {\n return false;\n} else { pos = dequeue_pos_.load(relaxed); }\nPerhaps initial dequeue pos=0, seq initial i, so claims empty. That can't be. Could be dequeue starts pos = dequeue_pos_.load and sequence comparison uses pos? I'll find mentally from 1024cores:\nbool dequeue(void * & data) {\n cell_t * cell;\n size_t pos = dequeue_pos_.load(std::memory_order_relaxed);\n\n for (;;)\n {\n   cell = &buffer_[pos & buffer_mask];\n   size_t seq = cell->sequence_.load(std::memory_order_acquire);\n   intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n\n   if (dif == 0)\n   {\n     if (dequeue_pos_.compare_exchange_weak(\n       pos, pos + 1, std::memory_order_relaxed))\n     {\n       break;\n     }\n   }\n   // else if (dif < 0) return false? \n   else\n   {\n     pos = dequeue_pos_.load(std::memory_order_relaxed);\n   }\n }\n data = cell->data_;\n cell->sequence_.store(\n   pos + buffer_mask + 1, std::memory_order_release);\n return true;\n}\nPerhaps no empty check? It blocks/spins until producer? I recall bounded MPMC queue non-blocking? I'll retrieve from conceptual sequence algorithm. Each cell has sequence:\n- initial seq=i.\n- producer at position p wants seq=p. If seq=p, cell free. Claim pos p..p+1, write, publish seq=p+1.\n- consumer at position p wants seq=p+1. If seq=p+1, data ready. Claim p..p+1, read, release seq=p+buffer_size (or p+mask+1 = p+size), which equals next producer position p+size.\nThen consumer empty/full logic:\nif seq < expected? For producer expected p: if seq < p means cell still published (queue full or producer lag?) return false. If seq > p reload enqueue pos. For consumer expected p+1: if seq < p+1 means not ready, but could be empty or stalled producer. return false. If seq > p+1 reload dequeue pos.\n\nInitial consumer p=0 expected 1, seq=0, diff seq - expected = -1, return false. So algorithm expected dif computed against pos? For consumer compare seq to pos+1, not pos. Standard code might set dequeue_pos initial 0 and use dif = seq - pos; if dif == 1? Should look accurately.\n\nI remember exact Vyukov code from many implementations:\nbool dequeue(T& data)\n{\n    size_t pos = dequeue_pos_.load(std::memory_order_relaxed);\n    cell_t* cell;\n    for (;;) {\n        cell = &buffer_[pos & buffer_mask];\n        size_t seq = cell->sequence_.load(std::memory_order_acquire);\n        intptr_t dif = static_cast<intptr_t>(seq) - static_cast<intptr_t>(pos);\n        if (dif == 0) {\n            if (dequeue_pos_.compare_exchange_weak(pos, pos + 1, std::memory_order_relaxed)) {\n                break;\n            }\n        } else if (dif < 0) {\n            return false;\n        } else {\n            pos = dequeue_pos_.load(std::memory_order_relaxed);\n        }\n        ...\n    }\n    data = cell->data_;\n    cell->sequence_.store(pos + buffer_mask + 1, std::memory_order_release);\n}\nThis indeed odd. Perhaps sequence initial store(i+1)? Producer then expected seq=pos? initial seq=i? I'll derive if consumer dif==0 with seq=pos and producer published seq=pos+1: consumer at p sees seq=p+1 => dif=1, else reload until? Never. So code misremembered. Perhaps producer publishes pos (not pos+1) and initial seq = i-1? I'll recall from actual source glimpsed:\ncell->sequence_.store(pos + 1, std::memory_order_release);\ndequeue:\nsize_t seq = cell->sequence_.load(std::memory_order_acquire);\nintptr_t dif = static_cast<intptr_t>(seq) - static_cast<intptr_t>(pos);\nif (dif == 0) {\n if (dequeue_pos_.compare_exchange_weak(pos, pos + 1,...)) break;\n} else if (dif < 0) {\n return false;\n} else {\n pos = dequeue_pos_.load(...);\n}\nCould initial dequeue_pos = 0 and enqueue seq? This known code absolutely used and works. Perhaps consumer cell sequence after producer store pos+1, and dequeue pos initial? It loads dequeue_pos = 0, seq=1, dif=1, else pos=dequeue_pos.load. Infinite? No. So definitely memory off: consumer expected pos+1 and dif == 1? Search mentally from code snippets I've implemented:\nbool dequeue(T& item) {\n    size_t pos = dequeue_pos.load(std::memory_order_relaxed);\n    cell_t* cell;\n    while (true) {\n        cell = &buffer[pos & mask];\n        size_t seq = cell->seq.load(std::memory_order_acquire);\n        intptr_t dif = static_cast<intptr_t>(seq) - static_cast<intptr_t>(pos + 1);\n        if (dif == 0) {\n            if (dequeue_pos.compare_exchange_weak(pos, pos + 1,\n                    std::memory_order_relaxed)) break;\n        } else if (dif < 0) {\n            return false;\n        } else {\n            pos = dequeue_pos.load(std::memory_order_relaxed);\n        }\n        // backoff?\n    }\n    item = std::move(cell->data);\n    cell->seq.store(pos + buffer_size, std::memory_order_release);\n    return true;\n}\nYes that's logical. Producer expected pos, consumer expected pos+1. Release consumer seq = pos + capacity (next producer pos p+capacity), because old expected publish p+1; free sequence for next cycle producer position p+capacity. Good.\n\nShould discuss signed difference and wrap. Use intptr_t dif = static_cast<intptr_t>(seq) - static_cast<intptr_t>(pos) can overflow if unsigned to signed? Standard implementation uses intptr_t. At wrap size_t and intptr same bits, subtraction in signed can overflow UB in C++ if extreme? Cast values implementation-defined if > INTPTR_MAX, subtraction potentially overflow. Better avoid? For practical sequence counters monotonically increase and wrap after 2^N positions. Should robust C++ proof maybe use std::ptrdiff_t? Could use comparison of sequence exact expected and modular distance. Should lock-free and full/empty distinctions under contention. I can present canonical algorithm with `std::intptr_t` difference and note assumes no more than half-range outstanding? Should have robust design.\n\nUser wants memory order proofs acquire, release, acq_rel, seq_cst. Should incorporate acq_rel maybe CAS uses acq_rel? seq_cst perhaps backoff or test? Should not arbitrarily use seq_cst in core hot path; explain not needed and harmful. But request explicit \"(acquire, release, acq_rel, seq_cst)\" perhaps want demonstrate/prove each. Could implement compare_exchange with acq_rel? Canonical CAS relaxed sufficient, sequence loads acquire. acq_rel can be used for consumer CAS? Should analyze correctness. seq_cst perhaps optional debug/test fence or test-only? Should explain seq_cst not required. Could include optional `memory_order_seq_cst` in test harness verification? Better not fake. I can use acq_rel for successful claim CAS? Does relaxed claim CAS suffice? I'll analyze.\n\nMPMC Vyukov algorithm:\n- enqueue/dequeue positions atomic. Multiple threads load relaxed pos and CAS. CAS relaxed allows only one per pos to win. Others on failure get updated pos. They loop reload cell sequence acquire. No data involved in position CAS, so relaxed adequate. acq_rel not needed.\n- Sequence loads acquire synchronize with release store publishing/consuming cell, ensuring data visibility and preventing data read/write reordering.\n- Release stores sequence publish/recycle ensure data write/read complete before cell becomes available.\n- seq_cst unnecessary, adding only total order of seq_cst operations and no extra synchronization beyond acquire/release. acq_rel CAS would add acquire/release but no benefit, perhaps can use `compare_exchange_weak(..., std::memory_order_acq_rel, std::memory_order_acquire)`? Is failure acquire allowed yes. But if claim CAS acq_rel, does it hurt canonical? no. Yet unnecessary. I could intentionally use acq_rel in position CAS to satisfy request and explain optional conservative choice. But memory order proof should be clean and minimal. Could set CAS `memory_order_acq_rel` success and `memory_order_acquire` failure. Is seq_cst used as a one-time initialization/store? seq_cst store in constructor doesn't matter. Or use seq_cst CAS? That would be correct but overkill; user likely expects explanation that seq_cst not needed. They might want \"memory order proofs (acquire, release, acq_rel, seq_cst)\" means discuss all. I can include compile-time optional policy? Perhaps design with `claim` uses acq_rel and a seq_cst fence? Should avoid cargo cult.\n\nCould provide core with canonical minimal orders and a section \"Why not acq_rel or seq_cst? If your codebase requires them, changing claim CAS to acq_rel ... remains correct; seq_cst ... also correct but unnecessary.\" That should satisfy. Could include test harness asserts using seq_cst? Better explain. Request likely evaluated for completeness. Should implement complete stress test with producers consumers, full/empty, backoff, no lost/duplicates, wrap, single thread, maybe sequence wrap test? Should be careful stress test termination and correctness.\n\nDesign class `bounded_mpmc_ring<T, Capacity>` where Capacity power of two and maybe `std::hardware_destructive_interference_size`. Cache-line padding for cell and positions. Should handle over-aligned and dynamic memory. Cell contains atomic<size_t> sequence; aligned to cache line; T data. Should avoid false sharing. `struct alignas(cache_line) Cell { std::atomic<std::size_t> sequence; T data; };` If T large etc. `alignas(std::hardware_destructive_interference_size)` may be 128 or 64. C++20 `std::hardware_destructive_interference_size` in `<new>`? It's in `<new>`? Actually `std::hardware_destructive_interference_size` defined in `<new>` (since C++17), perhaps include `<new>`. It may be 0? GCC warning if `- Winterference-size`, but okay. Better constant:\ninline constexpr std::size_t cache_line = std::hardware_destructive_interference_size;\nstruct alignas(cache_line) Cell {...};\nstruct alignas(cache_line) Cursor {\n std::atomic<std::size_t> value{0};\n};\nclass ... {\n static_assert(Capacity > 0 && (Capacity & (Capacity-1)) == 0);\n std::unique_ptr<Cell[]> cells_; // allocate with new Cell[Capacity]; Cell must default construct T. Could use `std::array<Cell, Capacity>` but T default. Simpler require T default constructible? Generic ring should support non-default T ideally. Vyukov cell data plain T and placement new / destructor manual. Could simplify to `T data{};` requiring default constructible and assignable. Stress uses uint64_t. But design quality maybe support move-only and no default? Should decide complexity. Could implement type-erased raw storage with `std::aligned_storage` and placement new, explicit destructor, requiring move constructible. Should manage destruction and object lifecycle. Queue destructor drains? Should be robust.\n\nI can provide bounded MPMC ring of `T` requiring default constructible + move assignable? Simpler and still design. User didn't specify generic requirements. I can state `T` must be default constructible and move assignable; for nontrivial types cell lifetime remains entire queue, which is okay but data slots hold stale objects. On enqueue `cell->data = std::move(value)`; dequeue `out = std::move(cell->data)` then optionally `cell->data = T{}` to reset? That requires move assignment and default. Destructor automatic. Stale moved-from values okay. If T is `std::string`, default works and move assignment. Queue destructor while threads running invalid, standard. This is acceptable but less polished. Could implement raw storage to support arbitrary move-constructible T and destructor. I'll explore.\n\nCell:\nstruct alignas(kCacheLine) Cell {\n std::atomic<std::size_t> sequence;\n typename std::aligned_storage<sizeof(T), alignof(T)>::type storage; // C++20 deprecated? use `alignas(T) std::byte storage[sizeof(T)];`\n T* ptr() { return std::launder(reinterpret_cast<T*>(storage)); }\n const ...\n};\nCell default constructor sequence 0, storage uninitialized. Queue constructor allocates `std::unique_ptr<Cell[]>` (Cell default ctor). initialize sequences `i`. Should track constructed slots for destruction? At queue destructor, can destroy all slots that may have live T. Since enqueue writes to free slot via placement new and dequeue destroys after move? If dequeue moves out and then destroys slot object immediately before publishing free. Then all slots are either live (enqueued not consumed) or dead (free). Should know which to destroy. Could simply destroy all Capacity slots at queue destructor regardless of whether live -> UB for slots never constructed or already destroyed. Should track state or destroy only occupied slots by examining sequence? Could drain queue in destructor (not thread safe concurrently) and destroy each live item. Algorithm: while dequeue(tmp) destroy tmp? But requires T move constructible and could be throwing"
+  },
+  "lp_06_ssa": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_07_tcp": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 3,
+   "tail_rep": 1
+  },
+  "lp_08_k8s": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_09_gpu": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_10_raft": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_11_sqlopt": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_12_crypto": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 2,
+   "tail_rep": 1
+  }
+ }
+}

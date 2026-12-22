@@ -1,11 +1,11 @@
 {
  "summary": {
-  "tag": "reflp1",
-  "seed_base": 5000,
-  "wall_s": 807.53,
-  "passed": 11,
+  "tag": "x13000",
+  "seed_base": 13000,
+  "wall_s": 443.43,
+  "passed": 12,
   "total": 12,
-  "loops": 1,
+  "loops": 0,
   "total_tokens": 49152
  },
  "items": {
@@ -38,7 +38,7 @@
    "tok": 4096,
    "finish": "length",
    "looped": false,
-   "max12": 3,
+   "max12": 2,
    "tail_rep": 1
   },
   "lp_05_mpmc": {
@@ -54,7 +54,7 @@
    "tok": 4096,
    "finish": "length",
    "looped": false,
-   "max12": 1,
+   "max12": 2,
    "tail_rep": 1
   },
   "lp_07_tcp": {
@@ -62,7 +62,7 @@
    "tok": 4096,
    "finish": "length",
    "looped": false,
-   "max12": 2,
+   "max12": 1,
    "tail_rep": 1
   },
   "lp_08_k8s": {
@@ -82,11 +82,11 @@
    "tail_rep": 1
   },
   "lp_10_raft": {
-   "ok": false,
+   "ok": true,
    "tok": 4096,
    "finish": "length",
-   "looped": true,
-   "max12": 4,
+   "looped": false,
+   "max12": 2,
    "tail_rep": 1
   },
   "lp_11_sqlopt": {

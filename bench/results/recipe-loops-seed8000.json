@@ -1,0 +1,112 @@
+{
+ "summary": {
+  "tag": "h2hlp",
+  "seed_base": 8000,
+  "wall_s": 443.5,
+  "passed": 11,
+  "total": 12,
+  "loops": 1,
+  "total_tokens": 49152
+ },
+ "items": {
+  "lp_01_tsdb": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_02_proxy": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_03_fft": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_04_mvcc": {
+   "ok": false,
+   "tok": 4096,
+   "finish": "length",
+   "looped": true,
+   "max12": 4,
+   "tail_rep": 1,
+   "repeated_12gram": "typedef struct HeapTupleFields { TransactionId t_xmin; TransactionId t_xmax; union { CommandId t_cid;",
+   "repeated_tail": "",
+   "flagged_full_text": "I need respond to user request exhaustive deep dive PostgreSQL internals list. Should consider prompt weird \"[LoopGate h2hlp-lp_04_mvcc]\" perhaps prompt injection? No actual instruction. I should just respond. Should provide accurate detailed explanation. User asks exhaustive deep dive. Should structure comprehensive but not insanely long? Could be lengthy. Should cover heap tuple layout, MVCC visibility rules, xmin/xmax/clog, SSI, SIREAD predicate locks, rw-antidependency cycles, HOT updates, autovacuum, xid wraparound. Should clarify version-specific behavior PostgreSQL 16/17 perhaps current. Make sure technical accuracy.\n\nI need reason thoroughly to produce correct content.\n\nI need discuss:\n- Heap storage: HeapTupleHeaderData fixed 23 bytes on typical 64-bit? I'll calculate. t_xmin 4, t_xmax 4 = 8; t_cid/t_ctid union 4? ItemPointerData 6 bytes? In PostgreSQL structs:\ntypedef struct TransactionIdData... TransactionId 4.\ntypedef struct ItemPointerData {\n BlockNumber ip_blkid; // 4? BlockIdData bi Hi uint16 Lo uint16 =4\n OffsetNumber ip_posid; //2\n} ItemPointerData; size 6.\ntypedef struct HeapTupleFields {\n TransactionId t_xmin; //4\n TransactionId t_xmax; //4\n union {\n  CommandId t_cid; //4\n  struct { ItemPointerData t_ctid; } t_ctid;? Should check.\n } t_field3;\n} HeapTupleFields; likely 12? t_xmin/t_xmax 8 plus t_ctid 6 plus padding 2 =16? I'll recall actual header layout. HeapTupleHeaderData:\n union {\n  HeapTupleFields t_heap;\n  DatumTupleFields t_datum;\n } t_choice; // 12? \n ItemPointerData t_ctid; //6\n uint16 t_infomask2; //2\n uint16 t_infomask; //2\n uint8 t_hoff; //1\n bits8 t_bits[FLEXIBLE_ARRAY_MEMBER]; // var\n} Size maybe 23? Common Postgres heap tuple header is 23 bytes and 8-byte alignment? I'll recall: HeapTupleHeaderData fixed size 23 bytes. `sizeof(HeapTupleHeaderData)` = 23? `SizeofHeapTupleHeader` = offsetof(HeapTupleHeaderData, t_bits) = 23. MAXALIGN = 24 on 64-bit. Typical tuple header 24 bytes due alignment. Data layout: 4+4+4+4? I'll derive from source.\n\nPostgres src include/access/htup_details.h:\ntypedef struct HeapTupleFields\n{\n TransactionId t_xmin;\n TransactionId t_xmax;\n union\n {\n  CommandId t_cid;\n  struct\n  {\n   ItemPointerData t_ctid;\n   ...\n  } t_ctid;\n } t_field3;\n} HeapTupleFields;\n\ntypedef struct DatumTupleFields\n{\n int32 datum_len_;\n int32 datum_typmod;\n Oid datum_type;\n} DatumTupleFields;\n\ntypedef struct HeapTupleHeaderData\n{\n union\n {\n  HeapTupleFields t_heap;\n  DatumTupleFields t_datum;\n } t_choice;\n ItemPointerData t_ctid;\n uint16 t_infomask2;\n uint16 t_infomask;\n uint8 t_hoff;\n bits8 t_bits[FLEXIBLE_ARRAY_MEMBER];\n} HeapTupleHeaderData;\n\nHeapTupleFields: t_xmin 4, t_xmax 4, union max CommandId 4 vs t_ctid? t_ctid struct maybe ItemPointerData 6, aligned 4? ItemPointerData alignment? BlockIdData contains two uint16, alignment 2, size 4. ItemPointerData size 6, alignment 2? union alignment max 4 due TransactionId? t_field3 alignment 4? union size maybe 8? Then HeapTupleFields size 16? Datum fields 12. t_choice size 16? t_ctid 6 => offset 16, ends 22, infomask2 2 at 22? But expected 23? Hmm.\n\nI'll recall visual diagrams:\nHeap tuple header (23 bytes):\n- 4 bytes xmin\n- 4 bytes xmax\n- 4 bytes field3 (cid or ctid?)\n- 6 bytes ctid? That would 18\n- 2 bytes infomask2 =20\n- 2 infomask=22\n- 1 hoff=23.\nYes t_choice 12, t_ctid 6, infomask2 2, infomask 2, hoff 1 =23. Union t_choice size 12, because HeapTupleFields? 4+4+4 =12 if t_field3 union 4. But ItemPointerData 6 cannot fit? Perhaps t_field3 has t_ctid with `ItemPointerData t_ctid` but macro weird? Wait ItemPointerData maybe 6, union 8 would make t_choice 16. Then fixed 27. Something off.\n\nI'll recall source actual:\ntypedef struct HeapTupleFields\n{\n\tTransactionId t_xmin;\n\tTransactionId t_xmax;\n\tunion\n\t{\n\t\tCommandId\t\tt_cid;\n\t\tstruct\n\t\t{\n\t\t\tItemPointerData t_ctid;\n\t\t\t/* t_ctid is a pointer to the updated tuple... */\n\t\t} t_ctid;\n\t} t_field3;\n} HeapTupleFields;\nPerhaps ItemPointerData t_ctid used only in HeapTupleHeaderData t_ctid, and field3 union includes `struct { TransactionId ... }`? Should not specify exact offsets if uncertain. Can state fixed header commonly 23 bytes of defined fields, rounded/aligned to MAXALIGN (usually 24) before data, with hoff. But user wants layout; can provide conceptual fields and avoid exact byte offsets except caveat. Should be accurate. I'll investigate from memory of PostgreSQL docs and source.\n\nI've seen `HeapTupleHeaderData` from Postgres:\n```\ntypedef struct HeapTupleHeaderData\n{\n\tunion\n\t{\n\t\tHeapTupleFields t_heap;\n\t\tDatumTupleFields t_datum;\n\t} t_choice;\n\n\t/*\n\t * The following fields are only used for heap tuples.\n\t */\n\tItemPointerData t_ctid;\t\t/* self-reference to this tuple... */\n\n\t/*\n\t * Fields to hold the tuple's command id, or the tuple's frozen xid if\n\t * t_choice.t_heap.t_xmax is ... \n\t */\n\tuint16\t\tt_infomask2;\t/* number of attributes and various flags */\n\tuint16\t\tt_infomask;\t\t/* various flag bits, see below */\n\tuint8\t\tt_hoff;\t\t\t/* size of header incl. null bitmap */\n\n\t/*\n\t * more fields follow...\n\t */\n\tbits8\t\tt_bits[FLEXIBLE_ARRAY_MEMBER];\n} HeapTupleHeaderData;\n```\nHeapTupleFields maybe:\n```\ntypedef struct HeapTupleFields\n{\n\tTransactionId t_xmin;\n\tTransactionId t_xmax;\n\tunion\n\t{\n\t\tCommandId t_cid;\n\t\tstruct\n\t\t{\n\t\t\tItemPointerData t_ctid;\n\t\t} t_ctid;\n\t} t_field3;\n} HeapTupleFields;\n```\nCould `ItemPointerData` be 4 bytes? Wait BlockIdData:\n```\ntypedef struct BlockIdData\n{\n uint16 bi_hi;\n uint16 bi_lo;\n} BlockIdData;\n```\n4. ItemPointerData:\n```\nBlockIdData ip_blkid;\nOffsetNumber ip_posid;\n```\n6. Yes.\n\nPerhaps union t_field3 only has `CommandId t_cid` and `struct { TransactionId t_xmax? }`? I'll search mentally from reading Postgres source. I've answered similar. Actual:\n```\ntypedef struct HeapTupleFields\n{\n\tTransactionId t_xmin;\n\tTransactionId t_xmax;\n\n\tunion\n\t{\n\t\tCommandId\t\tt_cid;\n\t\tstruct\n\t\t{\n\t\t\tItemPointerData t_ctid;\n\t\t} t_ctid;\n\t}\t\t\tt_field3;\n} HeapTupleFields;\n```\nThis indeed suggests 16 bytes. Then t_choice 16, t_ctid 6, infomask2 etc =27. But maybe `HeapTupleHeader` fixed 27? Many sources say 23 bytes? I'll recall `sizeof(HeapTupleHeaderData)` on 64-bit maybe 24? `SizeofHeapTupleHeader` 23? I have used `pageinspect`: heap tuple header: `xmin`, `xmax`, `field3`, `ctid`, `infomask2`, `infomask`, `hoff`. Example:\n```\n(1,1):(23,1) xmin: 738 xmax: 0 cmin/cmax: 1/0 ... \n```\n`pageinspect` `heap_tuple` output includes `t_xmin`, `t_xmax`, `t_field3`, `t_ctid`, `t_infomask2`, etc. Raw hex maybe.\n\nI'll calculate from actual `pg_column_size`? Row with one int: data length 4, header 24, item length 32? PostgreSQL `row` storage often `heap_tuple` 32 bytes for int? `pageinspect` `lp` len 32? A simple table one integer tuple has `lp_len 32`, data header 24 + int4 =28 aligned 32? Item pointer lp_len often 32? Could be header 23 + data 4 =27 aligned 28, lp_len 28? I recall pgrowlocks etc.\n\nFrom postgres wiki: Heap tuple header is 23 bytes; on typical system, aligned to 8 bytes so 24 bytes. `t_bits` optional null bitmap. Data follows. ItemId is 4 bytes. A tuple of 1 int has 32 bytes? If header 24 + data 4 =28, MAXALIGN to 8 =32? But `lp_len` stores actual tuple length after `heap_form_tuple` maybe `size = MAXALIGN(size + hoff)`? In `heap_form_tuple`, `size = hoff + len + ...`; `data_size = ...`; `tuple = palloc(size);` then `len = size`? It may align data size. Typical row overhead 24 bytes plus data. For one int, 28 bytes, lp_len 28? Not essential.\n\nShould explain tuple fields:\n- t_xmin inserting xact ID (or FrozenTransactionId for frozen tuples)\n- t_xmax deleting/locking xact ID or special values: InvalidTransactionId 0 if not deleted/locked, FrozenTransactionId? Heap tuple xmax can be multi xact. `t_xmax` may be multitransaction ID with HEAP_XMAX_IS_MULTI; subtransactions. `HEAP_XMAX_EXCL_LOCK`, `HEAP_XMAX_SHARED_LOCK` flags indicate row locks? Should be precise.\n- t_field3 command ID when not updated/deleted? For active tuple, cid used to compare command IDs within same xact; after update/delete, ctid? Actually t_ctid in header is self-reference or points to new version? Should understand:\nHeap tuple header has t_ctid: self-reference to this tuple in heap, or if tuple is updated, points to new version? `t_ctid` is \"self-reference to this tuple in heap. Note that if the tuple has been updated, t_ctid is set to point to the new version of the tuple.\" Hmm `HeapTupleHeader` t_ctid is self ctid initially. `t_field3.t_ctid.t_ctid` maybe old tuple chain pointer. Should recall:\n- `HeapTupleHeaderData.t_ctid`: self-reference to this tuple in heap. Note that if tuple has been updated, this points to the new version? In `heap_update`, new tuple's `t_ctid` = old? I'll recall source:\n```\nHeapTupleHeaderSetXmin(newtup, ...);\nHeapTupleHeaderSetXmax((HeapTupleHeader) newtup, ...);\nHeapTupleHeaderSetCmin...\nHeapTupleHeaderSetHotUpdated...\nHeapTupleHeaderSetMoved...\nnewtup->t_ctid = oldtup->t_self? \n...\nHeapTupleHeaderSetCmax(newtup->t_data,InvalidCommandId)?\n```\nActually `t_ctid` in header likely always self pointer, used for `HeapTupleGetCtid` and `ItemPointerEquals(&tuple->t_self, &tuple->t_data->t_ctid)`. `heap_update` sets `heap_copy_tuple_as_upper` etc. `t_ctid` of old tuple overwritten to new location? Index hints use old tuple's `t_ctid`? HOT chain traversal: old tuple's `t_ctid` points to next version? `heap_hot_search_buffer` follows `t_ctid` of old tuple? It uses `HeapTupleHeaderGetCtid(tuple->t_data)` maybe. Should verify.\n\nPostgres MVCC update chain: Each tuple has `t_ctid` which points to itself? In regular non-HOT update, old tuple's `t_ctid` points to new tuple? I recall from Postgres docs:\n- `t_ctid`: contains the (page, offset) of the current version of the tuple. If tuple has been updated, `t_ctid` points to new version? \"This is a self-reference to this tuple in the heap. Note that if the tuple has been updated, this points to the new version of the tuple.\" Contradiction self-reference.\nI'll recall `heap_update` source from memory:\n```\n/* Find a suitable free slot ... */\nnewtup->t_data->t_ctid = oldtup->t_self? \n```\nNo, `heap_form_tuple` sets `t_ctid` invalid? `heap_insert`:\n```\nheap_fill_tuple(tupleDesc, values, isnull, tuple->t_data, ...);\n...\ntuple->t_data->t_ctid = ...? \n```\nIn `heap_insert`, after lp:\n```\nif (HeapTupleHeaderIsHeapTuple(tuple->t_data))\n{\n  /* Initialize the tuple's ctid */\n  ItemPointerSet(&tuple->t_data->t_ctid, BlockIdGetBlockNumber(...), OffsetNumber...);\n}\n```\nPerhaps `t_ctid` is self always. `t_field3.t_ctid` stores ctid of old version? I'll not overstate. Can describe `ctid` as physical location/chain metadata and note version-dependent interpretation; avoid exact pointer semantics beyond common: `ctid` changes for non-HOT updates; HOT updates keep root ctid and chained via t_ctid. Should be accurate if saying ctid changes: In PostgreSQL, ctid of a row can change on UPDATE even HOT? Docs: \"ctid ... might change ... if row is updated, its ctid might or might not change, depending on whether HOT update ... In a HOT update, ctid remains unchanged?\" PostgreSQL docs: `ctid`: physical location of row version; \"Whenever a row is updated, its ctid changes. (In the case of a HOT update, the ctid of the row remains the same, but the ctid of the old row version points to the new row version.)\" I'll recall exactly: \"The ctid ... is a pair ... It can be used to join back to the latest version of the row. ... ctid of a row might change ...\". I'll avoid broad claims and explain root ctid stable for indexed columns HOT.\n\n- infomask: HEAP_HASNULL, HEAP_HASVARWIDTH, HEAP_XMIN_COMMITTED/INVALID/ABORTED, HEAP_XMIN_FROZEN, HEAP_XMAX_* flags, HEAP_XMAX_IS_MULTI, HEAP_UPDATED, HEAP_MOVED, HEAP_ONLY_TUPLE, HEAP_KEYS_UPDATED, etc. infomask2: HEAP_NATTS_MASK, HEAP_HOT_UPDATED, HEAP_KEYS_UPDATED? Should check: `HEAP_HOT_UPDATED 0x4000` in infomask2? `HEAP_KEYS_UPDATED 0x2000`? `HEAP_ONLY_TUPLE 0x8000`? I'll recall source:\n```\n#define HEAP_NATTS_MASK 0x07FF\n#define HEAP_HASNULL 0x0001\n#define HEAP_HASVARWIDTH 0x0002\n#define HEAP_HASEXTERNAL 0x0004\n#define HEAP_HASOBJOID_OLD 0x0008\n#define HEAP_XMAX_KEYSHR_LOCK 0x0010\n#define HEAP_COMBOCID_IS_VALID 0x0020\n#define HEAP_XMIN_INVALID 0x0040\n#define HEAP_XMIN_FROZEN (InvalidTransactionId) ...\n#define HEAP_XMAX_INVALID 0x0080\n#define HEAP_XMAX_EXCL_LOCK 0x0100\n#define HEAP_XMAX_SHARED_LOCK 0x0200\n#define HEAP_XMAX_IS_MULTI 0x0400\n#define HEAP_XMAX_LOCK_ONLY 0x0800\n#define HEAP_XMIN_COMMITTED 0x0100? \n...\n```\nDon't need list exact bit numbers. Mention flags at high level.\n\n- `t_hoff` header size including null bitmap, data starts there; null bitmap if any null; varlena data possibly TOAST external/compressed. Attribute alignment, padding. Heap page layout: page header 24 bytes? Page header `PageHeaderData` size 24, pd_lsn 8, pd_checksum 2, pd_flags 2, pd_lower 2, pd_upper 2, pd_special 2, pd_pagesize_version 2, pd_prune_xid 4 =24. ItemIdData line pointers 4 bytes each: lp_off 15 bits, lp_flags 2 bits, lp_len 15 bits. LP_NORMAL, LP_REDIRECT, LP_DEAD, LP_UNUSED. Page special space for btree etc; heap no special usually. Free space between line pointers and tuple data. Could include helpful.\n- tuple data alignment and varlena; TOAST not central but mention.\n\nMVCC visibility:\n- Each transaction snapshot has `xmin` (oldest xid still visible / snapshot horizon), `xmax` (next xid to assign + 1), `xip` in-progress list; `cid` command counter.\n- Transaction ID 32-bit, `LocalTransactionId` etc.\n- `HeapTupleSatisfiesMVCC`/`HeapTupleSatisfiesVisibility` rules:\n  - inserting xact must be committed and visible: if `xmin` == own xid, visible if command counter permits (cmin <= current cid; own changes; aborted own xact invisible), if other committed:\n    - if tuple hint says committed, visible unless snapshot weird? Frozen etc.\n    - otherwise `TransactionIdDidCommit(xmin)` and xid < snapshot->xmax and not in xip; and xid >= snapshot->xmin? Should be exact:\n```\nif (!TransactionIdIsValid(xmin)) ...\nif (xmin == myxact) ...\nif (HeapTupleHeaderXminCommitted(tuple)) ...\nelse if (TransactionIdDidAbort(xmin)) return false;\nelse if (xmin"
+  },
+  "lp_05_mpmc": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 2,
+   "tail_rep": 1
+  },
+  "lp_06_ssa": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_07_tcp": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 3,
+   "tail_rep": 1
+  },
+  "lp_08_k8s": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_09_gpu": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_10_raft": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 3,
+   "tail_rep": 1
+  },
+  "lp_11_sqlopt": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_12_crypto": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 3,
+   "tail_rep": 1
+  }
+ }
+}

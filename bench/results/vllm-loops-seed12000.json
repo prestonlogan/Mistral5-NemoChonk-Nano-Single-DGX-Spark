@@ -1,0 +1,112 @@
+{
+ "summary": {
+  "tag": "x12000",
+  "seed_base": 12000,
+  "wall_s": 808.76,
+  "passed": 11,
+  "total": 12,
+  "loops": 1,
+  "total_tokens": 49152
+ },
+ "items": {
+  "lp_01_tsdb": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_02_proxy": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 2,
+   "tail_rep": 1
+  },
+  "lp_03_fft": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_04_mvcc": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 2,
+   "tail_rep": 1
+  },
+  "lp_05_mpmc": {
+   "ok": false,
+   "tok": 4096,
+   "finish": "length",
+   "looped": true,
+   "max12": 7,
+   "tail_rep": 1,
+   "repeated_12gram": "break; } else if (dif < 0) return false; else pos =",
+   "repeated_tail": "",
+   "flagged_full_text": "Vibe needs to craft a response to the user: design and implement bounded lock-free MPMC ring buffer in C++20 with Vyukov sequence counters, cache-line padding, memory order proofs (acquire, release, acq_rel, seq_cst), backoff strategies, complete stress-test harness. Should deeply reason correctness, provide code compile C++20. Make sure algorithm correct, explain proofs memory order. Should decide interface, implementation. Perhaps based on Vyukov bounded MPMC queue. Should include producers multiple consumers, bounded capacity power of two, sequence counters per slot, head/tail cache line padded, sequence. Should have memory orders precise.\n\nI need produce robust implementation with enqueue/dequeue, backoff strategy. Stress harness. Should prove correctness and discuss memory order relax/acq_rel/seq_cst. User requests memory order proofs (acquire, release, acq_rel, seq_cst) perhaps expects use all appropriately and proof. Vyukov original:\nbool enqueue(const T& data) {\n cell_t* cell;\n size_t pos = buffer_.producer_pos.load(relaxed);\n for (;;) {\n  cell = &buffer_[pos & buffer_mask];\n  size_t seq = cell->sequence.load(acquire);\n  intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n  if (dif == 0) {\n    if (buffer_.producer_pos.compare_exchange_weak(pos, pos+1,\n       relaxed)) break;\n  } else if (dif < 0) return false;\n  else pos = buffer_.producer_pos.load(relaxed);\n }\n cell->data = data;\n cell->sequence.store(pos+1, release);\n return true;\n}\nbool dequeue(T& data) {\n cell_t* cell;\n size_t pos = buffer_.consumer_pos.load(relaxed);\n for (;;) {\n  cell = &buffer_[pos & buffer_mask];\n  size_t seq = cell->sequence.load(acquire);\n  intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n  if (dif == 0) {\n   if (buffer_.consumer_pos.compare_exchange_weak(pos, pos+1,\n      relaxed)) break;\n  } else if (dif < 0) return false;\n  else pos = buffer_.consumer_pos.load(relaxed);\n }\n data = cell->data;\n cell->sequence.store(pos+buffer_mask+1, release);\n return true;\n}\nInit seq i. enqueue initial pos 0: seq=0 dif0, claim pos=1, write, seq=1 release. dequeue pos=0 seq=1? Wait original initialization seq i+1? I'll recall exact Vyukov code. From memory:\nclass MPMCQueue {\n struct Cell { std::atomic<size_t> sequence_; T data_; };\n Cell* buffer_;\n size_t buffer_mask_;\n alignas(64) std::atomic<size_t> enqueue_pos_;\n alignas(64) std::atomic<size_t> dequeue_pos_;\npublic:\n MPMCQueue(size_t buffer_size) {\n  ...\n  buffer_mask_ = buffer_size - 1;\n  for (size_t i = 0; i < buffer_size; i += 1)\n   buffer_[i].sequence_.store(i, memory_order_relaxed);\n  enqueue_pos_.store(0, memory_order_relaxed);\n  dequeue_pos_.store(0, memory_order_relaxed);\n }\n bool enqueue(const T& data) {\n  Cell* cell;\n  size_t pos = enqueue_pos_.load(memory_order_relaxed);\n  for (;;) {\n   cell = buffer_ + (pos & buffer_mask_);\n   size_t seq = cell->sequence_.load(memory_order_acquire);\n   intptr_t dif = (intptr_t)(seq - pos);\n   if (dif == 0) {\n    if (enqueue_pos_.compare_exchange_weak(pos, pos+1,\n         memory_order_relaxed))\n       break;\n   } else if (dif < 0) return false;\n   else pos = enqueue_pos_.load(memory_order_relaxed);\n  }\n  cell->data_ = data;\n  cell->sequence_.store(pos+1, memory_order_release);\n  return true;\n }\n bool dequeue(T& data) {\n  Cell* cell;\n  size_t pos = dequeue_pos_.load(memory_order_relaxed);\n  for (;;) {\n   cell = buffer_ + (pos & buffer_mask_);\n   size_t seq = cell->sequence_.load(memory_order_acquire);\n   intptr_t dif = (intptr_t)(seq - pos);\n   if (dif == 0) {\n    if (dequeue_pos_.compare_exchange_weak(pos, pos+1,\n         memory_order_relaxed))\n       break;\n   } else if (dif < 0) return false;\n   else pos = dequeue_pos_.load(memory_order_relaxed);\n  }\n  data = cell->data_;\n  cell->sequence_.store(pos + buffer_mask_ + 1, memory_order_release);\n  return true;\n }\n };\nYes init seq i. Enqueue pos0 seq0 dif0 claim. Producer pos1 cell1 seq1 etc. Producer pos=capacity cell0 seq0, seq-pos = -capacity <0 => full until consumer frees cell0 by seq=pos(mask+1) = 0+capacity = capacity. Then producer pos capacity seq capacity dif0 claim and sequence store pos+1 = capacity+1. Dequeue pos0: cell0 after enqueue seq1, dif seq-pos=1 not 0, >0, so reload consumer pos; that seems wrong: original dequeue expected dif==0? Hmm original initialization perhaps dequeue_pos_=0 and enqueue pos=0, after enqueue seq=pos+1, dequeue pos? It loads dequeue_pos_=0; seq=1, pos=0, dif=1, else pos=dequeue_pos load 0 infinite. So my recollection off: In dequeue compare seq to pos+1? I'll find exact algorithm mentally from 1024cores:\nbool enqueue(const T& data)\n{\n\tcell_t*\tcell;\n\tsize_t\tpos = enqueue_pos_.load(memory_order_relaxed);\n\tfor (;;)\n\t{\n\t\tcell = &buffer_[pos & buffer_mask_];\n\t\tsize_t seq = cell->sequence_.load(memory_order_acquire);\n\t\tintptr_t dif = (intptr_t)(seq - pos);\n\t\tif (dif == 0)\n\t\t{\n\t\t\tif (enqueue_pos_.compare_exchange_weak(pos, pos+1,\n\t\t\t\tmemory_order_relaxed))\n\t\t\t\tbreak;\n\t\t}\n\t\telse if (dif < 0)\n\t\t\treturn false;\n\t\telse\n\t\t\tpos = enqueue_pos_.load(memory_order_relaxed);\n\t}\n\tcell->data_ = data;\n\tcell->sequence_.store(pos+1, memory_order_release);\n\treturn true;\n}\nbool dequeue(T& data)\n{\n\tcell_t* cell;\n\tsize_t pos = dequeue_pos_.load(memory_order_relaxed);\n\tfor (;;)\n\t{\n\t\tcell = &buffer_[pos & buffer_mask_];\n\t\tsize_t seq = cell->sequence_.load(memory_order_acquire);\n\t\tintptr_t dif = (intptr_t)(seq - pos);\n\t\tif (dif == 0)\n\t\t{\n\t\t\tif (dequeue_pos_.compare_exchange_weak(pos, pos+1,\n\t\t\t\tmemory_order_relaxed))\n\t\t\t\tbreak;\n\t\t}\n\t\telse if (dif < 0)\n\t\t\treturn false;\n\t\telse\n\t\t\tpos = dequeue_pos_.load(memory_order_relaxed);\n\t}\n\tdata = cell->data_;\n\tcell->sequence_.store(pos+buffer_mask_+1, memory_order_release);\n\treturn true;\n}\nThis indeed looks inconsistent if init sequences? Perhaps init enqueue_pos=0 dequeue_pos=0, sequence i, but dequeue initial after enqueue sequence 1, dif=1. Wait perhaps dequeue uses dif = seq - (pos+1)? I recall reading this code many times. I'll recall actual from github:\nconstructor:\nfor (size_t i = 0; i < buffer_size; i += 1)\n    buffer_[i].sequence_.store(i, memory_order_relaxed);\n\nenqueue_pos_.store(0, memory_order_relaxed);\ndequeue_pos_.store(0, memory_order_relaxed);\nPerhaps enqueue cell sequence store(pos+1), dequeue loads cell seq and dif = (intptr_t)(seq - pos); if dif == 0 ... This would only work if dequeue_pos initialized 1? No.\n\nI recall original code uses sequence initialization i+1? I'll reason from standard algorithm often:\ninit seq[i]=i\nenqueue:\npos=enq_pos\nseq=cell.seq\ndif=seq-pos\nif dif==0 claim; write seq=pos+1\ndequeue:\npos=deq_pos\nseq=cell.seq\ndif=seq-pos\nif dif==0 claim; read; seq=pos+capacity\nFor dequeue to work after enqueue, dequeue pos should equal published sequence, so deq pos starts 1. But deq pos starts 0? Perhaps enqueue stores pos+1 and dequeue uses sequence expected pos+1? Yes likely original dequeue:\nsize_t pos = dequeue_pos_.load(relaxed);\nfor {\n cell=...\n size_t seq=cell.sequence.load(acquire);\n intptr_t dif = (intptr_t)(seq - pos);\n if (dif == 0) ... // if dequeue pos initialized 1? \n...\n cell.sequence.store(pos + buffer_mask_, release)? Hmm.\n\nI'll search memory from known code in my trained knowledge (no internet). I recall exact snippets from 1024cores.net:\nbool dequeue(T& data)\n{\n\tcell_t*\tcell;\n\tsize_t\tpos = dequeue_pos_.load(memory_order_relaxed);\n\n\tfor (;;)\n\t{\n\t\tcell = &buffer_[pos & buffer_mask_];\n\t\tsize_t seq = cell->sequence_.load(memory_order_acquire);\n\t\tintptr_t dif = (intptr_t)(seq - pos);\n\n\t\tif (dif == 0)\n\t\t{\n\t\t\tif (dequeue_pos_.compare_exchange_weak(pos, pos+1,\n\t\t\t\tmemory_order_relaxed))\n\t\t\t\tbreak;\n\t\t}\n\t\telse if (dif < 0)\n\t\t\treturn false;\n\t\telse\n\t\t\tpos = dequeue_pos_.load(memory_order_relaxed);\n\t}\n\n\tdata = cell->data_;\n\tcell->sequence_.store(pos + buffer_mask_ + 1, memory_order_release);\n\n\treturn true;\n}\nCould be dequeue_pos initialized 1? Constructor perhaps enqueue_pos_.store(0), dequeue_pos_.store(0). Hmm.\n\nI'll derive own correct algorithm cleanly.\n\nUse per-slot sequence with ticket positions. Producer ticket p increments from 0. Consumer ticket c increments from 0. Slot sequence states:\n- Initially seq = slot index i, for producer p where p % N = i and p >= i? At p=i, seq=i, ready for writing.\n- After producer writes ticket p, publish seq = p+1 (odd/even?).\n- Consumer for ticket c expects seq = c+1, not c. On claim, reads data, then release seq = c + N (free for producer ticket c+N? Producer p=c+N expects seq=p=c+N, yes).\nSo producer expected seq=p. Consumer expected seq=c+1.\nProducer initial seq i, p=i for first cycle. After consume ticket c, seq=c+N, producer p=c+N expects seq p. Good.\nProducer full detection: if seq < p signed difference -> not free yet. If seq > p stale, reload p. Consumer empty detection: expected c+1. Initially c=0, slot seq=0; seq < 1 -> empty. If producer has published seq=1, match. If seq > c+1, cell has advanced beyond this consumer's ticket (stale) reload c. On consumer claim c, set seq = c+N (for N capacity), which is > c+1 unless N? N>=2; for N=2, c+N=c+2 > c+1. Future producer p=c+N sees seq=p. Fine. After next produce p=c+N, publish p+1=c+N+1. Next consumer c'=c+N expects c'+1=c+N+1. Good.\n\nCould alternatively define consumer pos as next sequence number starting 1 and index (pos-1)&mask, claim pos->pos+1, release pos+N? I'll formulate to simplify code perhaps use canonical with consumer sequence = c+1 and compare. I can implement clear.\n\nPotential wrap-around issues: size_t unsigned wrap and signed subtraction. Original uses intptr_t dif = (intptr_t)(seq - pos) to handle wrap, assuming distance < half range. I should mention ticket counters must not wrap in a way that breaks; use uintptr_t and std::make_signed? Should be robust. Use sequence comparison via unsigned modular arithmetic perhaps avoid signed overflow implementation-defined. In C++20 conversion unsigned to signed if out of range implementation-defined (since C++20? unique congruent? Still perhaps). I can use difference helper using std::ptrdiff_t? Standard algorithm uses intptr_t. For realistic runtime tickets won't wrap. Could explicitly state requires capacity <= 2^(bits-1) and no more than 2^(bits-1) outstanding? I'll analyze. I can avoid wrap entirely by using unsigned __int128? Not standard. Use sequence counters and epoch with unsigned wrap plus modular comparison. Should code correct for practical, document wrap assumption. User likely expects standard Vyukov implementation. I can use intptr_t dif = static_cast<intptr_t>(seq - pos); standard pattern. Static assert sizeof etc. Fine.\n\nMemory ordering: Should carefully prove. Standard original uses acquire on cell seq and release on publication/free; head/tail CAS relaxed. Is this sufficient for MPMC? Should scrutinize: enqueue consumer data read synchronized by release sequence store and acquire load reading that value. Producer writing data then release store seq=p+1. Consumer acquire load seq=p+1, so sees writes before. Consumer read data then release store seq=c+N; producer acquire load seq=p (p=c+N) before writing, so sees consumer's prior reads? Release store orders prior reads? Release operation prevents prior reads/writes from moving after, acquire load synchronizes and makes prior reads? For data race on cell data: consumer reads cell data, producer writes same slot after acquire of seq release. Does release store after read and acquire load ensure no data race? C++ happens-before includes reads? A read doesn't have \"happens-before\" in way? sequenced-before read -> release store, synchronize-with acquire load -> producer sequenced after, so read happens-before write, no concurrent conflicting accesses. Yes.\n\nHead/tail CAS relaxed: Does claimant know it uniquely owns ticket? compare_exchange_weak relaxed atomic RMW total modification order and reads head value. It only needs atomic head/tail. Could losing claimant retry. Could producer's seq acquire load be stale and cause false full? Lock-free not wait-free, can return false spuriously due stale? Linearizability of bounded queue? Should examine. Standard Vyukov enqueue/dequeue return false if full/empty based on seq. Atomic acquire loads can read older values, but coherence and modification order plus head/tail reload ensure perhaps okay. Should prove enough.\n\nCache line padding: struct alignas(64) Cell { std::atomic<size_t> sequence; T value; }; If T large, padding? Head/tail separate alignas(64) Ticket { atomic<size_t> value; char pad[64 - sizeof...]}? alignas(64) on atomic member inside queue may not ensure separate cache lines if struct? I can define:\nstatic constexpr size_t cache_line = 64;\nstruct alignas(64) Cell {\n std::atomic<std::size_t> sequence{0};\n T value{};\n};\nstruct alignas(64) ProducerTicket { std::atomic<std::size_t> value{0}; };\nstruct alignas(64) ConsumerTicket { std::atomic<std::size_t> value{0}; };\nalignas(64) members? If class members have alignas(64) types, compiler places each at aligned offset and size multiple of alignment due struct alignment, so distinct cache lines. Cell includes T, may be bigger than 64, okay each cell starts new line; false sharing between sequence and value? For cell padding, sequence and value share cache line intentionally? In original, cell sequence + data same cache line, possible false sharing between cell metadata and data but cells separate. User asks cache-line padding likely queue head/tail and cells. Could separate sequence and data to avoid false sharing? Should design high quality. I can make Slot with alignas(64) std::atomic<size_t> sequence; T value; but if T value shares line with seq, producers/consumers different slots? Sequence and value in same slot accessed at different phases, not major. But cache-line padding of Slot alignas ensures no adjacent slots share line. For small T, sizeof(Slot)=64. For T bigger, aligned. Head/tail alignas. Good.\n\nDynamic allocation: bounded ring buffer capacity known at construction. Could use std::unique_ptr<Slot[]> but Slot alignment and new handles alignas. Capacity power of two >=2. Slot default constructor requires T default constructible because Slot value{}; I might want support non-default-constructible T? Simpler require default constructible T for dequeued output and storage. Or use std::optional<T> value; Slot default constructs no T, enqueue assign, dequeue move. optional accesses and synchronization. Use std::optional<T> value; allows non-default? enqueue(const T&) requires copy assignable into optional? optional::emplace requires constructor. dequeue(T& out) uses out = std::move(*value) requiring move assignable. Could provide enqueue(T value) and dequeue() returning T? Should handle empty. I can design generic MPMC queue for trivially copyable or movable data, using std::optional<T>. Interface:\nbool enqueue(const T& value) { return enqueue_impl(value); }\nbool enqueue(T&& value) ...\nbool try_dequeue(T& out) ...\nRequires T copy/move constructible/assignable. Could simplify `bool enqueue(T value)` and `bool try_dequeue(T& out)` with `slot.value.emplace(std::move(value))`, `out = std::move(*slot.value); slot.value.reset();`. Requires move assignable T. Stress uses uint64_t. Document requirements. Or use `std::optional<T>` and return `std::optional<T> try_dequeue()`; constructs T by move, no out assignment. Interface:\nbool enqueue(const T& value) { return enqueue_impl([&](T& dest){ dest = value; }); } etc complicated.\n`bool enqueue(T value)` by value, supports lvalues copy into param and rvalues move. `std::optional<T> try_dequeue()` returns optional, `return std::move(*"
+  },
+  "lp_06_ssa": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_07_tcp": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 3,
+   "tail_rep": 1
+  },
+  "lp_08_k8s": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_09_gpu": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_10_raft": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 2,
+   "tail_rep": 1
+  },
+  "lp_11_sqlopt": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 1,
+   "tail_rep": 1
+  },
+  "lp_12_crypto": {
+   "ok": true,
+   "tok": 4096,
+   "finish": "length",
+   "looped": false,
+   "max12": 2,
+   "tail_rep": 1
+  }
+ }
+}

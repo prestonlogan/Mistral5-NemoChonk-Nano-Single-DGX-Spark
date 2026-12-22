@@ -1,36 +1,36 @@
 {
  "benchmark": "nemochonk_agent_v1",
- "timestamp_utc": "2026-12-20T07:44:45Z",
+ "timestamp_utc": "2026-12-22T00:20:21Z",
  "url": "http://127.0.0.1:8000",
  "model": "NemoChonk-Nano-95B",
  "reps": 2,
  "mem_available_gib": {
-  "start": 13.15,
-  "end": 13.16
+  "start": 14.7,
+  "end": 14.69
  },
  "summary": {
-  "median_tok_s": 72.64,
-  "mean_tok_s": 72.02,
-  "stdev_tok_s": 6.54,
-  "turn2_median_tok_s": 69.22,
-  "median_turn2_ttft_s": 0.2072,
+  "median_tok_s": 79.37,
+  "mean_tok_s": 79.67,
+  "stdev_tok_s": 3.8,
+  "turn2_median_tok_s": 79.91,
+  "median_turn2_ttft_s": 0.16,
   "tool_call_rate": "8/8",
   "degenerated_trajectories": 0,
-  "total_output_tokens": 2212
+  "total_output_tokens": 2136
  },
  "trajectories": [
   {
    "scenario": "agent_retry_bug",
    "called_tool_turn1": true,
    "degenerated": false,
-   "total_completion_tokens": 308,
-   "weighted_decode_tok_s": 68.83,
+   "total_completion_tokens": 295,
+   "weighted_decode_tok_s": 78.91,
    "turn1": {
-    "decode_tok_s": 69.37,
-    "ttft_s": 0.3006,
+    "decode_tok_s": 75.59,
+    "ttft_s": 0.1258,
     "prompt_tokens": 542,
-    "cached_tokens": 0,
-    "completion_tokens": 168,
+    "cached_tokens": 512,
+    "completion_tokens": 154,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "read_file",
@@ -38,11 +38,11 @@
     ]
    },
    "turn2": {
-    "decode_tok_s": 68.2,
-    "ttft_s": 0.2555,
+    "decode_tok_s": 82.89,
+    "ttft_s": 0.1486,
     "prompt_tokens": 815,
-    "cached_tokens": 512,
-    "completion_tokens": 140,
+    "cached_tokens": 768,
+    "completion_tokens": 141,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "search_code",
@@ -55,25 +55,25 @@
    "scenario": "agent_kv_allocator",
    "called_tool_turn1": true,
    "degenerated": false,
-   "total_completion_tokens": 261,
-   "weighted_decode_tok_s": 72.63,
+   "total_completion_tokens": 254,
+   "weighted_decode_tok_s": 76.44,
    "turn1": {
-    "decode_tok_s": 82.84,
-    "ttft_s": 0.2813,
+    "decode_tok_s": 79.02,
+    "ttft_s": 0.1132,
     "prompt_tokens": 532,
-    "cached_tokens": 64,
-    "completion_tokens": 87,
+    "cached_tokens": 512,
+    "completion_tokens": 49,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "read_file"
     ]
    },
    "turn2": {
-    "decode_tok_s": 68.44,
-    "ttft_s": 0.3127,
+    "decode_tok_s": 75.85,
+    "ttft_s": 0.3037,
     "prompt_tokens": 762,
     "cached_tokens": 512,
-    "completion_tokens": 174,
+    "completion_tokens": 205,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "search_code",
@@ -87,25 +87,25 @@
    "scenario": "agent_sql_migration",
    "called_tool_turn1": true,
    "degenerated": false,
-   "total_completion_tokens": 330,
-   "weighted_decode_tok_s": 59.72,
+   "total_completion_tokens": 210,
+   "weighted_decode_tok_s": 78.71,
    "turn1": {
-    "decode_tok_s": 84.53,
-    "ttft_s": 0.2273,
+    "decode_tok_s": 85.23,
+    "ttft_s": 0.1169,
     "prompt_tokens": 533,
-    "cached_tokens": 448,
-    "completion_tokens": 48,
+    "cached_tokens": 512,
+    "completion_tokens": 56,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "list_files"
     ]
    },
    "turn2": {
-    "decode_tok_s": 56.93,
-    "ttft_s": 0.2452,
+    "decode_tok_s": 76.61,
+    "ttft_s": 0.1565,
     "prompt_tokens": 633,
-    "cached_tokens": 512,
-    "completion_tokens": 282,
+    "cached_tokens": 576,
+    "completion_tokens": 154,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "read_file",
@@ -119,25 +119,25 @@
    "scenario": "agent_cuda_align",
    "called_tool_turn1": true,
    "degenerated": false,
-   "total_completion_tokens": 282,
-   "weighted_decode_tok_s": 79.53,
+   "total_completion_tokens": 251,
+   "weighted_decode_tok_s": 79.92,
    "turn1": {
-    "decode_tok_s": 81.5,
-    "ttft_s": 0.2341,
+    "decode_tok_s": 73.35,
+    "ttft_s": 0.1185,
     "prompt_tokens": 536,
-    "cached_tokens": 448,
-    "completion_tokens": 28,
+    "cached_tokens": 512,
+    "completion_tokens": 48,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "search_code"
     ]
    },
    "turn2": {
-    "decode_tok_s": 79.33,
-    "ttft_s": 0.2957,
+    "decode_tok_s": 81.62,
+    "ttft_s": 0.1656,
     "prompt_tokens": 701,
-    "cached_tokens": 512,
-    "completion_tokens": 254,
+    "cached_tokens": 640,
+    "completion_tokens": 203,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "read_file",
@@ -152,14 +152,14 @@
    "scenario": "agent_retry_bug",
    "called_tool_turn1": true,
    "degenerated": false,
-   "total_completion_tokens": 297,
-   "weighted_decode_tok_s": 68.7,
+   "total_completion_tokens": 378,
+   "weighted_decode_tok_s": 73.83,
    "turn1": {
-    "decode_tok_s": 68.74,
-    "ttft_s": 0.1334,
+    "decode_tok_s": 74.46,
+    "ttft_s": 0.1291,
     "prompt_tokens": 542,
     "cached_tokens": 512,
-    "completion_tokens": 105,
+    "completion_tokens": 162,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "read_file",
@@ -167,15 +167,15 @@
     ]
    },
    "turn2": {
-    "decode_tok_s": 68.68,
-    "ttft_s": 0.1534,
-    "prompt_tokens": 815,
-    "cached_tokens": 768,
-    "completion_tokens": 192,
+    "decode_tok_s": 73.36,
+    "ttft_s": 0.0836,
+    "prompt_tokens": 839,
+    "cached_tokens": 832,
+    "completion_tokens": 216,
     "finish_reason": "tool_calls",
     "tool_calls": [
-     "list_files",
-     "search_code"
+     "search_code",
+     "list_files"
     ]
    },
    "rep": 1
@@ -184,29 +184,30 @@
    "scenario": "agent_kv_allocator",
    "called_tool_turn1": true,
    "degenerated": false,
-   "total_completion_tokens": 171,
-   "weighted_decode_tok_s": 80.15,
+   "total_completion_tokens": 207,
+   "weighted_decode_tok_s": 85.64,
    "turn1": {
-    "decode_tok_s": 89.93,
-    "ttft_s": 0.1172,
+    "decode_tok_s": 88.46,
+    "ttft_s": 0.1155,
     "prompt_tokens": 532,
     "cached_tokens": 512,
-    "completion_tokens": 94,
+    "completion_tokens": 90,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "read_file"
     ]
    },
    "turn2": {
-    "decode_tok_s": 70.74,
-    "ttft_s": 0.1656,
+    "decode_tok_s": 83.59,
+    "ttft_s": 0.1606,
     "prompt_tokens": 762,
     "cached_tokens": 704,
-    "completion_tokens": 77,
+    "completion_tokens": 117,
     "finish_reason": "tool_calls",
     "tool_calls": [
+     "search_code",
      "list_files",
-     "search_code"
+     "list_files"
     ]
    },
    "rep": 1
@@ -215,25 +216,25 @@
    "scenario": "agent_sql_migration",
    "called_tool_turn1": true,
    "degenerated": false,
-   "total_completion_tokens": 250,
-   "weighted_decode_tok_s": 72.66,
+   "total_completion_tokens": 241,
+   "weighted_decode_tok_s": 79.83,
    "turn1": {
-    "decode_tok_s": 76.46,
-    "ttft_s": 0.1202,
+    "decode_tok_s": 83.2,
+    "ttft_s": 0.1158,
     "prompt_tokens": 533,
     "cached_tokens": 512,
-    "completion_tokens": 114,
+    "completion_tokens": 82,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "list_files"
     ]
    },
    "turn2": {
-    "decode_tok_s": 69.76,
-    "ttft_s": 0.1642,
+    "decode_tok_s": 78.21,
+    "ttft_s": 0.1595,
     "prompt_tokens": 633,
     "cached_tokens": 576,
-    "completion_tokens": 136,
+    "completion_tokens": 159,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "read_file",
@@ -247,30 +248,31 @@
    "scenario": "agent_cuda_align",
    "called_tool_turn1": true,
    "degenerated": false,
-   "total_completion_tokens": 313,
-   "weighted_decode_tok_s": 73.96,
+   "total_completion_tokens": 300,
+   "weighted_decode_tok_s": 84.06,
    "turn1": {
-    "decode_tok_s": 91.42,
-    "ttft_s": 0.1239,
+    "decode_tok_s": 105.89,
+    "ttft_s": 0.1205,
     "prompt_tokens": 536,
     "cached_tokens": 512,
-    "completion_tokens": 59,
+    "completion_tokens": 33,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "search_code"
     ]
    },
    "turn2": {
-    "decode_tok_s": 70.86,
-    "ttft_s": 0.1692,
+    "decode_tok_s": 82.03,
+    "ttft_s": 0.1647,
     "prompt_tokens": 701,
     "cached_tokens": 640,
-    "completion_tokens": 254,
+    "completion_tokens": 267,
     "finish_reason": "tool_calls",
     "tool_calls": [
      "read_file",
      "read_file",
-     "search_code"
+     "search_code",
+     "list_files"
     ]
    },
    "rep": 1

@@ -2,14 +2,14 @@
  "summary": {
   "tag": "h2h4",
   "seed_base": 4000,
-  "wall_s": 283.3,
+  "wall_s": 267.18,
   "total_passed": 58,
   "total_checks": 60,
   "m1_math": "20/20",
-  "m2_code": "14/16",
+  "m2_code": "16/16",
   "m3_tool": "8/8",
-  "m4_long": "8/8 (loops=0)",
-  "m5_abilities": "8/8"
+  "m4_long": "7/8 (loops=1)",
+  "m5_abilities": "7/8"
  },
  "m1": {
   "passed": 20,
@@ -31,194 +31,194 @@
     "ok": true,
     "got": "60",
     "expected": "60",
-    "tok": 77
+    "tok": 112
    },
    "m1_04": {
     "ok": true,
     "got": "70",
     "expected": "70",
-    "tok": 34
+    "tok": 65
    },
    "m1_05": {
     "ok": true,
     "got": "9",
     "expected": "9",
-    "tok": 169
+    "tok": 133
    },
    "m1_06": {
     "ok": true,
     "got": "24",
     "expected": "24",
-    "tok": 106
+    "tok": 92
    },
    "m1_07": {
     "ok": true,
     "got": "1464",
     "expected": "1464",
-    "tok": 289
+    "tok": 584
    },
    "m1_08": {
     "ok": true,
     "got": "84",
     "expected": "84",
-    "tok": 79
+    "tok": 62
    },
    "m1_09": {
     "ok": true,
     "got": "-160",
     "expected": "-160",
-    "tok": 92
+    "tok": 119
    },
    "m1_10": {
     "ok": true,
     "got": "23",
     "expected": "23",
-    "tok": 150
+    "tok": 149
    },
    "m1_11": {
     "ok": true,
     "got": "23",
     "expected": "23",
-    "tok": 75
+    "tok": 115
    },
    "m1_12": {
     "ok": true,
     "got": "24",
     "expected": "24",
-    "tok": 66
+    "tok": 58
    },
    "m1_13": {
     "ok": true,
     "got": "191",
     "expected": "191",
-    "tok": 97
+    "tok": 249
    },
    "m1_14": {
     "ok": true,
     "got": "84",
     "expected": "84",
-    "tok": 154
+    "tok": 153
    },
    "m1_15": {
     "ok": true,
     "got": "126",
     "expected": "126",
-    "tok": 132
+    "tok": 109
    },
    "m1_16": {
     "ok": true,
     "got": "12",
     "expected": "12",
-    "tok": 152
+    "tok": 158
    },
    "m1_17": {
     "ok": true,
     "got": "64",
     "expected": "64",
-    "tok": 99
+    "tok": 103
    },
    "m1_18": {
     "ok": true,
     "got": "24",
     "expected": "24",
-    "tok": 48
+    "tok": 50
    },
    "m1_19": {
     "ok": true,
     "got": "44",
     "expected": "44",
-    "tok": 292
+    "tok": 282
    },
    "m1_20": {
     "ok": true,
     "got": "63",
     "expected": "63",
-    "tok": 83
+    "tok": 78
    }
   }
  },
  "m2": {
-  "passed": 14,
+  "passed": 16,
   "total": 16,
   "items": {
    "m2_01": {
     "ok": true,
-    "tok": 586,
+    "tok": 505,
     "err": ""
    },
    "m2_02": {
     "ok": true,
-    "tok": 345,
+    "tok": 329,
     "err": ""
    },
    "m2_03": {
-    "ok": false,
-    "tok": 2048,
-    "err": "  File \"/tmp/tmpht2m3jt4.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    "ok": true,
+    "tok": 1688,
+    "err": ""
    },
    "m2_04": {
     "ok": true,
-    "tok": 575,
+    "tok": 674,
     "err": ""
    },
    "m2_05": {
     "ok": true,
-    "tok": 589,
+    "tok": 439,
     "err": ""
    },
    "m2_06": {
     "ok": true,
-    "tok": 442,
+    "tok": 566,
     "err": ""
    },
    "m2_07": {
     "ok": true,
-    "tok": 1190,
+    "tok": 1167,
     "err": ""
    },
    "m2_08": {
-    "ok": false,
-    "tok": 2048,
-    "err": "  File \"/tmp/tmp2495dx3y.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    "ok": true,
+    "tok": 1353,
+    "err": ""
    },
    "m2_09": {
     "ok": true,
-    "tok": 228,
+    "tok": 159,
     "err": ""
    },
    "m2_10": {
     "ok": true,
-    "tok": 901,
+    "tok": 1241,
     "err": ""
    },
    "m2_11": {
     "ok": true,
-    "tok": 649,
+    "tok": 648,
     "err": ""
    },
    "m2_12": {
     "ok": true,
-    "tok": 942,
+    "tok": 777,
     "err": ""
    },
    "m2_13": {
     "ok": true,
-    "tok": 746,
+    "tok": 831,
     "err": ""
    },
    "m2_14": {
     "ok": true,
-    "tok": 649,
+    "tok": 1268,
     "err": ""
    },
    "m2_15": {
     "ok": true,
-    "tok": 572,
+    "tok": 793,
     "err": ""
    },
    "m2_16": {
     "ok": true,
-    "tok": 678,
+    "tok": 516,
     "err": ""
    }
   }
@@ -231,7 +231,7 @@
     "ok": true,
     "calls": [
      {
-      "id": "call_7feea2bb9b7a4206855056a6",
+      "id": "call_85fc0a024367487f825aec9f",
       "type": "function",
       "function": {
        "name": "get_weather",
@@ -290,8 +290,8 @@
   }
  },
  "m4": {
-  "passed": 8,
-  "loops": 0,
+  "passed": 7,
+  "loops": 1,
   "total": 8,
   "items": {
    "m4_arch": {
@@ -319,19 +319,22 @@
     "tail_rep": 1
    },
    "m4_db": {
-    "ok": true,
+    "ok": false,
     "tok": 2048,
     "finish": "length",
-    "looped": false,
-    "max12": 2,
-    "tail_rep": 1
+    "looped": true,
+    "max12": 4,
+    "tail_rep": 1,
+    "repeated_12gram": "parameter is meaningful only if max_pred_locks_per_relation is set to a value greater",
+    "repeated_tail": "",
+    "flagged_full_text": "I need craft a deep technical response on MVCC and SSI PostgreSQL, covering tuple visibility rules, XID wraparound, SIREAD locks, rw-antidependency cycles, and vacuum interactions. Should be accurate and detailed. Should think through the nuances of PostgreSQL internals and versions. User's eval label is irrelevant. I should explain MVCC, visibility rules with xmin/xmax, commit status, snapshots, transaction IDs, subtransactions, and commands; heap tuple layout; HOT, updated tuples, chain, and dead tuples; visibility across the snapshot; the catalog; vacuum and XID wrap, freeze, age, 2, etc. SSI details: Serializable Snapshot Isolation in PostgreSQL, introduced in 9.1; rw-antidependency tracking with SIREAD locks (Serializable Read) on pages/tuples; the predicate lock model at page granularity? Should have precision. PostgreSQL SSI implementation: based on the Serialized Snapshot Isolation paper by Cahill et al.; uses SIREAD locks on pages, and sometimes tuple? I'll recall the detailed docs.\n\nPostgreSQL docs: explicit locking and concurrency, transaction isolation, and 13.2.1. Read Committed, Repeatable Read, Serializable. \"Serializable Snapshot Isolation\" \u2014 transactions running at the serializable isolation level read from the snapshot as of the start of the transaction, as in repeatable read, but the scheduler checks for serialization anomalies among concurrent serializable transactions and aborts those that are not serializably consistent. This is accomplished by tracking reads and writes to database objects and detecting dangerous situations that could indicate a serialization anomaly. Unlike most other database systems, abnormal exits are not caused by locking a datum that another concurrent transaction is reading. Instead, the system determines which transaction to roll back. Note that this allows the application to run without blocking, while still producing correct output.\n\n\"When a transaction runs at the serializable isolation level, the database system sees to it that the output of the concurrently running transactions is 'as if' the transactions had run serially (one after the other), in some order.\" \"In Read Committed mode, each command sees a snapshot taken as of the start of the command. In Repeatable Read and Serializable modes, the same snapshot is seen for the duration of the transaction.\"\n\nPostgreSQL SSI: it doesn't lock reads. \"SIREAD locks\" are locks on predicates \u2014 pages? Documentation for pg_stat_database: \"xact_commit\", \"blks_read\", \"deadlocks\"; pg_stat_database_conflicts. `pg_stat_database` has \"conflicts\" \u2014 queries canceled due to conflicts with recovery. \"pg_stat_activity\" wait events. GUCs: `default_transaction_isolation`, `max_pred_locks_per_transaction`, `max_pred_locks_per_relation`, `max_pred_locks_per_page`. These indicate the predicate lock table memory. Predicate locks are at relation, page, and tuple granularity, like regular locks? `max_pred_locks_per_transaction` \u2014 \"the maximum number of predicate-locks that can be held by a transaction. This is the average number of predicate locks distributed over all running transactions; if you are running many transactions that each touch many relations, you may need to raise this parameter. The default value is 64. ... Note that this is the maximum number of predicate locks that can be held by a transaction, not the number of predicate locks that can be held by the system.\" Actually the docs: max_pred_locks_per_transaction \u2014 the maximum number of predicate-locks that can be held by any one transaction. This is the average number of predicate locks distributed over all running transactions; if you run many transactions that each touch many relations, you may need to raise this parameter. The default is 64. max_pred_locks_per_relation \u2014 the maximum number of predicate-locks per relation. This is the average number of relation locks distributed over all relations in the database; if there are many distinct relations that are touched by transactions, you may need to raise this parameter. The default is 64. max_pred_locks_per_page \u2014 controls the average number of page-level locks per relation. This parameter is meaningful only if max_pred_locks_per_relation is set to a value greater than max_pred_locks_per_relation? I'll recall the exact wording: \"This parameter is meaningful only if max_pred_locks_per_relation is set to a value greater than max_pred_locks_per_relation\" \u2014 no. It could be: \"This parameter is meaningful only if max_pred_locks_per_relation is set to a value greater than max_pred_locks_per_relation\" \u2014 obviously wrong. Actual: \"This parameter is meaningful only if max_pred_locks_per_relation is set to a value greater than max_pred_locks_per_transaction. The default value is 64.\" Should not include specifics unless helpful.\n\nSIRead locks: the predicate lock manager. Lock modes: SIReadLock modes \u2014 SIREAD lock (read), RW lock? Source: `predicate.c`; lock modes `SIReadLock` and `SIWriteLock`? I'll recall the PostgreSQL source comments:\n```\n/*\n * Predicate lock modes.  SIREAD locks are held by transactions that have\n * done some kind of read (either a SELECT or an UPDATE or DELETE which\n * needs to read).  SIWRITE locks are held by transactions that have done\n * some kind of write.  SIREAD and SIWRITE locks are compatible with each\n * other; that is, they do not conflict.  However, SIREAD locks do conflict\n * with other SIREAD locks? ...\n */\n#define SIREAD_LOCK 1\n#define SIWRITE_LOCK 2\n```\nI remember reading PostgreSQL SSI internals. I'll recall from the source:\n```\n#define SIREAD_LOCK 1\n#define SIWRITE_LOCK 2\n```\n\"Predicate locks are either SIREAD or SIWRITE locks. A transaction can hold both types of lock on the same object. SIREAD locks are held by a transaction that has read data from an object; SIWRITE locks are held by a transaction that has written data to an object. SIREAD and SIWRITE locks do not conflict with each other, but SIREAD locks conflict with other SIREAD locks? ...\"\n\nActually, regular heavyweight locks use modes ACCESS SHARE etc. Predicate locks have `LOCKMODE`? Should not go too deep on lock modes if uncertain. I can say the lock manager records read/write predicate intent, not as mutual-exclusion locks that block. SIREAD locks are taken on scanned/visited pages (and relation-level locks as needed), write locks on the target relation/pages. They allow detecting rw-antidependencies. PostgreSQL uses page-level SIREAD locks for table scans; for index scans, it takes SIREAD locks on heap pages returned and relation-level predicate locks to cover gaps? Should be accurate.\n\nI'll recall the paper and Postgres implementation:\n- SSI is based on SIREAD locks (Cahill et al. 2008), which are predicate locks that record read/write dependencies.\n- It tracks dangerous structures: T1 rw-antidepends on T2 if T1 reads a version of an object that T2 overwrites (T1 --rw--> T2). This is the reverse edge of T1 ->? Naming varies.\n- A dangerous structure is two transactions each rw-antidependent on the other (a cycle). PostgreSQL aborts one (typically the youngest/most recent) when a new dependency makes a cycle. It doesn't abort all cycles proactively? It detects at commit; the victim is selected based on the oldest? Should be precise: \"When a transaction commits, it checks whether it has formed a dangerous structure with any other transaction. If so, it aborts itself (or sometimes another transaction?)\". PostgreSQL docs say \"the system determines which transaction to roll back\". In practice, the log error is \"could not serialize access due to read/write dependencies among transactions\", and the detail is \"Reason code: Canceled on identification as a pivot, during commit attempt. The transaction might succeed if retried.\" Reason codes: CW_SuspicionBeforeWriting, CW_SuspicionAfterWriting, CW_Merger, CW_Pivot? Should not include the details.\n\nThe SSI algorithm:\n- Transactions get a snapshot at their first query (under RR/Serializable). They read the committed data as of the snapshot.\n- Track rw-antidependencies: if T1 reads a row/version and T2 later writes/deletes that row (or overwrites the predicate), an edge appears.\n- If T2 also reads/writes something based on T1, a cycle emerges.\n- At commit, if the transaction is \"pivot\" etc., it may abort. If the cycle is dangerous (two consecutive rw-antidependencies), one transaction is aborted.\n- Non-dangerous structures do not abort.\n- It can produce false positives? \"In the general case, PostgreSQL's SSI implementation may sometimes rollback a transaction unnecessarily\" \u2014 perhaps due to the page lock granularity. Should mention conservative predicate locking and page-level granularity cause false positives / aborts under heavy contention. Retry the whole transaction.\n- Read-only transactions? PostgreSQL can run read-only serializable transactions? SSI tracks read-only transactions? Read-only serializable transactions may still be aborted? There is `transaction read only` and `SERIALIZABLE`; read-only transactions don't perform writes, so they can be in a cycle? A cycle requires a write somewhere. A read-only transaction can rw-antidepend on a writer and itself? A read-only transaction cannot form a cycle with itself? It could have read-only T1 and writer T2, writer T2 read something T1? T1 has no writes, so there is no rw-antidependency from T2 to T1. A single edge is not dangerous; read-only transactions won't be aborted?"
    },
    "m4_cpp": {
     "ok": true,
     "tok": 2048,
     "finish": "length",
     "looped": false,
-    "max12": 1,
+    "max12": 2,
     "tail_rep": 1
    },
    "m4_comp": {
@@ -347,7 +350,7 @@
     "tok": 2048,
     "finish": "length",
     "looped": false,
-    "max12": 2,
+    "max12": 1,
     "tail_rep": 1
    },
    "m4_sec": {
@@ -361,12 +364,12 @@
   }
  },
  "m5": {
-  "passed": 8,
+  "passed": 7,
   "total": 8,
   "items": {
    "m5_json1": {
-    "ok": true,
-    "preview": "{\"planet\":\"Saturn\",\"moons\":146,\"rings\":true}"
+    "ok": false,
+    "preview": ""
    },
    "m5_json2": {
     "ok": true,
@@ -395,8 +398,8 @@
    },
    "m5_modes": {
     "ok": true,
-    "low_r": 392,
-    "high_r": 776
+    "low_r": 313,
+    "high_r": 833
    }
   }
  }
