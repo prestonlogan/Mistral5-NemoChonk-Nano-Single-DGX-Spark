@@ -1,0 +1,129 @@
+{
+ "mode": "edit",
+ "result": {
+  "median_tps": 121.45,
+  "correct": 12,
+  "rows": [
+   {
+    "name": "python",
+    "rep": 0,
+    "tok": 792,
+    "ttft_ms": 1028.12,
+    "decode_tps": 126.35,
+    "wall_s": 7.289,
+    "ok": true,
+    "kept": 0.977
+   },
+   {
+    "name": "yaml",
+    "rep": 0,
+    "tok": 474,
+    "ttft_ms": 449.39,
+    "decode_tps": 129.05,
+    "wall_s": 4.115,
+    "ok": true,
+    "kept": 0.945
+   },
+   {
+    "name": "document",
+    "rep": 0,
+    "tok": 750,
+    "ttft_ms": 254.61,
+    "decode_tps": 138.43,
+    "wall_s": 5.665,
+    "ok": true,
+    "kept": 0.943
+   },
+   {
+    "name": "react",
+    "rep": 0,
+    "tok": 690,
+    "ttft_ms": 295.36,
+    "decode_tps": 121.41,
+    "wall_s": 5.97,
+    "ok": true,
+    "kept": 0.971
+   },
+   {
+    "name": "python",
+    "rep": 1,
+    "tok": 778,
+    "ttft_ms": 139.37,
+    "decode_tps": 124.9,
+    "wall_s": 6.36,
+    "ok": true,
+    "kept": 0.977
+   },
+   {
+    "name": "yaml",
+    "rep": 1,
+    "tok": 515,
+    "ttft_ms": 109.07,
+    "decode_tps": 117.34,
+    "wall_s": 4.49,
+    "ok": true,
+    "kept": 0.945
+   },
+   {
+    "name": "document",
+    "rep": 1,
+    "tok": 444,
+    "ttft_ms": 152.12,
+    "decode_tps": 119.86,
+    "wall_s": 3.848,
+    "ok": true,
+    "kept": 0.943
+   },
+   {
+    "name": "react",
+    "rep": 1,
+    "tok": 717,
+    "ttft_ms": 81.51,
+    "decode_tps": 116.4,
+    "wall_s": 6.233,
+    "ok": true,
+    "kept": 0.971
+   },
+   {
+    "name": "python",
+    "rep": 2,
+    "tok": 826,
+    "ttft_ms": 139.57,
+    "decode_tps": 116.53,
+    "wall_s": 7.219,
+    "ok": true,
+    "kept": 0.977
+   },
+   {
+    "name": "yaml",
+    "rep": 2,
+    "tok": 525,
+    "ttft_ms": 107.62,
+    "decode_tps": 118.22,
+    "wall_s": 4.54,
+    "ok": true,
+    "kept": 0.945
+   },
+   {
+    "name": "document",
+    "rep": 2,
+    "tok": 572,
+    "ttft_ms": 153.07,
+    "decode_tps": 132.63,
+    "wall_s": 4.458,
+    "ok": true,
+    "kept": 0.943
+   },
+   {
+    "name": "react",
+    "rep": 2,
+    "tok": 696,
+    "ttft_ms": 81.53,
+    "decode_tps": 121.5,
+    "wall_s": 5.801,
+    "ok": true,
+    "kept": 0.971
+   }
+  ]
+ }
+}
