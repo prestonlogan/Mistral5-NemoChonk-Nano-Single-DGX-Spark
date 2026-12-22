@@ -15,8 +15,7 @@ A faster engine build. Same weights, same install steps.
 
 - Smaller 6-bit copies of some weights are used while writing the answer. v1.0.0
   used 8-bit ones. The README shows how to go back.
-- The drafter picks its words faster, and can copy text that already appears in
-  the conversation. Every drafted token is still checked exactly.
+- The drafter picks its words faster. Every drafted token is still checked exactly.
 - Long prompts are read in larger pieces.
 - Quality on the same 240 questions: 235, against 233 for both v1.0.0 and Mistral's
   vLLM build. Of 48 answers of 4,096 tokens, 3 got stuck repeating, against 2 for
