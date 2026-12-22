@@ -19,14 +19,14 @@ if [ -f .env ]; then load_env .env; fi
 load_env tools/engine.env
 
 HIBANA_REPO="${HIBANA_REPO:-https://github.com/prestonlogan/hibana.git}"
-HIBANA_REV=09c401a1e9cf05f0a2640de7d7200a1a61b70fc7
+HIBANA_REV=3df80937c1163b07fc6039c7f898e4e206bccac1
 B12X_REPO=https://github.com/local-inference-lab/flashinfer.git
 B12X_REV=5c93d1018ecea3faacf9feacf222daf058a4e535
 MODEL_REPO=mistralai/NemoChonk-Nano-95B-A7B-Preview
 MODEL_REV=734979ee6f2e51b194a223139ce58b00f7a6dde2
 
 export HOST="${HOST:-127.0.0.1}" PORT="${PORT:-8000}"
-export MAX_CONTEXT="${MAX_CONTEXT:-1048576}" MAX_BATCH="${MAX_BATCH:-8}"
+export MAX_CONTEXT="${MAX_CONTEXT:-1048576}" MAX_BATCH="${MAX_BATCH:-12}"
 STATE="${STATE_DIR:-~/.cache/nemochonk-hibana}"; STATE="${STATE/#\~/$HOME}"
 MODEL_PATH="${MODEL_PATH:-}"; MODEL_PATH="${MODEL_PATH/#\~/$HOME}"
 CUDA_HOME="${CUDA_HOME:-/usr/local/cuda}"
