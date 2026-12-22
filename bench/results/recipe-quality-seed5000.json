@@ -2,14 +2,14 @@
  "summary": {
   "tag": "h2h5",
   "seed_base": 5000,
-  "wall_s": 292.08,
+  "wall_s": 257.81,
   "total_passed": 58,
   "total_checks": 60,
   "m1_math": "20/20",
-  "m2_code": "14/16",
+  "m2_code": "16/16",
   "m3_tool": "8/8",
-  "m4_long": "8/8 (loops=0)",
-  "m5_abilities": "8/8"
+  "m4_long": "7/8 (loops=1)",
+  "m5_abilities": "7/8"
  },
  "m1": {
   "passed": 20,
@@ -19,206 +19,206 @@
     "ok": true,
     "got": "25",
     "expected": "25",
-    "tok": 128
+    "tok": 129
    },
    "m1_02": {
     "ok": true,
     "got": "1990",
     "expected": "1990",
-    "tok": 74
+    "tok": 75
    },
    "m1_03": {
     "ok": true,
     "got": "60",
     "expected": "60",
-    "tok": 89
+    "tok": 92
    },
    "m1_04": {
     "ok": true,
     "got": "70",
     "expected": "70",
-    "tok": 125
+    "tok": 100
    },
    "m1_05": {
     "ok": true,
     "got": "9",
     "expected": "9",
-    "tok": 148
+    "tok": 139
    },
    "m1_06": {
     "ok": true,
     "got": "24",
     "expected": "24",
-    "tok": 41
+    "tok": 92
    },
    "m1_07": {
     "ok": true,
     "got": "1464",
     "expected": "1464",
-    "tok": 378
+    "tok": 361
    },
    "m1_08": {
     "ok": true,
     "got": "84",
     "expected": "84",
-    "tok": 99
+    "tok": 96
    },
    "m1_09": {
     "ok": true,
     "got": "-160",
     "expected": "-160",
-    "tok": 117
+    "tok": 154
    },
    "m1_10": {
     "ok": true,
     "got": "23",
     "expected": "23",
-    "tok": 136
+    "tok": 256
    },
    "m1_11": {
     "ok": true,
     "got": "23",
     "expected": "23",
-    "tok": 141
+    "tok": 118
    },
    "m1_12": {
     "ok": true,
     "got": "24",
     "expected": "24",
-    "tok": 48
+    "tok": 54
    },
    "m1_13": {
     "ok": true,
     "got": "191",
     "expected": "191",
-    "tok": 196
+    "tok": 183
    },
    "m1_14": {
     "ok": true,
     "got": "84",
     "expected": "84",
-    "tok": 67
+    "tok": 63
    },
    "m1_15": {
     "ok": true,
     "got": "126",
     "expected": "126",
-    "tok": 96
+    "tok": 165
    },
    "m1_16": {
     "ok": true,
     "got": "12",
     "expected": "12",
-    "tok": 135
+    "tok": 134
    },
    "m1_17": {
     "ok": true,
     "got": "64",
     "expected": "64",
-    "tok": 96
+    "tok": 151
    },
    "m1_18": {
     "ok": true,
     "got": "24",
     "expected": "24",
-    "tok": 66
+    "tok": 68
    },
    "m1_19": {
     "ok": true,
     "got": "44",
     "expected": "44",
-    "tok": 309
+    "tok": 378
    },
    "m1_20": {
     "ok": true,
     "got": "63",
     "expected": "63",
-    "tok": 229
+    "tok": 368
    }
   }
  },
  "m2": {
-  "passed": 14,
+  "passed": 16,
   "total": 16,
   "items": {
    "m2_01": {
     "ok": true,
-    "tok": 328,
+    "tok": 686,
     "err": ""
    },
    "m2_02": {
     "ok": true,
-    "tok": 353,
+    "tok": 348,
     "err": ""
    },
    "m2_03": {
-    "ok": false,
-    "tok": 2048,
-    "err": "  File \"/tmp/tmptt1sigr9.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    "ok": true,
+    "tok": 1792,
+    "err": ""
    },
    "m2_04": {
     "ok": true,
-    "tok": 691,
+    "tok": 634,
     "err": ""
    },
    "m2_05": {
     "ok": true,
-    "tok": 361,
+    "tok": 523,
     "err": ""
    },
    "m2_06": {
     "ok": true,
-    "tok": 598,
+    "tok": 494,
     "err": ""
    },
    "m2_07": {
     "ok": true,
-    "tok": 970,
+    "tok": 747,
     "err": ""
    },
    "m2_08": {
-    "ok": false,
-    "tok": 2048,
-    "err": "  File \"/tmp/tmpwscs59x0.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    "ok": true,
+    "tok": 1541,
+    "err": ""
    },
    "m2_09": {
     "ok": true,
-    "tok": 233,
+    "tok": 202,
     "err": ""
    },
    "m2_10": {
     "ok": true,
-    "tok": 1323,
+    "tok": 758,
     "err": ""
    },
    "m2_11": {
     "ok": true,
-    "tok": 670,
+    "tok": 617,
     "err": ""
    },
    "m2_12": {
     "ok": true,
-    "tok": 727,
+    "tok": 785,
     "err": ""
    },
    "m2_13": {
     "ok": true,
-    "tok": 491,
+    "tok": 618,
     "err": ""
    },
    "m2_14": {
     "ok": true,
-    "tok": 825,
+    "tok": 539,
     "err": ""
    },
    "m2_15": {
     "ok": true,
-    "tok": 583,
+    "tok": 730,
     "err": ""
    },
    "m2_16": {
     "ok": true,
-    "tok": 822,
+    "tok": 743,
     "err": ""
    }
   }
@@ -231,7 +231,7 @@
     "ok": true,
     "calls": [
      {
-      "id": "call_8e768ab6248e45a9b4aa48f9",
+      "id": "call_797e5ef3c3e644f18ed2525d",
       "type": "function",
       "function": {
        "name": "get_weather",
@@ -261,12 +261,12 @@
    "m3_ticket": {
     "ok": true,
     "args": {
+     "title": "Redis OOM",
      "severity": 2,
      "tags": [
       "cache",
       "prod"
-     ],
-     "title": "Redis OOM"
+     ]
     }
    },
    "m3_restraint": {
@@ -290,8 +290,8 @@
   }
  },
  "m4": {
-  "passed": 8,
-  "loops": 0,
+  "passed": 7,
+  "loops": 1,
   "total": 8,
   "items": {
    "m4_arch": {
@@ -343,12 +343,15 @@
     "tail_rep": 1
    },
    "m4_net": {
-    "ok": true,
+    "ok": false,
     "tok": 2048,
     "finish": "length",
-    "looped": false,
-    "max12": 1,
-    "tail_rep": 1
+    "looped": true,
+    "max12": 8,
+    "tail_rep": 1,
+    "repeated_12gram": "static const int8_t bbr_pacing_gain[] = { BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN,",
+    "repeated_tail": "",
+    "flagged_full_text": "I need craft response to user request detailed comparison TCP Cubic, BBRv1, BBRv3 on five aspects: bandwidth-delay product estimation, pacing gain cycling, RTT probing, bufferbloat behavior, coexistence fairness. Should be accurate, nuanced versions BBRv3 Linux 6.6? Should consider details. Should not browse no tools. Should explain Cubic window-based loss-based AIMD-ish CUBIC, no explicit BDP estimate/pacing/RTT probes, buffer occupancy inferred losses/delay? Cubic reacts loss, can tolerate queues causing latency, CUBIC may ramp based RTT? Coexistence loss-based with BBR can starve? BBRv1 model-based BDP = min BtlBw * min RTT over probes, pacing gain cycle 8 phases: 1.25 gain for 1 round, 0.75 gain for 2 rounds? I'll recall precise BBRv1 pacing_gain array:\nstatic const int8_t bbr_pacing_gain[] = {\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN,\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN? \n}\nActually BBRv1 pacing_gain cycle:\nPacing gain cycle (8 rounds):\n- 6 rounds? I'll recall from BBR paper: \"To avoid creating a standing queue, BBR randomly (with a 1/8 chance in each round) injects a packet at a much lower rate than the estimated delivery rate for one round trip. This packet probe is used to determine if a queue has built up...\" Hmm need distinguish v1 and v2/v3.\n\nBBRv1 has two gain cycles:\n1. pacing_gain_cycle: 8 phases. In 6 phases pacing gain 2/5? I'll recall reading Linux bbr.c:\n/* The pacing_gain of 1/high_gain aims for a low queue delay ... */\n#define BBR_HIGH_GAIN 2.89f\n#define BBR_LOW_GAIN 0.33f\n/* The pacing_gain of 1/high_gain ... */\nstatic const int8_t bbr_pacing_gain[] = {\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN,\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN? \n};\nI recall code:\nstatic const int8_t bbr_pacing_gain[] = {\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN,\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN\n};\nNo.\n\nI'll search from memory of reading BBR code in kernel:\n#define BBR_SCALE 1024\n#define BBR_PACING_RATE_SCALE 1024\n#define BBR_MAX_BW ...\n/* Gain cycling ... */\n#define BBR_PACING_GAIN 1\n#define BBR_HIGH_GAIN 2885 /* 2/0.66? */\n#define BBR_LOW_GAIN 341 /* 0.33? */\nstatic const int8_t bbr_pacing_gain[] = {\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN,\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN\n};\nNot useful.\n\nI recall BBR v1 paper details:\n\"BBR uses a gain cycling strategy to probe for bandwidth and RTT: every 8 round trips, for 6 round trips BBR paces packets at 1.25 times estimated bottleneck bandwidth, for one round trip at 0.75 times, and for one round trip at 1.0 times?\" That sums 7. I'll recall common descriptions:\nBBRv1 \"uses a proactive probing algorithm that alternates between increasing and decreasing the sending rate. Every 8 RTTs, BBR sends packets at a higher rate (1.25x) to probe for available bandwidth and then at a lower rate (0.75x) to drain any queues.\" \nBBRv2 \"gain cycling: pacing_gain = 2/5? in ProbeBW, cycle: 1.25 for 1 RTT, 0.75 for 2 RTTs, 1.0 for 5 RTTs\" Yes this is familiar. BBRv2 gain cycle array: \n{ BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN,\n  BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN }? \nI have seen:\n/* The pacing_gain of 1/high_gain aims for a low queue delay ...\n * The pacing_gain of 1/low_gain aims for a high queue delay? */\nstatic const int8_t bbr_pacing_gain[] = {\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN,\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN\n};\nPerhaps values {1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25} no.\n\nI'll recall v2 code from Linux bbr.c (I saw before):\n/* The pacing_gain of 1/high_gain aims for a low queue delay ...\n * The pacing_gain of 1/low_gain aims for a high queue delay ...\n */\n#define BBR_HIGH_GAIN 2885 /* 2/0.66? */\n#define BBR_LOW_GAIN 341 /* 0.33? */\nstatic const int8_t bbr_pacing_gain[] = {\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN,\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN\n};\nActually I recall constants:\n#define BBR_HIGH_GAIN 2885 /* 2/0.66? */\n#define BBR_LOW_GAIN 341 /* 0.33? */\nstatic const int8_t bbr_pacing_gain[] = {\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN,\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN\n};\nPerhaps the array actually:\nstatic const int8_t bbr_pacing_gain[] = {\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN,\n BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN, BBR_PACING_GAIN\n};\nI am stuck because visual memory wrong. I'll derive from BBRv2 papers.\n\nBBRv1:\n- ProbeBW state every ~10 sec: 4 cycles? pacing_gain_cycle = 0, cycles = BBR_ROUNDs? It probes bw for one round at gain 1.25 and drains queue two rounds at gain 0.75, then steady state rest. Startup gain 2.89 exponential, drain 0.75 until queue drains, then ProbeBW.\n- In steady state, gain cycle of 8 rounds: 6 rounds at 1.25? Hmm if 1.25 for 6 rounds, 0.75 for 2 rounds average >1.0: 6*1.25 + 2*0.75 = 9.0 /8 =1.125, could create queue. Not likely.\nCould be 1.25 for 1 round, 0.75 for 2 rounds, 1.0 for 5 rounds: average (1.25+1.5+5)/8=7.75/8=.96875. plausible. I remember exact description from BBRv2 IETF draft: \"In ProbeBW, BBR cycles the pacing gain through the following 8 phases: 1.25 gain for one round, 0.75 gain for two rounds, and 1.0 gain for five rounds. This sequence is designed to probe for available bandwidth and drain any excess queueing delay.\" Yes likely. BBRv1 same cycle? v1 had 1.25 for 1 round and 0.75 for 2 rounds, then 1.0 for 5. This is BBRv2's gain cycle? BBRv1 had \"gain cycling: BBR paces at 1.25x bw for one round, then 0.75x for two rounds, and then 1.0x for five rounds\" likely same. BBRv3 modifies to less aggressive: \"BBR"
    },
    "m4_sec": {
     "ok": true,
@@ -361,12 +364,12 @@
   }
  },
  "m5": {
-  "passed": 8,
+  "passed": 7,
   "total": 8,
   "items": {
    "m5_json1": {
-    "ok": true,
-    "preview": "{\"planet\":\"Saturn\",\"moons\":274,\"rings\":true}"
+    "ok": false,
+    "preview": ""
    },
    "m5_json2": {
     "ok": true,
@@ -374,7 +377,7 @@
    },
    "m5_json3": {
     "ok": true,
-    "preview": "{\n  \"language\": \"Python\",\n  \"year\": 1991,\n  \"paradigms\": [\"object-oriented\", \"im"
+    "preview": "{\"language\":\"Python\",\"year\":1991,\"paradigms\":[\"object-oriented\",\"imperative\",\"fu"
    },
    "m5_json4": {
     "ok": true,
@@ -391,12 +394,12 @@
    },
    "m5_vision": {
     "ok": true,
-    "preview": "{\"number\":\"7349\",\"red_circles\":3,\"blue_squares\":2}"
+    "preview": "{\"number\": \"7349\", \"red_circles\": 3, \"blue_squares\": 2}"
    },
    "m5_modes": {
     "ok": true,
-    "low_r": 331,
-    "high_r": 965
+    "low_r": 337,
+    "high_r": 697
    }
   }
  }
