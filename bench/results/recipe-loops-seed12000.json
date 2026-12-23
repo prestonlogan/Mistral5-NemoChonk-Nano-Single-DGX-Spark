@@ -1,112 +1,109 @@
 {
- "summary": {
-  "tag": "x12000",
-  "seed_base": 12000,
-  "wall_s": 445.52,
-  "passed": 11,
-  "total": 12,
-  "loops": 1,
-  "total_tokens": 49152
- },
- "items": {
-  "lp_01_tsdb": {
-   "ok": true,
-   "tok": 4096,
-   "finish": "length",
-   "looped": false,
-   "max12": 1,
-   "tail_rep": 1
+  "summary": {
+    "tag": "x12000",
+    "seed_base": 12000,
+    "wall_s": 476.45,
+    "passed": 12,
+    "total": 12,
+    "loops": 0,
+    "total_tokens": 49152
   },
-  "lp_02_proxy": {
-   "ok": true,
-   "tok": 4096,
-   "finish": "length",
-   "looped": false,
-   "max12": 1,
-   "tail_rep": 1
-  },
-  "lp_03_fft": {
-   "ok": true,
-   "tok": 4096,
-   "finish": "length",
-   "looped": false,
-   "max12": 1,
-   "tail_rep": 1
-  },
-  "lp_04_mvcc": {
-   "ok": true,
-   "tok": 4096,
-   "finish": "length",
-   "looped": false,
-   "max12": 2,
-   "tail_rep": 1
-  },
-  "lp_05_mpmc": {
-   "ok": true,
-   "tok": 4096,
-   "finish": "length",
-   "looped": false,
-   "max12": 1,
-   "tail_rep": 1
-  },
-  "lp_06_ssa": {
-   "ok": false,
-   "tok": 4096,
-   "finish": "length",
-   "looped": true,
-   "max12": 7,
-   "tail_rep": 1,
-   "repeated_12gram": "on P and there is no vertex on P between w and",
-   "repeated_tail": "",
-   "flagged_full_text": "I need craft response in-depth tutorial on SSA-based optimizing compilers covering CFG dominance trees, Lengauer-Tarjan dominators, dominance frontiers, Cytron phi insertion, sparse conditional constant propagation, global value numbering, loop-invariant code motion, phi deconstruction. Should be accurate, technical, pedagogical. I need decide length desired in-depth. Should explain definitions algorithms pseudocode examples, interactions, caveats. User tag LoopGate x12000-lp_06_ssa maybe irrelevant. Should have no need for web. I need deliver coherent tutorial perhaps single running example. I should include SSA construction, dominance tree, LT algorithm, DF, iterated DF, semi-pruned/pruned, SCCP lattice and worklist, GVN value numbering and phi congruence, LICM hoisting and safety, phi elimination parallelism and critical edges. Include complexity and implementation notes, correctness conditions.\n\nShould reason details thoroughly to avoid errors.\n\nOutline:\n1 Motivation and SSA.\nIR basic blocks, instructions, phi semantics simultaneous at edge, dominance/use.\nExample perhaps CFG:\nfunction f(x):\nentry\n br cond ? L : R\nL: y=1 goto join\nR: y=2 goto join\njoin: z=y+0? etc\nCould keep minimalist and use for dominance/phi/GVN etc. Better use one canonical:\n```\nentry:\n  p = ...\n  if c goto then else else\nthen: a=1 goto merge\nelse: a=2 goto merge\nmerge:\n  b=a+0\n  ...\n```\nPhi insertion a_phi = phi [1, then],[2,else].\nDominators simple.\n\nCould avoid one huge example and snippets per section.\n\n2 CFG and dominance:\n- CFG nodes blocks, edges, entry, reachable, exit virtual maybe.\n- defs: D(v) set intersect v; strict; idom unique for reachable nonentry; dominator tree.\n- dom(v) ancestors; v dominates w iff every entry-w path includes v.\n- immediate dominator and tree properties.\n- dominance frontiers later.\n- algorithm iterative dataflow:\n```\nDom(entry)={entry}; Dom(v)= {v} \u222a \u22c2_{p\u2208pred(v)} Dom(p)\n```\nunreachable excluded. idom derivation maybe.\n- Tree construction from idoms, depth etc. Dom query ancestor, LCA.\n- loops natural and back edges: w dominates v and v->w? Standard back edge if v->w and w dominates v; natural loop etc. Mention reducibility not required for SSA/LT but LICM structure assumptions.\n\nLT algorithm:\nShould present accurate pseudocode. Classic LT computes dominators in O(E \u03b1(E,V)) (almost linear), often O(E log V) simple version. Should avoid incorrect detailed algorithm. I can present high-level with steps and pseudocode enough.\nAlgorithm:\n1 number vertices in DFS preorder from entry; dfs[i], parent, semi[v]=v, vertex[i]=i, bucket etc; arr...\n2 for i=N downto 2:\n w=vertex[i]\n for v in pred(w):\n   u=eval(v)\n   semi[w]=min(semi[w], semi[u]) (where semi values DFS numbers)\n bucket[vertex[semi[w]]].push(w)\n link(parent[w], w)\n for v in bucket[parent[w]]:\n   u=eval(v)\n   idom[v] = semi[u] < semi[v] ? u : parent[w]\n bucket[parent[w]].clear()\n3 for i=2..N:\n w=vertex[i]\n if idom[w] != vertex[semi[w]]:\n   idom[w] = idom[idom[w]]\n idom[root] = -1\nShould be precise naming. Classic pseudocode from Cooper? I'll reconstruct standard LT from Wikipedia:\n```\nfor i := N to 2 by -1 do\n    w := vertex[i]\n    for each v in Pred(w) do\n        u := EVAL(v)\n        if semi[u] < semi[w] then semi[w] := semi[u]\n    Bucket[vertex[semi[w]]].add(w)\n    Link(parent[w], w)\n    for each v in Bucket[parent[w]] do\n        u := EVAL(v)\n        if semi[u] < semi[v] then\n            idom[v] := u\n        else\n            idom[v] := parent[w]\n    Bucket[parent[w]].clear()\nfor i := 2 to N do\n    w := vertex[i]\n    if idom[w] != vertex[semi[w]] then\n        idom[w] := idom[idom[w]]\nidom[root] := nil\n```\nWhere semi array stores vertex? Wikipedia uses semi[w] vertex number? Make sure. I can present conceptual LT phases rather than full low-level pseudocode to avoid confusion. User specifically \"Lengauer-Tarjan dominators\", in-depth tutorial should include meaningful algorithm. Could include pseudocode with clear definitions and note numbering. Or simpler present semidominator definition and eval/link sketch. I can state exact pseudocode in vertex numbering form with semi stores vertex IDs and compare dfnum. I'll derive.\n\nLT algorithm standard:\n- `semi[v]` initially vertex number? In Appel:\n```\nfor i = 1 to N: semi[i] = i; vertex[i] = i; ancestor[i] = nil; label[i] = i\nfor i = N downto 2:\n w = vertex[i]\n for each v in Pred(w):\n   u = Eval(v)\n   semi[w] = min(semi[w], dfnum[u])? \n```\nDifferent.\n\nWikipedia pseudo likely:\n```\nsemi[w] := w\nvertex[w] := w\n...\nsemi[w] := w\n...\nu := EVAL(v)\nSEMI[w] := min(SEMI[w], SEMI[u])\n...\nidom[w] := ...\n```\nShould not risk. Can describe with math and high-level pseudocode abstracted, then implementation guidance. But in-depth expected algorithm. Could present reliable pseudocode from standard known version:\n\nFrom emaxx? Lengauer Tarjan:\n```\nvector<int> semi(n), idom(n), ancestor(n), label(n);\n...\nvoid dfs(int v) { ... semi[v]=... }\nvoid compress(int v) ...\nint eval(int v) ...\n...\nfor (int i = n-1; i > 0; --i) {\n  int w = vertex[i];\n  for (int v : pred[w]) {\n    int u = eval(v);\n    semi[w] = min(semi[w], semi[u]);\n  }\n  bucket[vertex[semi[w]]].push_back(w);\n  link(parent[w], w);\n  for (int v : bucket[parent[w]]) {\n    int u = eval(v);\n    idom[v] = (semi[u] < semi[v]) ? u : parent[w];\n  }\n  bucket[parent[w]].clear();\n}\nfor (int i = 1; i < n; ++i) {\n int w=vertex[i];\n if (idom[w] != vertex[semi[w]])\n   idom[w] = idom[idom[w]];\n}\nidom[root]=-1;\n```\nThis pseudocode uses semi[w] as DFS number? Init `semi[w] = dfnum[w]` and vertex maps number to node. Then `bucket[vertex[semi[w]]]`. `semi[u] < semi[v]` compare DFS numbers. At final `vertex[semi[w]]`. Yes. I can define clearly:\n- `dfnum[w]` preorder index.\n- `semi[w]` stores dfnum? I'll name `semiNum[w]` to avoid confusion. Init `semiNum[w]=dfnum[w]`.\n- `vertex[i]` node with preorder i.\n- parent[] DFS tree parent.\n- Eval returns node u and compresses path, updating label so `semiNum[label?]`? Standard eval returns label[v] after compress? Should define to make min semiNum[u] valid. `Eval(v)` returns node on path with minimum semi number; `Link` ancestor. I can abstract Eval to return candidate node `u` whose `semiNum` is min. Then pseudocode okay. `link(parent[w], w)`.\nBucket keyed by `vertex[semiNum[w]]`.\nSecond pass `if idom[w] != vertex[semiNum[w]]`.\nThis is standard.\n\nBut if I include full DSU details maybe enough:\n- `ancestor`, `label`; `Eval(v)`: if ancestor[v] nil return v? Standard:\n```\nEval(v):\n if ancestor[v] == nil: return v\n Compress(v)\n if semi[label[ancestor[v]]] < semi[label[v]]:\n    return label[ancestor[v]]\n else return label[v]\n```\n`Compress` recursively etc. Could avoid low-level and say union-find with path compression and eval returns min-semi vertex on DFS ancestor path. Complexity near linear. Provide high-level pseudocode not executable? Fine.\n\nPerhaps simpler use iterative algorithm for teaching, LT high-level with semidominators, then complexity. Explain semidominator: w semidominates v wrt path if w on path and no path predecessor between? Formal: A vertex w semidominates v with respect to path P if w appears on P and there is no vertex on P between w and v that dominates? Should have exact definition: w semidominates v with respect to path P if w is on P and there is no vertex on P between w and v that dominates? I'll recall: \"w semidominates v with respect to path P if w appears on P and there is no vertex on P between w and v that dominates v\" hmm.\nStandard: w semidominates v with respect to path P if w appears on P and there is no vertex on P between w and v that dominates v? I'll derive known definition: \"A vertex w semidominates a vertex v with respect to a path P if w appears on P and there is no vertex on P between w and v that dominates v.\" If w itself dominates v? Then there is no between? Could be. More common: \"w semidominates v with respect to path P if w appears on P and there is no vertex on P between w and v that dominates v.\" Then semi[v] is lowest numbered such w. But I recall alternative: \"w semidominates v with respect to path P if w appears on P and there is no vertex on P between w and v that dominates v.\" Yes.\n\nCould state intuitive: semidominators are approximated using DFS-tree paths; exact definition: w semidominates v along P if w lies on P and no vertex on the segment between w and v (excluding w?) dominates v? Should avoid formal if uncertain. I can say \"LT does not directly intersect predecessor sets. It computes a semi-dominator for each DFS-tree node, a cheap approximation obtained from paths in the DFS tree, then repairs these to true immediate dominators.\" This is correct enough. Then pseudocode and complexity. Readers can implement known algorithm.\n\nCould instead present simpler algorithm with DFS and pseudocode from standard but no semidominator formal. That's okay.\n\nDominance frontier:\nDF(v) = { w | v dominates a predecessor of w, but v does not strictly dominate w }. Equivalent exists p in pred(w), v dominates p and ! (v dominates w and w != v). Important: if v strictly dominates w no; if v=w? w can be in DF(v) if loop back predecessor? Example v dominates itself and pred loop, v does not strictly dominate v, so v \u2208 DF(v) for loops. Standard.\nAlgorithm local/up:\n```\nfor each b:\n DF[b] = {}\nfor each b with >=2 preds:\n for p in preds(b):\n   runner=p\n   while runner != idom[b]:\n      DF[runner].add(b)\n      runner=idom[runner]\n```\nThis is standard Cytron algorithm. Should have caution unreachable and entry. Or compute from definition. Complexity sum etc. Use for phi placement.\n\nCytron phi insertion:\nGiven original instructions with uses/defs. Minimal SSA: for each def variable x, worklist W defs; for each y popped, for each z in DF(y), if x not in DF? Standard:\n```\nfor each variable x:\n  W = {b | x defined in b}\n  while W:\n    y=pop\n    for z in DF(y):\n      if z not in A (has phi):\n        insert phi x at z\n        if z not in W and z not in original defs? Add W\n      A.add(z)\n```\nShould have exact worklist condition for iterated DF. Standard algorithm:\n```\nfor each variable v:\n  worklist = {basic blocks with defs of v}\n  while worklist not empty:\n    X = pop\n    for Y in DF[X]:\n      if Y not in hasPhi:\n        insert phi\n        hasPhi[Y] = true\n        if Y not in worklist and Y not in originalDefs:\n           worklist.push(Y)\n```\nIf Y originally has def, no need propagate? Because its DF already processed initially. If already in worklist or processed, okay. Should track processed to avoid duplicates. Can present clean:\n```\nqueued = defBlocks\nprocessed = {}\nwhile queued:\n b=pop\n if b in processed: continue\n processed.add(b)\n for f in DF(b):\n   if f not in placed:\n      place phi\n      placed.add(f)\n      if f not in queued: queued.add(f)\n```\nDoes this overinsert? If f already processed but not placed? If f processed earlier, its DF would have been processed and phi maybe already placed. So okay. If f in defBlocks but not processed, queue add harmless. This computes iterated DF closure. It inserts phi for every DF node regardless liveness/uses, possibly not minimal in strict sense? Cytron algorithm gives minimal SSA for defs with pruned/semi-pruned options. Standard \"minimal SSA\" places phi at iterated dominance frontier for variables defined, may include dead phis. Pruned SSA avoids phi if variable not live at block entry (needs liveness). Semi-pruned avoids if no uses in dominated subtree. Should explain distinctions:\n- minimal: no phi can be removed without losing correctness? Cytron minimal wrt dominance frontiers maybe.\n- pruned: no phi for dead variable at block.\n- semi-pruned: fewer liveness computations, check uses dominated by block.\nCan state Cytron placement computes required phi locations for well-formed SSA under conventional definition; add live/use pruning to avoid dead phis. Good.\n\nPhi semantics and rename: after placement, rename using dominator tree DFS:\n- maintain stack per variable.\n- at block, push local defs; phi result considered local def at top? Then for each phi operands, resolve on each predecessor using renamed state at predecessor (need edge-specific rename).\nStandard recursive rename with predecessor state: process non-phi instructions and fill phi uses by recursively renaming pred before? I can outline:\n  - process block: phi results new versions, then ordinary defs.\n  - for each successor s, fill operand for b edge using current version stack.\n  - recurse children in dom tree.\nThis works because when at b, current stack reflects all dominating versions, and each successor phi uses b's current state. Local phi result needs push before succ. At block entry, pop to previous count after children.\n- original uses resolved at def time to top stack.\nThis ensures correct SSA.\n\nSCCP:\nSparse conditional constant propagation (Wegman & Zadeck). Lattice per SSA value: TOP (unknown/not yet), CONSTANT(c), BOTTOM (overdefined / varying). Should choose semantics. Usually TOP = unknown, can become constant or bottom; constant can become bottom; bottom stays. Meet:\n```\n meet(TOP,x)=x\n meet(CONST c, CONST d)= c if c==d else \u22a5\n meet(BOTTOM,x)=BOTTOM\n meet(x,TOP)=x\n```\nBut TOP identity and bottom annihilator. Initial function args and non-constant ops TOP; constants CONST. Worklist CFG + SSA edges. Should handle executable/inexecutable edges. `executable` initially entry edge/block true, others false. On edge becoming executable, mark destination block executable and process instructions. On value changes, propagate uses on executable edges only.\nFor each instruction on executable edge:\n- phi: meet values of operands corresponding to executable incoming edges only. Ignore operand on non-executable edge. If no exec preds -> TOP.\n- binary op: if both constants fold to constant, otherwise if any bottom => bottom? General transfer with unknown: if operands TOP then output TOP unless operation can be constant independent e.g. `x*0` maybe optional. If any BOTTOM => BOTTOM, else if all CONST evaluate, else TOP. More nuanced: operation result can bottom if at least one bottom; unknown operands with all? For normal pure ops, if any bottom, operation could be constant (e.g. x*0), but standard conservative uses bottom. For `x + 0`, if x bottom result bottom, etc. If one top and one constant, top. Could simplify.\n- loads/calls etc: unknown/top initially, may become bottom on second evaluation? For non-foldable pure instructions, first eval with args top returns top; if args become bottom returns bottom. But memory/call values need invalidation. Should mention.\n- branch conditional: if condition CONST true/false, only corresponding successor edge executable; if BOTTOM, both; if TOP no new edges (defer). Unconditional always.\n- when edge first executable, evaluate block. When value changes, schedule uses. CFG worklist for branches.\n- At end, executable edges form reachable under constants; instructions on non-executable edges can be removed; constants replace values; branch on constant simplify; values TOP can be replaced with arbitrary/poison only if truly unreachable or careful, not live executable code. BOTTOM means nonconstant.\n- Should avoid replacing all TOP with undef naively; on feasible paths unresolved unknown should eventually bottom? In SSA with unknown input, initial top and operation top might remain top even though executable? Standard SCCP uses lattice with top = unknown and nonconstant operations produce overdefined? I'll recall SCCP algorithm: Values start top except constants and function params? Function params set overdefined? In original SCCP, lattice elements: top (unknown), constant, overdefined. Initially all values top except constants? For each instruction, evaluate: binary if both constant fold else overdefined? If operand top, result top? For function parameters, top means could become constant? But no incoming, remain top; then code might erroneously treat branch top as no edge. Standard SCCP initializes function arguments to bottom? I'll recall details. Wegman Zadeck: lattice with top, constant, bottom. All values initially top except constants. For each instruction, transfer function. Function parameters? likely overdefined (bottom) to ensure unknown. Non-foldable operation with top operands yields top? Branch on top doesn't make edges executable, so could miss paths unless parameters bottom. Should set function arguments and opaque values to BOTTOM (or a separate Unknown that is treated as nonconstant for branch). But then operation with bottom yields bottom. That works. For values from loads/calls, set bottom or evaluate to bottom once executed. For instructions with variable operands not yet known, top until they resolve. At function args, bottom.\n\nSome presentations initialize all values to TOP except constants and parameters? They"
-  },
-  "lp_07_tcp": {
-   "ok": true,
-   "tok": 4096,
-   "finish": "length",
-   "looped": false,
-   "max12": 1,
-   "tail_rep": 1
-  },
-  "lp_08_k8s": {
-   "ok": true,
-   "tok": 4096,
-   "finish": "length",
-   "looped": false,
-   "max12": 1,
-   "tail_rep": 1
-  },
-  "lp_09_gpu": {
-   "ok": true,
-   "tok": 4096,
-   "finish": "length",
-   "looped": false,
-   "max12": 1,
-   "tail_rep": 1
-  },
-  "lp_10_raft": {
-   "ok": true,
-   "tok": 4096,
-   "finish": "length",
-   "looped": false,
-   "max12": 1,
-   "tail_rep": 1
-  },
-  "lp_11_sqlopt": {
-   "ok": true,
-   "tok": 4096,
-   "finish": "length",
-   "looped": false,
-   "max12": 1,
-   "tail_rep": 1
-  },
-  "lp_12_crypto": {
-   "ok": true,
-   "tok": 4096,
-   "finish": "length",
-   "looped": false,
-   "max12": 1,
-   "tail_rep": 1
+  "items": {
+    "lp_01_tsdb": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_02_proxy": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_03_fft": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_04_mvcc": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_05_mpmc": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 2,
+      "tail_rep": 1
+    },
+    "lp_06_ssa": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_07_tcp": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 2,
+      "tail_rep": 1
+    },
+    "lp_08_k8s": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_09_gpu": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_10_raft": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 3,
+      "tail_rep": 1
+    },
+    "lp_11_sqlopt": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_12_crypto": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 2,
+      "tail_rep": 1
+    }
   }
- }
 }

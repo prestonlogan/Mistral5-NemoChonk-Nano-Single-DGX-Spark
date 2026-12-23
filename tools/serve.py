@@ -15,6 +15,6 @@ serve(
     proposer="mtp",
     spec=int(os.environ["HIBANA_SPEC"]),
     state_strategy="snapshots",
-    max_batch=int(os.environ.get("MAX_BATCH", "8")),
+    max_batch=int(os.environ.get("MAX_BATCH", "12")),
     max_context=int(os.environ.get("MAX_CONTEXT", "1048576")),
 )
