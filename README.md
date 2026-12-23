@@ -162,7 +162,7 @@ cache first. It skips that step otherwise.
 | Part | Version |
 |---|---|
 | Weights | `mistralai/NemoChonk-Nano-95B-A7B-Preview` @ `734979ee6f2e51b194a223139ce58b00f7a6dde2` |
-| Engine | [prestonlogan/hibana](https://github.com/prestonlogan/hibana/tree/recipe/nemochonk-v1.2) @ `d2e18776633df52badc050508bbb93527012f945`, a fork of Hibana |
+| Engine | [prestonlogan/hibana](https://github.com/prestonlogan/hibana/tree/recipe/nemochonk-v1.2.1) @ `2469cee2463eb96c7f46fe193b51f19592a2fd6a`, a fork of Hibana |
 | Kernel library | [b12x](https://github.com/local-inference-lab/flashinfer) @ `5c93d1018ecea3faacf9feacf222daf058a4e535` plus the one-line fix in `patches/` |
 | PyTorch, CUDA | 2.13.0, 13.0 (every Python package is locked in the engine's `uv.lock`) |
 | Tested on | NVIDIA driver 580.196.07 |
