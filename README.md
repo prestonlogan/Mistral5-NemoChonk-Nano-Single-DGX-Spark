@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="Mistral 5 Nano 95B on one DGX Spark: 83 tokens per second on agent turns, 3.1 times Mistral's vLLM build" src="media/header.jpg">
+  <img alt="Mistral 5 Nano 95B on one DGX Spark: 82 tokens per second on agent turns, 3.1 times Mistral's vLLM build" src="media/header.jpg">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 Run Mistral's [NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
-(95B total, 7B active) on **one DGX Spark** at **83 tokens per second** on agent turns,
+(95B total, 7B active) on **one DGX Spark** at **82 tokens per second** on agent turns,
 3.1 times the speed of Mistral's own vLLM build on the same Spark. It serves
 an OpenAI-compatible API with the [Hibana](https://github.com/sharar-project/hibana)
 engine.
@@ -50,14 +50,14 @@ sampling settings with high reasoning. Tokens per second, higher is better.
 
 | | Mistral's vLLM build | This recipe | Speedup |
 |---|---:|---:|---:|
-| **Agent turns** | 26.5 | **83.0** | 3.1× |
-| Editing a file | 34.2 | **121.5** | 3.5× |
-| Chat | 19.3 | **63.3** | 3.3× |
-| Code | 20.8 | **68.3** | 3.3× |
-| Reasoning | 21.7 | **67.6** | 3.1× |
-| Four users at once, total | 65.6 | **136.6** | 2.1× |
-| Twelve users at once, total | 117.9 | **204.2** | 1.7× |
-| Reading a 27K-token prompt | 2,457 | **4,209** | 1.7× |
+| **Agent turns** | 26.5 | **81.7** | 3.1× |
+| Editing a file | 34.2 | **120.1** | 3.5× |
+| Chat | 19.3 | **63.8** | 3.3× |
+| Code | 20.8 | **68.1** | 3.3× |
+| Reasoning | 21.7 | **68.4** | 3.2× |
+| Four users at once, total | 65.6 | **134.8** | 2.1× |
+| Twelve users at once, total | 117.9 | **203.0** | 1.7× |
+| Reading a 27K-token prompt | 2,457 | **4,207** | 1.7× |
 
 The first token of a short prompt arrives in 219 ms, against 477 ms.
 
@@ -70,22 +70,23 @@ is the fastest case, because most of the text is copied from the original.
 <details><summary><b>How this was measured</b></summary>
 
 - **Agent turns:** `bench/bench_agent.py`, four coding tasks with tools, two turns
-  each, one at a time. Median of 64 tasks for this recipe (69.4 to 103.4) and of 8
+  each, one at a time. Median of 88 tasks for this recipe (69.4 to 103.4) and of 8
   for vLLM (23.1 to 31.1).
 - **Chat, code, reasoning:** `bench/eval_suite.py --mode bench`, two prompts of each
-  kind, 512 tokens each, averaged over two runs.
+  kind, 512 tokens each, averaged over three runs for this recipe and two for vLLM.
 - **Editing a file:** `bench/bench_extra.py edit`, four files with one small change
-  each, the whole file written back. Median of 12 edits. Every edit was correct in
-  both setups.
+  each, the whole file written back. Median of 24 edits for this recipe and 12 for
+  vLLM. Every edit was correct.
 - **Four users:** part of `bench/eval_suite.py`, 384 tokens each, total output
   divided by wall time.
 - **Twelve users:** `bench/bench_extra.py users`, 12 different requests started
-  together, median of three rounds.
+  together. Median of nine rounds for this recipe and three for vLLM.
 - **Prompt reading:** prompt tokens divided by time to first token, nothing cached.
   The first long prompt after installing can take a few seconds more.
-- **Setup:** this recipe was measured on 2026-12-22. The free-memory setting was then
-  raised from 10 to 14 GiB. Twelve users and 24 of the 64 agent tasks ran with the
-  final setting, and agent speed was the same with both. The vLLM build is the one
+- **Setup:** this recipe was measured on 2026-12-22 in three sessions: one before the
+  free-memory setting went from 10 to 14 GiB, one after, and one on a clean install
+  from GitHub. The figures cover all three. Agent turns ran at 83.1, 83.0 and 79.4
+  in them. The vLLM build is the one
   Mistral published, with its drafter on (editing and twelve users measured
   2026-12-22, agent turns 2026-12-19, the rest 2026-12-17).
 
