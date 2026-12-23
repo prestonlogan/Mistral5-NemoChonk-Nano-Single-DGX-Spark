@@ -83,12 +83,12 @@ is the fastest case, because most of the text is copied from the original.
   together. Median of nine rounds for this recipe and three for vLLM.
 - **Prompt reading:** prompt tokens divided by time to first token, nothing cached.
   The first long prompt after installing can take a few seconds more.
-- **Setup:** this recipe was measured on 2026-12-22 in three sessions: one before the
-  free-memory setting went from 10 to 14 GiB, one after, and one on a clean install
-  from GitHub. The figures cover all three. Agent turns ran at 83.1, 83.0 and 79.4
-  in them. The vLLM build is the one
-  Mistral published, with its drafter on (editing and twelve users measured
-  2026-12-22, agent turns 2026-12-19, the rest 2026-12-17).
+- **Setup:** this recipe was measured on 2026-12-22 in three sessions: one before
+  the free-memory setting went from 10 to 14 GiB, one after, and one on a clean
+  install from GitHub. The figures cover all three. Agent turns ran at 83.1, 83.0
+  and 79.4 in them. The vLLM build is the one Mistral published, with its drafter on
+  (editing and twelve users measured 2026-12-22, agent turns 2026-12-19, the rest
+  2026-12-17).
 
 Raw results are in [`bench/results`](bench/results).
 </details>
