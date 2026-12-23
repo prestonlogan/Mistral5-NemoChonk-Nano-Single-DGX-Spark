@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.2.1 (2026-12-23)
+
+Fixes a slowdown in very long chats. Same weights, same install steps.
+
+- Past 131,072 tokens, the copy step re-read most of the chat before every step. In a
+  154,862-token chat on one DGX Spark, writing speed goes from about 16 to about
+  54 tok/s (medians of four answers).
+- Shorter chats are not affected, so the v1.2.0 speeds below still stand. A clean
+  install of v1.2.1 ran agent turns at 80.5 tok/s (81.7 for v1.2.0).
+- On a second DGX Spark: 234 of 240 quality questions passed and 1 of 48 long answers
+  got stuck repeating, the same counts as v1.2.0.
+- A clean install passed the feature checks and a 250,814-token prompt. The
+  952,604-token prompt test was not repeated for this version.
+
 ## v1.2.0 (2026-12-22)
 
 Faster file edits, up to 12 users at once, and lower memory use. Same weights, same
