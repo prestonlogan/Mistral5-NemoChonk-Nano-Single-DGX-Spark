@@ -13,7 +13,9 @@ Fixes a crash on some image requests. Same weights, same install steps.
 - On a second DGX Spark: v1.2.1 crashed on the first test image request. v1.2.2
   answered 16 of 16 image requests correctly, passed the feature checks and ran agent
   turns at about 80 tok/s.
-- The quality, long-answer and very long prompt tests were not repeated for this
+- A clean install from GitHub passed the same image requests, the feature checks and a
+  250,814-token prompt, and ran agent turns at 81.7 tok/s.
+- The quality, long-answer and 952,604-token prompt tests were not repeated for this
   version.
 
 ## v1.2.1 (2026-12-23)
