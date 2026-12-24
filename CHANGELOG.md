@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.2.2 (2026-12-23)
+
+Fixes a crash on some image requests. Same weights, same install steps.
+
+- An image sent after some text could stop the engine when the model repeated that
+  text, for example when it restated the question. Every request then failed until the
+  server was restarted. The copy step could guess the image's placeholders as text.
+  Thanks to @ozelidare for the report, the cause and the fix
+  ([#6](https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Single-DGX-Spark/issues/6)).
+- Text requests are not affected, so the v1.2.0 speeds below still stand.
+- On a second DGX Spark: v1.2.1 crashed on the first test image request. v1.2.2
+  answered 16 of 16 image requests correctly, passed the feature checks and ran agent
+  turns at about 80 tok/s.
+- A clean install from GitHub passed the same image requests, the feature checks and a
+  250,814-token prompt, and ran agent turns at 81.7 tok/s.
+- The quality, long-answer and 952,604-token prompt tests were not repeated for this
+  version.
+
 ## v1.2.1 (2026-12-23)
 
 Fixes a slowdown in very long chats. Same weights, same install steps.
