@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/header-dark.jpg">
-    <img alt="Mistral 5 Nano 95B on one DGX Spark: 94 tokens per second on agent turns, 3.5 times Mistral's vLLM build" src="media/header.jpg">
-  </picture>
+  <img alt="Mistral 5 Nano 95B on one DGX Spark: 94 tokens per second on agent turns, 3.5 times Mistral's vLLM build" src="media/header.jpg">
 </p>
 
 <p align="center">
