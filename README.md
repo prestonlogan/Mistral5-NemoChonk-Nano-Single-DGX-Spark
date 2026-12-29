@@ -52,12 +52,12 @@ sampling settings with high reasoning. Tokens per second, higher is better.
 |---|---:|---:|---:|
 | **Agent turns** | 26.5 | **93.7** | 3.5× |
 | Editing a file | 34.2 | **144.6** | 4.2× |
-| Chat | 19.3 | **72.4** | 3.8× |
-| Code | 20.8 | **77.3** | 3.7× |
-| Reasoning | 21.7 | **78.6** | 3.6× |
-| Four users at once, total | 65.6 | **155.2** | 2.4× |
-| Twelve users at once, total | 117.9 | **202.8** | 1.7× |
-| Reading a 27K-token prompt | 2,457 | **5,357** | 2.2× |
+| Chat | 19.3 | **72.6** | 3.8× |
+| Code | 20.8 | **77.9** | 3.7× |
+| Reasoning | 21.7 | **77.7** | 3.6× |
+| Four users at once, total | 65.6 | **152.2** | 2.3× |
+| Twelve users at once, total | 117.9 | **201.0** | 1.7× |
+| Reading a 27K-token prompt | 2,457 | **5,165** | 2.1× |
 
 The first token of a short prompt arrives in 210 ms, against 477 ms.
 
@@ -70,20 +70,20 @@ is the fastest case, because most of the text is copied from the original.
 <details><summary><b>How this was measured</b></summary>
 
 - **Agent turns:** `bench/bench_agent.py`, four coding tasks with tools, two turns
-  each, one at a time. Median of 16 tasks for this recipe (87.8 to 114.8) and of 8
+  each, one at a time. Median of 24 tasks for this recipe (86.2 to 114.8) and of 8
   for vLLM (23.1 to 31.1).
 - **Chat, code, reasoning:** `bench/eval_suite.py --mode bench`, two prompts of each
-  kind, 512 tokens each, averaged over two runs of each setup.
+  kind, 512 tokens each, averaged over three runs for this recipe and two for vLLM.
 - **Editing a file:** `bench/bench_extra.py edit`, four files with one small change
-  each, the whole file written back. Median of 8 edits for this recipe and 12 for
-  vLLM. Every edit was correct.
+  each, the whole file written back. Median of 12 edits for each setup. Every edit was correct.
 - **Four users:** part of `bench/eval_suite.py`, 384 tokens each, total output
   divided by wall time.
 - **Twelve users:** `bench/bench_extra.py users`, 12 different requests started
-  together. Middle of two rounds for this recipe and three for vLLM.
+  together. Median of three rounds for each setup.
 - **Prompt reading:** prompt tokens divided by time to first token, nothing cached.
   The first long prompt after installing can take a few seconds more.
-- **Setup:** this recipe was measured on 2026-12-28. The vLLM build is the one Mistral
+- **Setup:** this recipe was measured on 2026-12-28, including one run on a clean
+  install from GitHub. The vLLM build is the one Mistral
   published, with its drafter on (editing and twelve users measured 2026-12-22, agent
   turns 2026-12-19, the rest 2026-12-17).
 

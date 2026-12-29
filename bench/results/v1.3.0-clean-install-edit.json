@@ -1,0 +1,49 @@
+{
+ "mode": "edit",
+ "result": {
+  "median_tps": 144.14,
+  "correct": 4,
+  "rows": [
+   {
+    "name": "python",
+    "rep": 0,
+    "tok": 734,
+    "ttft_ms": 285.2,
+    "decode_tps": 149.73,
+    "wall_s": 5.181,
+    "ok": true,
+    "kept": 0.977
+   },
+   {
+    "name": "yaml",
+    "rep": 0,
+    "tok": 548,
+    "ttft_ms": 237.56,
+    "decode_tps": 142.62,
+    "wall_s": 4.073,
+    "ok": true,
+    "kept": 0.945
+   },
+   {
+    "name": "document",
+    "rep": 0,
+    "tok": 471,
+    "ttft_ms": 225.87,
+    "decode_tps": 133.61,
+    "wall_s": 3.744,
+    "ok": true,
+    "kept": 0.943
+   },
+   {
+    "name": "react",
+    "rep": 0,
+    "tok": 659,
+    "ttft_ms": 265.17,
+    "decode_tps": 145.67,
+    "wall_s": 4.782,
+    "ok": true,
+    "kept": 0.971
+   }
+  ]
+ }
+}

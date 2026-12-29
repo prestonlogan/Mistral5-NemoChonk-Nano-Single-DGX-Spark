@@ -1,0 +1,280 @@
+{
+  "benchmark": "nemochonk_agent_v1",
+  "timestamp_utc": "2026-12-29T03:38:21Z",
+  "url": "http://127.0.0.1:8092",
+  "model": "NemoChonk-Nano-95B",
+  "reps": 2,
+  "mem_available_gib": {
+    "start": 14.73,
+    "end": 15.12
+  },
+  "summary": {
+    "median_tok_s": 96.88,
+    "mean_tok_s": 96.87,
+    "stdev_tok_s": 7.8,
+    "turn2_median_tok_s": 95.98,
+    "median_turn2_ttft_s": 0.1915,
+    "tool_call_rate": "8/8",
+    "degenerated_trajectories": 0,
+    "total_output_tokens": 2343
+  },
+  "trajectories": [
+    {
+      "scenario": "agent_retry_bug",
+      "called_tool_turn1": true,
+      "degenerated": false,
+      "total_completion_tokens": 420,
+      "weighted_decode_tok_s": 86.24,
+      "turn1": {
+        "decode_tok_s": 91.93,
+        "ttft_s": 0.256,
+        "prompt_tokens": 542,
+        "cached_tokens": 0,
+        "completion_tokens": 224,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "read_file",
+          "search_code"
+        ]
+      },
+      "turn2": {
+        "decode_tok_s": 80.53,
+        "ttft_s": 0.227,
+        "prompt_tokens": 815,
+        "cached_tokens": 512,
+        "completion_tokens": 196,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "search_code",
+          "list_files",
+          "list_files"
+        ]
+      },
+      "rep": 0
+    },
+    {
+      "scenario": "agent_kv_allocator",
+      "called_tool_turn1": true,
+      "degenerated": false,
+      "total_completion_tokens": 335,
+      "weighted_decode_tok_s": 103.81,
+      "turn1": {
+        "decode_tok_s": 93.29,
+        "ttft_s": 0.2466,
+        "prompt_tokens": 532,
+        "cached_tokens": 64,
+        "completion_tokens": 81,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "read_file"
+        ]
+      },
+      "turn2": {
+        "decode_tok_s": 107.65,
+        "ttft_s": 0.2984,
+        "prompt_tokens": 762,
+        "cached_tokens": 512,
+        "completion_tokens": 254,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "list_files",
+          "search_code"
+        ]
+      },
+      "rep": 0
+    },
+    {
+      "scenario": "agent_sql_migration",
+      "called_tool_turn1": true,
+      "degenerated": false,
+      "total_completion_tokens": 209,
+      "weighted_decode_tok_s": 92.65,
+      "turn1": {
+        "decode_tok_s": 104.65,
+        "ttft_s": 0.2144,
+        "prompt_tokens": 533,
+        "cached_tokens": 448,
+        "completion_tokens": 34,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "list_files"
+        ]
+      },
+      "turn2": {
+        "decode_tok_s": 90.68,
+        "ttft_s": 0.2347,
+        "prompt_tokens": 633,
+        "cached_tokens": 512,
+        "completion_tokens": 175,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "read_file",
+          "read_file",
+          "read_file"
+        ]
+      },
+      "rep": 0
+    },
+    {
+      "scenario": "agent_cuda_align",
+      "called_tool_turn1": true,
+      "degenerated": false,
+      "total_completion_tokens": 336,
+      "weighted_decode_tok_s": 101.97,
+      "turn1": {
+        "decode_tok_s": 106.68,
+        "ttft_s": 0.2184,
+        "prompt_tokens": 536,
+        "cached_tokens": 448,
+        "completion_tokens": 101,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "search_code"
+        ]
+      },
+      "turn2": {
+        "decode_tok_s": 100.08,
+        "ttft_s": 0.2797,
+        "prompt_tokens": 701,
+        "cached_tokens": 512,
+        "completion_tokens": 235,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "read_file",
+          "read_file",
+          "list_files",
+          "search_code"
+        ]
+      },
+      "rep": 0
+    },
+    {
+      "scenario": "agent_retry_bug",
+      "called_tool_turn1": true,
+      "degenerated": false,
+      "total_completion_tokens": 317,
+      "weighted_decode_tok_s": 91.76,
+      "turn1": {
+        "decode_tok_s": 90.93,
+        "ttft_s": 0.1183,
+        "prompt_tokens": 542,
+        "cached_tokens": 512,
+        "completion_tokens": 160,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "read_file",
+          "search_code"
+        ]
+      },
+      "turn2": {
+        "decode_tok_s": 92.63,
+        "ttft_s": 0.1388,
+        "prompt_tokens": 815,
+        "cached_tokens": 768,
+        "completion_tokens": 157,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "search_code",
+          "list_files"
+        ]
+      },
+      "rep": 1
+    },
+    {
+      "scenario": "agent_kv_allocator",
+      "called_tool_turn1": true,
+      "degenerated": false,
+      "total_completion_tokens": 197,
+      "weighted_decode_tok_s": 101.11,
+      "turn1": {
+        "decode_tok_s": 100.16,
+        "ttft_s": 0.1043,
+        "prompt_tokens": 532,
+        "cached_tokens": 512,
+        "completion_tokens": 103,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "read_file"
+        ]
+      },
+      "turn2": {
+        "decode_tok_s": 102.19,
+        "ttft_s": 0.1517,
+        "prompt_tokens": 762,
+        "cached_tokens": 704,
+        "completion_tokens": 94,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "list_files",
+          "search_code"
+        ]
+      },
+      "rep": 1
+    },
+    {
+      "scenario": "agent_sql_migration",
+      "called_tool_turn1": true,
+      "degenerated": false,
+      "total_completion_tokens": 244,
+      "weighted_decode_tok_s": 89.5,
+      "turn1": {
+        "decode_tok_s": 101.82,
+        "ttft_s": 0.1069,
+        "prompt_tokens": 533,
+        "cached_tokens": 512,
+        "completion_tokens": 72,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "list_files"
+        ]
+      },
+      "turn2": {
+        "decode_tok_s": 85.22,
+        "ttft_s": 0.1487,
+        "prompt_tokens": 633,
+        "cached_tokens": 576,
+        "completion_tokens": 172,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "read_file",
+          "read_file",
+          "read_file"
+        ]
+      },
+      "rep": 1
+    },
+    {
+      "scenario": "agent_cuda_align",
+      "called_tool_turn1": true,
+      "degenerated": false,
+      "total_completion_tokens": 285,
+      "weighted_decode_tok_s": 107.92,
+      "turn1": {
+        "decode_tok_s": 141.24,
+        "ttft_s": 0.111,
+        "prompt_tokens": 536,
+        "cached_tokens": 512,
+        "completion_tokens": 77,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "search_code"
+        ]
+      },
+      "turn2": {
+        "decode_tok_s": 99.33,
+        "ttft_s": 0.1561,
+        "prompt_tokens": 701,
+        "cached_tokens": 640,
+        "completion_tokens": 208,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          "read_file",
+          "read_file",
+          "list_files",
+          "search_code"
+        ]
+      },
+      "rep": 1
+    }
+  ]
+}

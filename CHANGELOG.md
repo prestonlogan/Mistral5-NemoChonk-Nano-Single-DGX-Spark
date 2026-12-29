@@ -9,12 +9,12 @@ Tokens per second on one DGX Spark:
 |---|---:|---:|
 | **Agent turns** | 81.7 | **93.7** |
 | **Editing a file** | 120.1 | **144.6** |
-| Chat | 63.8 | 72.4 |
-| Code | 68.1 | 77.3 |
-| Reasoning | 68.4 | 78.6 |
-| Four users at once, total | 134.8 | 155.2 |
-| Twelve users at once, total | 203.0 | 202.8 |
-| Reading a 27K-token prompt | 4,207 | 5,357 |
+| Chat | 63.8 | 72.6 |
+| Code | 68.1 | 77.9 |
+| Reasoning | 68.4 | 77.7 |
+| Four users at once, total | 134.8 | 152.2 |
+| Twelve users at once, total | 203.0 | 201.0 |
+| Reading a 27K-token prompt | 4,207 | 5,165 |
 
 - **Writing:** the output layer scans part of every word's weights, then scores the
   best 1,024 in full, and the routed experts run at the same time as the layer beside
