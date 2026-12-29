@@ -1,5 +1,37 @@
 # Changelog
 
+## v1.3.0 (unreleased)
+
+Faster writing and prompt reading, an optional fast mode, and two fixes. Same weights,
+same install steps. Tokens per second on one DGX Spark:
+
+| | v1.2.0 | v1.3.0 | v1.3.0 fast mode |
+|---|---:|---:|---:|
+| **Agent turns** | 81.7 | **93.7** | 101.5 |
+| **Editing a file** | 120.1 | **144.6** | 149.1 |
+| Chat | 63.8 | 72.4 | 78.8 |
+| Code | 68.1 | 77.3 | 83.3 |
+| Reasoning | 68.4 | 78.6 | 84.0 |
+| Four users at once, total | 134.8 | 155.2 | 150.1 |
+| Twelve users at once, total | 203.0 | 202.8 | 201.5 |
+| Reading a 27K-token prompt | 4,207 | 5,357 | 5,329 |
+
+- **Writing:** the output layer scans part of every word's weights, then scores the
+  best 1,024 in full, and the routed experts run at the same time as the layer beside
+  them. The second change is bit-exact.
+- **Prompt reading:** faster kernels for prompts longer than 256 tokens.
+- **Fast mode:** `FAST_MODE=1` in `.env` uses 4-bit copies of the memory blocks while
+  writing. It is less accurate: mean KL about 0.020 from the published build, against
+  0.009 for the default mode.
+- **Fixed:** a command that failed the same way several times could make the server tell
+  the model to stop trying, as if you had refused it. Only real refusals count now. Tool
+  schemas with two-digit hex escapes in a pattern now work. Both fixes are by @yahya010
+  in Hibana ([#62](https://github.com/sharar-project/hibana/pull/62),
+  [#56](https://github.com/sharar-project/hibana/pull/56)).
+- **Tested:** all feature checks in both modes, and 60 quality questions (58 passed in
+  the default mode, 59 in fast mode). The 240-question and 952,604-token prompt tests
+  were not repeated for this version.
+
 ## v1.2.2 (2026-12-23)
 
 Fixes a crash on some image requests. Same weights, same install steps.

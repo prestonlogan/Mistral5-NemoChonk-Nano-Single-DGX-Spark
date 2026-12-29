@@ -1,0 +1,406 @@
+{
+  "summary": {
+    "tag": "normal",
+    "seed_base": 4000,
+    "wall_s": 237.91,
+    "total_passed": 58,
+    "total_checks": 60,
+    "m1_math": "20/20",
+    "m2_code": "15/16",
+    "m3_tool": "8/8",
+    "m4_long": "7/8 (loops=1)",
+    "m5_abilities": "8/8"
+  },
+  "m1": {
+    "passed": 20,
+    "total": 20,
+    "items": {
+      "m1_01": {
+        "ok": true,
+        "got": "25",
+        "expected": "25",
+        "tok": 108
+      },
+      "m1_02": {
+        "ok": true,
+        "got": "1990",
+        "expected": "1990",
+        "tok": 78
+      },
+      "m1_03": {
+        "ok": true,
+        "got": "60",
+        "expected": "60",
+        "tok": 64
+      },
+      "m1_04": {
+        "ok": true,
+        "got": "70",
+        "expected": "70",
+        "tok": 33
+      },
+      "m1_05": {
+        "ok": true,
+        "got": "9",
+        "expected": "9",
+        "tok": 217
+      },
+      "m1_06": {
+        "ok": true,
+        "got": "24",
+        "expected": "24",
+        "tok": 84
+      },
+      "m1_07": {
+        "ok": true,
+        "got": "1464",
+        "expected": "1464",
+        "tok": 404
+      },
+      "m1_08": {
+        "ok": true,
+        "got": "84",
+        "expected": "84",
+        "tok": 79
+      },
+      "m1_09": {
+        "ok": true,
+        "got": "-160",
+        "expected": "-160",
+        "tok": 83
+      },
+      "m1_10": {
+        "ok": true,
+        "got": "23",
+        "expected": "23",
+        "tok": 148
+      },
+      "m1_11": {
+        "ok": true,
+        "got": "23",
+        "expected": "23",
+        "tok": 140
+      },
+      "m1_12": {
+        "ok": true,
+        "got": "24",
+        "expected": "24",
+        "tok": 48
+      },
+      "m1_13": {
+        "ok": true,
+        "got": "191",
+        "expected": "191",
+        "tok": 184
+      },
+      "m1_14": {
+        "ok": true,
+        "got": "84",
+        "expected": "84",
+        "tok": 66
+      },
+      "m1_15": {
+        "ok": true,
+        "got": "126",
+        "expected": "126",
+        "tok": 175
+      },
+      "m1_16": {
+        "ok": true,
+        "got": "12",
+        "expected": "12",
+        "tok": 155
+      },
+      "m1_17": {
+        "ok": true,
+        "got": "64",
+        "expected": "64",
+        "tok": 114
+      },
+      "m1_18": {
+        "ok": true,
+        "got": "24",
+        "expected": "24",
+        "tok": 44
+      },
+      "m1_19": {
+        "ok": true,
+        "got": "44",
+        "expected": "44",
+        "tok": 160
+      },
+      "m1_20": {
+        "ok": true,
+        "got": "63",
+        "expected": "63",
+        "tok": 53
+      }
+    }
+  },
+  "m2": {
+    "passed": 15,
+    "total": 16,
+    "items": {
+      "m2_01": {
+        "ok": true,
+        "tok": 1077,
+        "err": ""
+      },
+      "m2_02": {
+        "ok": true,
+        "tok": 323,
+        "err": ""
+      },
+      "m2_03": {
+        "ok": true,
+        "tok": 1448,
+        "err": ""
+      },
+      "m2_04": {
+        "ok": true,
+        "tok": 1262,
+        "err": ""
+      },
+      "m2_05": {
+        "ok": true,
+        "tok": 620,
+        "err": ""
+      },
+      "m2_06": {
+        "ok": true,
+        "tok": 625,
+        "err": ""
+      },
+      "m2_07": {
+        "ok": true,
+        "tok": 556,
+        "err": ""
+      },
+      "m2_08": {
+        "ok": false,
+        "tok": 2048,
+        "err": "raceback (most recent call last):\n  File \"/tmp/tmp1jxnr9kx.py\", line 3, in <module>\n    assert median_sorted([1,3], [2]) == 2.0\n           ^^^^^^^^^^^^^\nNameError: name 'median_sorted' is not defined\n"
+      },
+      "m2_09": {
+        "ok": true,
+        "tok": 234,
+        "err": ""
+      },
+      "m2_10": {
+        "ok": true,
+        "tok": 625,
+        "err": ""
+      },
+      "m2_11": {
+        "ok": true,
+        "tok": 573,
+        "err": ""
+      },
+      "m2_12": {
+        "ok": true,
+        "tok": 827,
+        "err": ""
+      },
+      "m2_13": {
+        "ok": true,
+        "tok": 551,
+        "err": ""
+      },
+      "m2_14": {
+        "ok": true,
+        "tok": 491,
+        "err": ""
+      },
+      "m2_15": {
+        "ok": true,
+        "tok": 721,
+        "err": ""
+      },
+      "m2_16": {
+        "ok": true,
+        "tok": 1026,
+        "err": ""
+      }
+    }
+  },
+  "m3": {
+    "passed": 8,
+    "total": 8,
+    "items": {
+      "m3_weather": {
+        "ok": true,
+        "calls": [
+          {
+            "id": "call_c3c79531eed541bdb7036744",
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Tokyo\", \"units\": \"celsius\"}"
+            }
+          }
+        ]
+      },
+      "m3_turn2": {
+        "ok": true
+      },
+      "m3_search": {
+        "ok": true,
+        "args": {
+          "query": "KV cache eviction",
+          "limit": 5
+        }
+      },
+      "m3_currency": {
+        "ok": true,
+        "args": {
+          "amount": 250.5,
+          "from_currency": "USD",
+          "to_currency": "EUR"
+        }
+      },
+      "m3_ticket": {
+        "ok": true,
+        "args": {
+          "title": "Redis OOM",
+          "severity": 2,
+          "tags": [
+            "cache",
+            "prod"
+          ]
+        }
+      },
+      "m3_restraint": {
+        "ok": true,
+        "n_calls": 0
+      },
+      "m3_multi": {
+        "ok": true,
+        "names": [
+          "convert_currency",
+          "get_weather"
+        ]
+      },
+      "m3_reason_tool": {
+        "ok": true,
+        "args": {
+          "city": "Berlin",
+          "units": "fahrenheit"
+        }
+      }
+    }
+  },
+  "m4": {
+    "passed": 7,
+    "loops": 1,
+    "total": 8,
+    "items": {
+      "m4_arch": {
+        "ok": true,
+        "tok": 2048,
+        "finish": "length",
+        "looped": false,
+        "max12": 1,
+        "tail_rep": 1
+      },
+      "m4_code": {
+        "ok": true,
+        "tok": 2048,
+        "finish": "length",
+        "looped": false,
+        "max12": 1,
+        "tail_rep": 1
+      },
+      "m4_math": {
+        "ok": true,
+        "tok": 2048,
+        "finish": "length",
+        "looped": false,
+        "max12": 1,
+        "tail_rep": 1
+      },
+      "m4_db": {
+        "ok": true,
+        "tok": 2048,
+        "finish": "length",
+        "looped": false,
+        "max12": 1,
+        "tail_rep": 1
+      },
+      "m4_cpp": {
+        "ok": false,
+        "tok": 2048,
+        "finish": "length",
+        "looped": true,
+        "max12": 5,
+        "tail_rep": 1,
+        "repeated_12gram": "intptr_t dif = (intptr_t)seq - (intptr_t)pos; if (dif == 0) { if",
+        "repeated_tail": "",
+        "flagged_full_text": "I need craft response to user. Should design/write lock-free bounded MPMC ring buffer modern C++20, explain memory orderings acquire release acq_rel, ABA prevention, false sharing mitigation, wrap-around safety. Should think deeply to ensure correct code. Likely Vyukov bounded MPMC queue using sequence numbers per cell. I'll provide complete C++20 code, explanation, caveats. Should determine semantics blocking vs nonblocking, capacity power of two, dynamic storage? I can design fixed capacity compile-time ring with std::array and sequence atomic. Vyukov algorithm. Make sure code correct, no ABA, wrap around safe. Should discuss multi producer/consumer, enqueue/dequeue nonblocking, sequence numbers. Cache line padding. C++20 hardware_destructive_interference_size maybe optional. Use alignas(64) to portable-ish. Should avoid false sharing sequence and values? Standard cell has sequence atomic and data union maybe. I can use struct Cell { alignas(64) std::atomic<size_t> sequence; alignas(64) T value; T? } but dynamic T construction/destruction and queue lifetime. Simpler require trivially copyable? Could design template with optional<T> storage and careful lifetime. Lock-free algorithm with value access atomic sequence synchronization. Should have code robust for general movable T perhaps. User likely expects canonical buffer with atomic seq and T data. I can implement bounded MPMC ring buffer using per-slot sequence numbers and optional<T>. Make sure constructors and destruction, allocation, no exceptions issues. Could simplify T must be trivially copyable and use std::array<T>? But user asks modern C++20 general. Could provide complete code supporting move-only non-copy? Should think.\n\nVyukov bounded MPMC queue:\n\ntemplate <typename T>\nclass mpsc? Actually bounded queue:\nstatic const size_t buffer_size_mask = buffer_size - 1;\nstruct cell_t {\n atomic<size_t> sequence_;\n T data_;\n};\ncell_t* buffer_;\nenum { explicit? };\nproducer:\npos = enqueue_pos_.load(relaxed);\nfor (;;) {\n cell = &buffer_[pos & mask];\n seq = cell->sequence_.load(acquire);\n intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n if (dif == 0) {\n   if (enqueue_pos_.compare_exchange_weak(pos, pos+1, relaxed)) break;\n } else if (dif < 0) return false;\n else pos = enqueue_pos_.load(relaxed);\n}\ncell->data_ = data;\ncell->sequence_.store(pos+1, release);\nreturn true;\n\nconsumer:\npos = dequeue_pos_.load(relaxed);\nfor:\n cell = &buffer_[pos & mask];\n seq = cell->sequence_.load(acquire);\n dif = (intptr_t)seq - (intptr_t)pos;\n if dif == 0:\n   if dequeue_pos CAS weak(pos,pos+1, relaxed) break;\n else if dif < 0 return false;\n else pos = dequeue_pos_.load(relaxed);\ndata = cell->data_;\ncell->sequence_.store(pos + buffer_size, release);\nreturn true;\n\nInitialization: for i sequence = i. buffer_size >=2 power of two.\n\nWhy seq values:\nProducer pos p expects seq=p. Initially p=i. Once producer writes slot at position p, sets seq=p+buffer_size (wait canonical enqueue store pos+1? Should revisit canonical code). I recall Vyukov:\nenqueue:\npos = enqueue_pos.load(relaxed);\nfor (;;) {\n cell = &buffer[pos & buffer_mask];\n seq = cell->sequence.load(acquire);\n intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n if (dif == 0) {\n  if (enqueue_pos.compare_exchange_weak(pos, pos+1, relaxed))\n    break;\n } else if (dif < 0) return false;\n else pos = enqueue_pos.load(relaxed);\n}\ncell->data = data;\ncell->sequence.store(pos + 1, release);\n\ndequeue:\npos = dequeue_pos.load(relaxed);\nfor:\n cell = &buffer[pos & mask];\n seq = cell->sequence.load(acquire);\n intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n if (dif == 0) {\n  if (dequeue_pos.compare_exchange_weak(pos,pos+1,relaxed)) break;\n } else if (dif < 0) return false;\n else pos = dequeue_pos.load(relaxed);\n data = cell->data;\n cell->sequence.store(pos + buffer_size, release);\n\nHmm initial seq=i. At first cycle producer p=i writes data and seq=p+1 = i+1. Consumer pos=i expects seq=i? That wouldn't match. So memory off. Perhaps enqueue seq.store(pos + buffer_size, release), dequeue seq.store(pos+1, release). I'll recall exact from 1024cores:\nbool enqueue(const T & data) {\n cell_t* cell;\n size_t pos = enqueue_pos_.load(relaxed);\n for (;;) {\n  cell = &buffer_[pos & buffer_mask];\n  size_t seq = cell->sequence_.load(acquire);\n  intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n  if (dif == 0) {\n   if (enqueue_pos_.compare_exchange_weak(pos, pos+1, relaxed))\n    break;\n  }\n  else if (dif < 0)\n   return false;\n  else\n   pos = enqueue_pos_.load(relaxed);\n }\n cell->data_ = data;\n cell->sequence_.store(pos+1, release);\n return true;\n}\nbool dequeue(T & data) {\n cell_t* cell;\n size_t pos = dequeue_pos_.load(relaxed);\n for (;;) {\n  cell = &buffer_[pos & buffer_mask];\n  size_t seq = cell->sequence_.load(acquire);\n  intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n  if (dif == 0) {\n   if (dequeue_pos_.compare_exchange_weak(pos, pos+1, relaxed))\n    break;\n  }\n  else if (dif < 0)\n   return false;\n  else\n   pos = dequeue_pos_.load(relaxed);\n }\n data = cell->data_;\n cell->sequence_.store(pos + buffer_mask + 1, release);\n return true;\n}\n\nInitialization sequence_[i]=i. How first consumer works? Producer at p=0 sets seq=1. Consumer pos=0 sees seq=1, dif=1 positive -> pos=dequeue_pos (0), loops forever? So perhaps producer store pos + buffer_size and consumer pos+1. I'll inspect mentally actual code from memory: Dmitry Vyukov bounded MPMC:\nfor (size_t i = 0; i < buffer_size; i += 1)\n buffer_[i].sequence_.store(i, memory_order_relaxed);\n\nenqueue:\nif (dif == 0) ... claim\n...\ncell->data_ = data;\ncell->sequence_.store(pos + 1, release);\n\ndequeue:\n...\ncell->sequence_.store(pos + buffer_mask + 1, release);\nPerhaps initial consumer pos? dequeue_pos_ initialized 0. seq after producer p+1=1. dif seq-pos=1 >0 => reload dequeue_pos. infinite. Something mismatched. Could be enqueue sets pos + buffer_size and dequeue sets pos+1 indeed. I'll derive intended:\nInitial seq[i]=i. Producer at absolute cycle p expects seq=p, claims p, writes, marks seq=p+C (next producer position for same slot is p+C). Consumer at p expects seq=p+1, claims p, reads, marks seq=p+C? Wait after consumer, next producer at p+C expects seq=p+C. So consumer store p+C. Producer after write at p should store p+1. Consumer at p expects p+1. Yes! So initial producer p=i expects seq=i. After producer write p, seq=p+1. Consumer p expects p+1. After consumer read p, seq=p+C. Next producer p+C expects seq=p+C. This works. My earlier consumer check: after producer p=0 seq=1, consumer pos=0 expects seq? It sees seq=1, dif=1 >0, canonical logic says if dif==0 claim? So perhaps consumer expects seq=pos not pos+1? Hmm initial consumer before producer: seq[0]=0, pos=0, dif=0 would claim empty slot erroneously. Consumer should see dif<0 initially. So initial seq must be i - C for consumers? Or producer/consumer sequence conventions differ.\n\nI'll carefully derive canonical with initial seq=i and expected:\nProducer at p: expected seq=p (initial yes for p<C).\nConsumer at p: expected seq=p+C? Initial for p<C: seq=p, so dif = p-(p+C)=-C <0 => empty. After producer p: store p+C? Then consumer at p sees expected p+C -> ready. After consumer store p+1? Next producer p+C expects seq=p+C, but seq=p+1, for C>1 p+1 != p+C. Doesn't work. Perhaps producer next expects p? Hmm.\n\nAlternative:\nInitial seq[i]=i.\nProducer expected seq=p. After write store p+C. Consumer at p expected seq=p+C? After write yes. Consumer store p+C+? Next producer at p+C expected seq=p+C. Should consumer store p+C. That is same value? But during ready state seq=p+C also, indistinguishable producer and consumer? At ready state producer next p"
+      },
+      "m4_comp": {
+        "ok": true,
+        "tok": 2048,
+        "finish": "length",
+        "looped": false,
+        "max12": 1,
+        "tail_rep": 1
+      },
+      "m4_net": {
+        "ok": true,
+        "tok": 2048,
+        "finish": "length",
+        "looped": false,
+        "max12": 3,
+        "tail_rep": 1
+      },
+      "m4_sec": {
+        "ok": true,
+        "tok": 2048,
+        "finish": "length",
+        "looped": false,
+        "max12": 1,
+        "tail_rep": 1
+      }
+    }
+  },
+  "m5": {
+    "passed": 8,
+    "total": 8,
+    "items": {
+      "m5_json1": {
+        "ok": true,
+        "preview": "{\"planet\":\"Saturn\",\"moons\":274,\"rings\":true}"
+      },
+      "m5_json2": {
+        "ok": true,
+        "preview": "[2, 3, 5, 7, 11]"
+      },
+      "m5_json3": {
+        "ok": true,
+        "preview": "{\n  \"language\": \"Python\",\n  \"year\": 1991,\n  \"paradigms\": [\n    \"imperative\",\n   "
+      },
+      "m5_json4": {
+        "ok": true,
+        "preview": "{\"a\":9,\"b\":16,\"c\":25}"
+      },
+      "m5_json5": {
+        "ok": true,
+        "preview": "{\"status\":\"ok\",\"nested\":{\"x\":10,\"y\":[1,2,3]}}"
+      },
+      "m5_needle32k": {
+        "ok": true,
+        "hits": 3,
+        "prompt_tok": 28074
+      },
+      "m5_vision": {
+        "ok": true,
+        "preview": "{\n  \"number\": \"7349\",\n  \"red_circles\": 3,\n  \"blue_squares\": 2\n}"
+      },
+      "m5_modes": {
+        "ok": true,
+        "low_r": 254,
+        "high_r": 1171
+      }
+    }
+  }
+}
