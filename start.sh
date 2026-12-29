@@ -16,11 +16,6 @@ load_env() {
   done <"$1"
 }
 if [ -f .env ]; then load_env .env; fi
-case "${FAST_MODE:-0}" in
-  0) ;;
-  1) export HIBANA_NEMOCHONK_4BIT="${HIBANA_NEMOCHONK_4BIT:-gdp}" ;;
-  *) die "FAST_MODE must be 0 or 1" ;;
-esac
 load_env tools/engine.env
 
 HIBANA_REPO="${HIBANA_REPO:-https://github.com/prestonlogan/hibana.git}"
@@ -102,7 +97,7 @@ nohup .venv/bin/python "$RECIPE/tools/serve.py" >"$LOG" 2>&1 &
 pid=$!
 echo "$pid" >"$PIDFILE"
 nohup "$RECIPE/tools/watchdog.sh" "$pid" "${MEMORY_FLOOR_GIB:-3}" "$STATE/memory.txt" >/dev/null 2>&1 &
-echo "start.sh: loading in $([ "${FAST_MODE:-0}" = 1 ] && echo fast || echo normal) mode (pid $pid, log $LOG). The first start also compiles kernels."
+echo "start.sh: loading (pid $pid, log $LOG). The first start also compiles kernels."
 for _ in $(seq 1 360); do
   if curl -sf "http://127.0.0.1:$PORT/health" >/dev/null; then
     echo

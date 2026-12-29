@@ -18,9 +18,8 @@ Run Mistral's [NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/
 an OpenAI-compatible API with the [Hibana](https://github.com/sharar-project/hibana)
 engine.
 
-The published weights are used as they are, and in testing the default mode's
-answers were as good as the published model's. An optional [fast mode](#fast-mode)
-reaches 102, with less accuracy. Long context (up to 1M tokens), image input, tool
+The published weights are used as they are, and in testing the answers were as
+good as the published model's. Long context (up to 1M tokens), image input, tool
 calling, all reasoning levels and the model's own drafter all work.
 
 ## Quickstart
@@ -49,16 +48,16 @@ only open it to a network you trust. Already have the weights? Set `MODEL_PATH`.
 Measured on the same DGX Spark with the same test scripts, at the model card's
 sampling settings with high reasoning. Tokens per second, higher is better.
 
-| | Mistral's vLLM build | This recipe | Speedup | Fast mode |
-|---|---:|---:|---:|---:|
-| **Agent turns** | 26.5 | **93.7** | 3.5× | 101.5 |
-| Editing a file | 34.2 | **144.6** | 4.2× | 149.1 |
-| Chat | 19.3 | **72.4** | 3.8× | 78.8 |
-| Code | 20.8 | **77.3** | 3.7× | 83.3 |
-| Reasoning | 21.7 | **78.6** | 3.6× | 84.0 |
-| Four users at once, total | 65.6 | **155.2** | 2.4× | 150.1 |
-| Twelve users at once, total | 117.9 | **202.8** | 1.7× | 201.5 |
-| Reading a 27K-token prompt | 2,457 | **5,357** | 2.2× | 5,329 |
+| | Mistral's vLLM build | This recipe | Speedup |
+|---|---:|---:|---:|
+| **Agent turns** | 26.5 | **93.7** | 3.5× |
+| Editing a file | 34.2 | **144.6** | 4.2× |
+| Chat | 19.3 | **72.4** | 3.8× |
+| Code | 20.8 | **77.3** | 3.7× |
+| Reasoning | 21.7 | **78.6** | 3.6× |
+| Four users at once, total | 65.6 | **155.2** | 2.4× |
+| Twelve users at once, total | 117.9 | **202.8** | 1.7× |
+| Reading a 27K-token prompt | 2,457 | **5,357** | 2.2× |
 
 The first token of a short prompt arrives in 210 ms, against 477 ms.
 
@@ -71,22 +70,22 @@ is the fastest case, because most of the text is copied from the original.
 <details><summary><b>How this was measured</b></summary>
 
 - **Agent turns:** `bench/bench_agent.py`, four coding tasks with tools, two turns
-  each, one at a time. Median of 16 tasks for this recipe (87.8 to 114.8), 16 for
-  fast mode (90.8 to 112.5) and 8 for vLLM (23.1 to 31.1).
+  each, one at a time. Median of 16 tasks for this recipe (87.8 to 114.8) and of 8
+  for vLLM (23.1 to 31.1).
 - **Chat, code, reasoning:** `bench/eval_suite.py --mode bench`, two prompts of each
   kind, 512 tokens each, averaged over two runs of each setup.
 - **Editing a file:** `bench/bench_extra.py edit`, four files with one small change
-  each, the whole file written back. Median of 8 edits for this recipe, 8 for fast
-  mode and 12 for vLLM. Every edit was correct.
+  each, the whole file written back. Median of 8 edits for this recipe and 12 for
+  vLLM. Every edit was correct.
 - **Four users:** part of `bench/eval_suite.py`, 384 tokens each, total output
   divided by wall time.
 - **Twelve users:** `bench/bench_extra.py users`, 12 different requests started
   together. Middle of two rounds for this recipe and three for vLLM.
 - **Prompt reading:** prompt tokens divided by time to first token, nothing cached.
   The first long prompt after installing can take a few seconds more.
-- **Setup:** both modes were measured on 2026-12-28, one after the other. The vLLM
-  build is the one Mistral published, with its drafter on (editing and twelve users
-  measured 2026-12-22, agent turns 2026-12-19, the rest 2026-12-17).
+- **Setup:** this recipe was measured on 2026-12-28. The vLLM build is the one Mistral
+  published, with its drafter on (editing and twelve users measured 2026-12-22, agent
+  turns 2026-12-19, the rest 2026-12-17).
 
 Raw results are in [`bench/results`](bench/results).
 </details>
@@ -96,8 +95,7 @@ Raw results are in [`bench/results`](bench/results).
 This recipe is **quality-matched, not bit-exact**. Some of the weights also get a
 smaller 6-bit or 8-bit copy that is used while writing the answer, the output layer
 scores only its best 1,024 candidate words in full, and some math runs in a different
-order. The table is from v1.2.0. v1.3.0 repeated 60 of the 240 questions and passed 58.
-Both setups got the same questions with the same seeds:
+order. Both setups got the same questions with the same seeds:
 
 | Test | Mistral's vLLM build | This recipe (v1.2.0) |
 |---|---:|---:|
@@ -108,6 +106,10 @@ Both setups got the same questions with the same seeds:
 | JSON, 32K needle, images, reasoning levels | 30/32 | 29/32 |
 | **Total** | **233/240** | **234/240** |
 | 4,096-token answers without a loop | 44/48 | 47/48 |
+
+The table is from v1.2.0. v1.3.0 repeated 60 of the questions and passed 58. A test
+build with only its faster prompt reading passed 231 of 240, and 43 of 48 long answers
+had no loop.
 
 Gaps this small can easily be chance, in either direction, and tests this size
 cannot rule out a small real difference. Both setups sometimes repeat themselves
@@ -122,16 +124,6 @@ Drafted and copied tokens are always checked exactly, so they do not change the
 output distribution. To go back to the 8-bit copies v1.0.0 used, put
 `HIBANA_NEMOCHONK_MXFP6_FAMILIES=none` and `HIBANA_NEMOCHONK_Q8_6BIT=0` in
 `.env`. That is slower.
-
-### Fast mode
-
-Put `FAST_MODE=1` in `.env` and restart. The memory (GDP) blocks then use 4-bit
-copies while writing. Agent turns, chat, code and reasoning run 7 to 9% faster than in
-the default mode. With several users at once there is no gain.
-
-It is less accurate: its next-token predictions differ from the published build's by a
-mean KL of about 0.020, against 0.009 for the default mode. It passed 59 of 60 quality
-questions, too few to rule out a small loss.
 
 ## Using it
 
@@ -158,8 +150,8 @@ curl http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/jso
 
 The server uses most of the Spark: the whole machine peaked at 109 GiB of its 123 GiB
 in the v1.2.0 tests, which included a 952,604-token prompt and two 250K-token prompts
-at once, and at 110 GiB in the shorter v1.3.0 tests. For more free memory, raise `HIBANA_HOST_FLOOR_GIB` in `.env` (14 by default);
-that leaves less room for long or parallel chats. `start.sh` refuses to start with
+at once, and at 110 GiB in the shorter v1.3.0 tests. For more free memory, raise
+`HIBANA_HOST_FLOOR_GIB` in `.env` (14 by default); that leaves less room for long or parallel chats. `start.sh` refuses to start with
 less than 100 GiB available, and a watchdog stops the server if available memory falls
 below 3 GiB, because a Spark that runs out of memory can freeze.
 
@@ -190,8 +182,8 @@ separate fork with its own kernels.
   and contributors. One of the prompt-reading kernels here is adapted from Chi-Chih
   Chang's NemoChonk work.
 - [spark.cu](https://github.com/andginja/spark.cu) by André Ginja (MIT). Parts of the
-  prompt-reading kernel are adapted from it, and its writing path gave the ideas for
-  overlapping the experts and for fast mode.
+  prompt-reading kernel are adapted from it, and running the experts beside the other
+  layers is an idea from its writing path.
 - [b12x](https://github.com/local-inference-lab/flashinfer) by Luke Alonso.
 - The prediction-difference test is adapted from
   [tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark](https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark)
