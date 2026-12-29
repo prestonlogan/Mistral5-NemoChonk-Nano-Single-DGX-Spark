@@ -1,5 +1,35 @@
 # Changelog
 
+## v1.3.0 (2026-12-28)
+
+Faster writing and prompt reading, and two fixes. Same weights, same install steps.
+Tokens per second on one DGX Spark:
+
+| | v1.2.0 | v1.3.0 |
+|---|---:|---:|
+| **Agent turns** | 81.7 | **93.7** |
+| **Editing a file** | 120.1 | **144.6** |
+| Chat | 63.8 | 72.6 |
+| Code | 68.1 | 77.9 |
+| Reasoning | 68.4 | 77.7 |
+| Four users at once, total | 134.8 | 152.2 |
+| Twelve users at once, total | 203.0 | 201.0 |
+| Reading a 27K-token prompt | 4,207 | 5,165 |
+
+- **Writing:** the output layer scans part of every word's weights, then scores the
+  best 1,024 in full, and the routed experts run at the same time as the layer beside
+  them. The second change is bit-exact.
+- **Prompt reading:** faster kernels for prompts longer than 256 tokens.
+- **Fixed:** a command that failed the same way several times could make the server tell
+  the model to stop trying, as if you had refused it. Only real refusals count now. Tool
+  schemas with two-digit hex escapes in a pattern now work. Both fixes are by
+  [yahya010](https://github.com/yahya010) in Hibana ([#62](https://github.com/sharar-project/hibana/pull/62),
+  [#56](https://github.com/sharar-project/hibana/pull/56)).
+- **Tested:** all feature checks, and 58 of 60 quality questions. A test build with only
+  the faster prompt reading passed 231 of 240 (v1.2.0: 234), and 43 of 48 long answers
+  had no loop (v1.2.0: 47, Mistral's vLLM build: 44). The full quality, long-answer and
+  952,604-token prompt tests were not repeated on the final version.
+
 ## v1.2.2 (2026-12-23)
 
 Fixes a crash on some image requests. Same weights, same install steps.

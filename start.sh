@@ -19,7 +19,7 @@ if [ -f .env ]; then load_env .env; fi
 load_env tools/engine.env
 
 HIBANA_REPO="${HIBANA_REPO:-https://github.com/prestonlogan/hibana.git}"
-HIBANA_REV=1316e3b45bc546f6a4d6ac531b997a5da6971959
+HIBANA_REV=bd398ac01ff5006167122089d242933e29f87bf4
 B12X_REPO=https://github.com/local-inference-lab/flashinfer.git
 B12X_REV=5c93d1018ecea3faacf9feacf222daf058a4e535
 MODEL_REPO=mistralai/NemoChonk-Nano-95B-A7B-Preview

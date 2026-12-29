@@ -1,0 +1,89 @@
+{
+ "mode": "edit",
+ "result": {
+  "median_tps": 144.55,
+  "correct": 8,
+  "rows": [
+   {
+    "name": "python",
+    "rep": 0,
+    "tok": 766,
+    "ttft_ms": 282.87,
+    "decode_tps": 147.07,
+    "wall_s": 5.485,
+    "ok": true,
+    "kept": 0.977
+   },
+   {
+    "name": "yaml",
+    "rep": 0,
+    "tok": 493,
+    "ttft_ms": 235.34,
+    "decode_tps": 144.98,
+    "wall_s": 3.629,
+    "ok": true,
+    "kept": 0.945
+   },
+   {
+    "name": "document",
+    "rep": 0,
+    "tok": 514,
+    "ttft_ms": 231.07,
+    "decode_tps": 128.71,
+    "wall_s": 4.217,
+    "ok": true,
+    "kept": 0.943
+   },
+   {
+    "name": "react",
+    "rep": 0,
+    "tok": 677,
+    "ttft_ms": 260.98,
+    "decode_tps": 141.95,
+    "wall_s": 5.023,
+    "ok": true,
+    "kept": 0.971
+   },
+   {
+    "name": "python",
+    "rep": 1,
+    "tok": 772,
+    "ttft_ms": 130.66,
+    "decode_tps": 151.52,
+    "wall_s": 5.219,
+    "ok": true,
+    "kept": 0.977
+   },
+   {
+    "name": "yaml",
+    "rep": 1,
+    "tok": 484,
+    "ttft_ms": 101.58,
+    "decode_tps": 144.12,
+    "wall_s": 3.453,
+    "ok": true,
+    "kept": 0.945
+   },
+   {
+    "name": "document",
+    "rep": 1,
+    "tok": 469,
+    "ttft_ms": 142.7,
+    "decode_tps": 132.56,
+    "wall_s": 3.673,
+    "ok": true,
+    "kept": 0.943
+   },
+   {
+    "name": "react",
+    "rep": 1,
+    "tok": 690,
+    "ttft_ms": 72.13,
+    "decode_tps": 145.08,
+    "wall_s": 4.821,
+    "ok": true,
+    "kept": 0.971
+   }
+  ]
+ }
+}
