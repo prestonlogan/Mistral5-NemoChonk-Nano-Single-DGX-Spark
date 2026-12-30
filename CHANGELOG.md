@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.3.1 (2026-12-30)
+
+The Hibana dashboard can install and update this recipe. Same weights, same engine, same
+install steps.
+
+- `hibana-recipe.json` describes the recipe, and two small scripts in `tools/` run
+  `start.sh` for the dashboard. Installing by hand works as before.
+- The engine and its settings did not change, so the v1.3.0 speeds below still stand.
+- **Tested:** on a DGX Spark, the two scripts installed and ran the recipe, passed all
+  feature checks and ran agent turns at 94.7 tok/s (median of 8 tasks). The first start
+  took about 6 minutes, because it compiles the kernels. Installing from the dashboard
+  itself was not tested before this release, and the quality tests were not repeated.
+
 ## v1.3.0 (2026-12-28)
 
 Faster writing and prompt reading, and two fixes. Same weights, same install steps.

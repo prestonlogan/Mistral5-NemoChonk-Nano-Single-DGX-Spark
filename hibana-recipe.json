@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "nemochonk-nano-95b",
+  "title": "Mistral 5 Nano (NemoChonk 95B)",
+  "summary": "Mistral's NemoChonk-Nano-95B-A7B-Preview on one DGX Spark, with up to 1M tokens of context, images, tool calling and the model's own drafter. Quality-matched to the published model, not bit-exact. It needs most of the Spark's memory. The weights have their own license from Mistral: read it before commercial use.",
+  "author": "prestonlogan",
+  "license": "MIT (recipe), Mistral's own license (weights)",
+  "model": {
+    "id": "nemochonk-nano-95b-hibana",
+    "type": "chat",
+    "vision": true,
+    "context": 1048576
+  },
+  "weights": [
+    {
+      "source": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "revision": "734979ee6f2e51b194a223139ce58b00f7a6dde2",
+      "bytes": 63329304190
+    }
+  ],
+  "engine": {
+    "name": "Hibana",
+    "version": "0.3.0",
+    "revision": "bd398ac01ff5006167122089d242933e29f87bf4"
+  },
+  "needs": {
+    "memory": 100,
+    "disk": 10,
+    "machine": "aarch64",
+    "driver": "580",
+    "commands": ["git", "uv", "nvcc"]
+  },
+  "settings": {
+    "MAX_CONTEXT": { "about": "Longest prompt plus answer, in tokens", "default": "1048576" },
+    "MAX_BATCH": { "about": "Most requests answered together", "default": "12" },
+    "HIBANA_HOST_FLOOR_GIB": { "about": "Memory planned free for the system, in GiB. More leaves less room for long or parallel chats", "default": "14" },
+    "MEMORY_FLOOR_GIB": { "about": "Stop the server when less than this much memory is available, in GiB", "default": "3" }
+  },
+  "install": "tools/dashboard-install.sh",
+  "serve": "tools/dashboard-serve.sh",
+  "connects": [
+    "github.com",
+    "pypi.org",
+    "files.pythonhosted.org",
+    "download.pytorch.org",
+    "download-r2.pytorch.org",
+    "flashinfer.ai"
+  ],
+  "admin": false,
+  "results": {
+    "speed": 93.7,
+    "firstToken": 0.21,
+    "test": "v1.3.0 on one DGX Spark, 2026-12-28. Speed: agent turns, one at a time, median of 24 tasks. First token: short prompts"
+  }
+}
