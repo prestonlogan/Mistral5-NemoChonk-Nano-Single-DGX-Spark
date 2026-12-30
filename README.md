@@ -43,6 +43,9 @@ The server listens on `http://127.0.0.1:8000/v1` and only on this machine. To
 change that, copy `.env.example` to `.env` and edit it. There is no password, so
 only open it to a network you trust. Already have the weights? Set `MODEL_PATH`.
 
+The Hibana dashboard can also install and update this recipe. It reads
+`hibana-recipe.json` and runs it behind llama-swap as `nemochonk-nano-95b-hibana`.
+
 ## Speed
 
 Measured on the same DGX Spark with the same test scripts, at the model card's
@@ -172,6 +175,7 @@ Hibana itself also supports this model since version 0.4.0. This recipe pins a
 separate fork with its own kernels.
 
 - `start.sh`, `stop.sh`: install, start and stop
+- `hibana-recipe.json`, `tools/dashboard-*.sh`: the same install and start for the Hibana dashboard
 - `.env.example`: address, port, folders and limits
 - `tools/engine.env`: every engine setting, with what it does
 - `bench/`: the speed and quality tests and their results

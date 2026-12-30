@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The Hibana dashboard can install and update this recipe. `hibana-recipe.json` describes
+  it, and two small scripts in `tools/` run `start.sh` for it. Installing by hand works as
+  before, and the engine and its settings are the same.
+
 ## v1.3.0 (2026-12-28)
 
 Faster writing and prompt reading, and two fixes. Same weights, same install steps.
