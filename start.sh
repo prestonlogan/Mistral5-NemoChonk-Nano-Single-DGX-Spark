@@ -24,22 +24,29 @@ if [ "$MODE" = start ] && [ -f .env ]; then load_env .env; fi
 load_env tools/engine.env
 
 HIBANA_REPO="${HIBANA_REPO:-https://github.com/prestonlogan/hibana.git}"
-HIBANA_REV=a099362e7efbc36c66277c130166b7b969e2385d
+HIBANA_REV=d527481b7e4cbf693830474d050ac9c2c178b7e9
 B12X_REPO=https://github.com/local-inference-lab/flashinfer.git
 B12X_REV=5c93d1018ecea3faacf9feacf222daf058a4e535
 MODEL_REPO=mistralai/NemoChonk-Nano-95B-A7B-Preview
 MODEL_REV=734979ee6f2e51b194a223139ce58b00f7a6dde2
-# Smaller copies of some of the weights, used while writing. Made from the revision above.
-REQUANT_URL="${REQUANT_URL:-https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Single-DGX-Spark/releases/download/v1.4.0}"
-REQUANT_FILES="gdp5.safetensors:3de8c2101b94524ffbe187ed9340328279fec703d04f92505f9c158f35cff6e6
-mxfp6.safetensors:bb8047adaf014168ea4b4a51997cc8d5f13a7492e8cb3c8c98b433ab5f0d409a"
+# Mistral's model, or an uncensored version of it by synthetic0x (.env.example has the details).
+VARIANT="${MODEL_VARIANT:-mistral}"; [ "$MODE" = start ] || VARIANT=mistral
+# Smaller copies of some of the weights, used while writing: file, release and SHA-256.
+# Made from the revision above, or from the uncensored weights.
+RELEASES="${RELEASES:-https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Single-DGX-Spark/releases/download}"
+GDP5="gdp5.safetensors v1.4.0 3de8c2101b94524ffbe187ed9340328279fec703d04f92505f9c158f35cff6e6"
+case "$VARIANT" in
+  mistral) MXFP6="mxfp6.safetensors v1.5.0 1da8f8c7ee7140c23aa38775c6d854b41ad89bcfe8da74898a912565acedc711" ;;
+  uncensored) MXFP6="mxfp6-uncensored.safetensors v1.5.0 8a32c3e243ee81f0f9a06436b74a6803846b950ad25769576d1127899b82552d" ;;
+  *) die "MODEL_VARIANT is mistral or uncensored, not $VARIANT" ;;
+esac
 
 export HOST="${HOST:-127.0.0.1}" PORT="${PORT:-8000}"
 export MAX_CONTEXT="${MAX_CONTEXT:-1048576}" MAX_BATCH="${MAX_BATCH:-12}"
 STATE="${STATE_DIR:-~/.cache/nemochonk-hibana}"; STATE="${STATE/#\~/$HOME}"
 MODEL_PATH="${MODEL_PATH:-}"; MODEL_PATH="${MODEL_PATH/#\~/$HOME}"
 CUDA_HOME="${CUDA_HOME:-/usr/local/cuda}"
-PIDFILE="$STATE/server.pid"; LOG="$STATE/server.log"; REQUANT="$STATE/requant-v1.4.0"
+PIDFILE="$STATE/server.pid"; LOG="$STATE/server.log"; REQUANT="$STATE/requant-v1.5.0-$VARIANT"
 
 [ "$(uname -m)" = aarch64 ] || die "this recipe is for the DGX Spark (aarch64)"
 if [ "$MODE" != --serve ]; then
@@ -80,18 +87,21 @@ if [ "$MODE" != --serve ]; then
   echo "start.sh: installing Python packages (about 8 GB the first time)"
   (cd "$STATE/hibana" && uv sync --quiet --frozen)
   mkdir -p "$REQUANT"
-  for entry in $REQUANT_FILES; do
-    file="$REQUANT/${entry%%:*}"
-    [ -f "$file" ] && continue
-    echo "start.sh: downloading ${entry%%:*} (2.1 GB for both files, the first time)"
-    curl -fL --retry 5 --retry-connrefused -o "$file.part" "$REQUANT_URL/${entry%%:*}" || die "could not download ${entry%%:*}"
-    echo "${entry#*:}  $file.part" | sha256sum -c --quiet - || { rm -f "$file.part"; die "${entry%%:*} is damaged; run this again"; }
-    mv "$file.part" "$file"
-  done
+  while read -r name release sha; do
+    file="$STATE/requant-$release/$name"
+    if [ ! -f "$file" ]; then
+      echo "start.sh: downloading $name (2.3 GB for both files, the first time)"
+      mkdir -p "$STATE/requant-$release"
+      curl -fL --retry 5 --retry-connrefused -o "$file.part" "$RELEASES/$release/$name" || die "could not download $name"
+      echo "$sha  $file.part" | sha256sum -c --quiet - || { rm -f "$file.part"; die "$name is damaged; run this again"; }
+      mv "$file.part" "$file"
+    fi
+    ln -sfn "../requant-$release/$name" "$REQUANT/${name/-uncensored/}"
+  done <<<"$GDP5"$'\n'"$MXFP6"
 fi
 if [ "$MODE" = --install ]; then echo "start.sh: the engine is installed in $STATE"; exit 0; fi
 [ -x "$STATE/hibana/.venv/bin/python" ] || die "the engine is not installed in $STATE"
-for entry in $REQUANT_FILES; do [ -f "$REQUANT/${entry%%:*}" ] || die "$REQUANT/${entry%%:*} is missing"; done
+for name in gdp5 mxfp6; do [ -f "$REQUANT/$name.safetensors" ] || die "$REQUANT/$name.safetensors is missing"; done
 
 # 2. The weights.
 if [ -z "$MODEL_PATH" ]; then
@@ -105,6 +115,11 @@ PY
 )"
 fi
 [ -f "$MODEL_PATH/consolidated.safetensors.index.json" ] || die "no NemoChonk weights in $MODEL_PATH"
+if [ "$VARIANT" = uncensored ]; then
+  # Only 73 weights differ, so this gets those and links the rest to Mistral's.
+  "$STATE/hibana/.venv/bin/python" "$RECIPE/tools/fetch_uncensored.py" "$MODEL_PATH" "$STATE/uncensored-model"
+  MODEL_PATH="$STATE/uncensored-model"
+fi
 
 # 3. Free memory. Loading on top of a full page cache has frozen Sparks before.
 available() { awk '/^MemAvailable:/ {print int($2 / 1048576)}' /proc/meminfo; }
@@ -143,7 +158,7 @@ echo "start.sh: loading (pid $pid, log $LOG). The first start also compiles kern
 for _ in $(seq 1 360); do
   if curl -sf "http://127.0.0.1:$PORT/health" >/dev/null; then
     echo
-    echo "NemoChonk Nano 95B is ready at http://127.0.0.1:$PORT/v1 (model name: $HIBANA_MODEL_ALIAS)"
+    echo "NemoChonk Nano 95B ($VARIANT) is ready at http://127.0.0.1:$PORT/v1 (model name: $HIBANA_MODEL_ALIAS)"
     echo "./tools/check.py tests it, ./stop.sh stops it."
     exit 0
   fi

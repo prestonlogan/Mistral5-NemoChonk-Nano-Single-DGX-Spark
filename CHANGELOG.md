@@ -1,5 +1,44 @@
 # Changelog
 
+## v1.5.0 (2026-12-31)
+
+Faster with several users at once, and an optional uncensored version. Same install steps,
+plus a 1 GB download. Tokens per second, both versions on the same DGX Spark on the same day,
+best run of the same tests:
+
+| | v1.4.0 | v1.5.0 |
+|---|---:|---:|
+| Two users at once, total | 110.2 | **122.8** |
+| Three users at once, total | 121.3 | **145.7** |
+| Four users at once, total | 150.9 | **164.9** |
+| Eight users at once, total | 193.4 | **206.1** |
+| Twelve users at once, total | 195.5 | **203.1** |
+| Editing a file | 148.2 | **165.7** |
+| Code | 89.4 | 96.2 |
+| Chat | 84.3 | 87.7 |
+| Reasoning | 91.1 | 93.4 |
+| Agent turns | 99.3 | 101.0 |
+| Prose | 85.4 | 86.3 |
+| Reading a 32K-token prompt | 4,781 | 4,754 |
+
+This is a different Spark from the one behind the v1.4.0 numbers below, so compare within
+this table. Agent turns, prose and prompt reading are too close to call.
+
+- **More at once:** the 5-bit and 6-bit copies that one user already had now also work with
+  up to 12, and with two or three users the drafter guesses one token ahead instead of two.
+- **Smaller attention copies:** 24 attention matrices get a 6-bit copy made with GPTQ, and the
+  model's running memory is kept in 16-bit numbers instead of 32-bit.
+- **Uncensored version:** `MODEL_VARIANT=uncensored` in `.env` runs synthetic0x's
+  NemoChonk-Nano-95B-A7B-Heretic with the same speedups. It shares all but 73 weights with
+  Mistral's model.
+- **Tested:** all feature checks, 2 to 12 prompts at once, and a 984,749-token prompt, with a
+  peak of 109 GiB of memory in use. The development build got 234 of 240 quality questions
+  (v1.4.0: 237, Mistral's vLLM build: 233), and its mean KL is 0.0080 while writing and 0.0104
+  while reading (v1.4.0: 0.0079 and 0.0104). The 48 long answers were not repeated.
+- **Uncensored version tested:** all 8 feature checks, 104.5 tokens per second on agent turns,
+  60 of 60 quality questions, and it refused 1 of 32 requests that a censored model may turn
+  down. Mistral's model refused 16 of the same 32. With v1.4.0's engine it got 234 of 240.
+
 ## v1.4.0 (2026-12-30)
 
 Faster writing, and closer to the published model. Same install steps, plus a 2.1 GB

@@ -1,0 +1,1 @@
+{"note": "prediction difference from the published build on 3,072 fixed positions, v1.5.0 development build (same settings and weights, before the fix for many prompts at once)", "writing": {"mean_kl": 0.00803, "top1_agree": 0.96385}, "reading": {"mean_kl": 0.01042, "top1_agree": 0.95605}}

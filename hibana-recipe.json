@@ -21,7 +21,7 @@
   "engine": {
     "name": "Hibana",
     "version": "0.3.0",
-    "revision": "a099362e7efbc36c66277c130166b7b969e2385d"
+    "revision": "d527481b7e4cbf693830474d050ac9c2c178b7e9"
   },
   "needs": {
     "memory": 100,
@@ -49,8 +49,8 @@
   ],
   "admin": false,
   "results": {
-    "speed": 104.5,
+    "speed": 104.1,
     "firstToken": 0.20,
-    "test": "v1.4.0 on one DGX Spark, 2026-12-30. Speed: agent turns, one at a time, best of 2 runs of 8 tasks. First token: short prompts"
+    "test": "v1.5.0 on one DGX Spark, 2026-12-31. Speed: agent turns, one at a time, best of 3 runs. First token: short prompts"
   }
 }
