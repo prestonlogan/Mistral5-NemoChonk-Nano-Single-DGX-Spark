@@ -1,0 +1,96 @@
+{
+ "note": "Mean KL to Mistral's published vLLM build on tokens the model wrote in five replayed coding-agent sessions (32K to 39K tokens each). by_context: [mean KL, positions]. Published build vs itself: second run against the first. v1.3.0 and v1.4.0: average against both runs. Measured 2026-12-30.",
+ "published build vs itself": {
+  "positions": 21989,
+  "mean_kl": 0.00734,
+  "top1_agree": 0.97249,
+  "p99_kl": 0.0808,
+  "by_context": {
+   "0-10K": [
+    0.00358,
+    3570
+   ],
+   "10-20K": [
+    0.00476,
+    2577
+   ],
+   "20-30K": [
+    0.00865,
+    8112
+   ],
+   "30-40K": [
+    0.00857,
+    7730
+   ]
+  },
+  "by_session": [
+   0.00589,
+   0.00718,
+   0.00551,
+   0.00699,
+   0.00914
+  ]
+ },
+ "v1.3.0 engine bd398ac": {
+  "positions": 21989,
+  "mean_kl": 0.00855,
+  "top1_agree": 0.97103,
+  "p99_kl": 0.0797,
+  "by_context": {
+   "0-10K": [
+    0.00416,
+    3570
+   ],
+   "10-20K": [
+    0.00507,
+    2577
+   ],
+   "20-30K": [
+    0.01027,
+    8112
+   ],
+   "30-40K": [
+    0.00992,
+    7730
+   ]
+  },
+  "by_session": [
+   0.00667,
+   0.00909,
+   0.00686,
+   0.00772,
+   0.01029
+  ]
+ },
+ "v1.4.0 engine a099362": {
+  "positions": 21989,
+  "mean_kl": 0.00697,
+  "top1_agree": 0.9728,
+  "p99_kl": 0.0714,
+  "by_context": {
+   "0-10K": [
+    0.00367,
+    3570
+   ],
+   "10-20K": [
+    0.00479,
+    2577
+   ],
+   "20-30K": [
+    0.00811,
+    8112
+   ],
+   "30-40K": [
+    0.00802,
+    7730
+   ]
+  },
+  "by_session": [
+   0.00589,
+   0.00678,
+   0.00518,
+   0.0064,
+   0.00871
+  ]
+ }
+}
