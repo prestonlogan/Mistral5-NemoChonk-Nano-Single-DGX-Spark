@@ -9,11 +9,11 @@ download. Tokens per second on one DGX Spark, best run of each version:
 |---|---:|---:|
 | **Agent turns** | 96.9 | **104.5** |
 | **Editing a file** | 144.6 | **150.5** |
-| Prose | 76.9 | 86.2 |
+| Prose | 76.9 | 90.7 |
 | Chat | 73.1 | 88.8 |
 | Code | 79.1 | 92.7 |
 | Reasoning | 80.7 | 96.7 |
-| Four users at once, total | 157.3 | 155.7 |
+| Four users at once, total | 157.3 | 156.9 |
 | Twelve users at once, total | 204.5 | 200.8 |
 | Reading a 27K-token prompt | 5,361 | 5,026 |
 
@@ -30,6 +30,8 @@ a little higher than before (agent turns 96.9, not 93.7).
 - **Tested:** all feature checks, and 237 of 240 quality questions (Mistral's vLLM build:
   233), asked on the development build this release was made from. A 1,016,894-token prompt also worked, with a peak of 108 GiB of memory in use.
   None of 48 long answers got stuck in a loop (vLLM: 44/48 without one).
+  A fresh install from GitHub passed all 8 feature checks and gave the prose and four-user
+  speeds above.
 
 ## v1.3.1 (2026-12-30)
 
