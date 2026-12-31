@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.5.1 (2026-12-31)
+
+Fixes tool calls showing up as text when a request turns them off. Same weights, same install
+steps.
+
+- **The problem:** with `tool_choice: "none"`, the model could still try to call a tool, usually
+  right after a tool result. The answer then contained `<tool_call>` text, sometimes with a
+  made-up tool name. Earlier versions do this too.
+- **The fix:** the tool list now stays in the prompt, the last message ends with a short note that
+  tool calls are off, and the model cannot start one. Other requests are unchanged, so the
+  v1.5.0 speeds still stand.
+- **Tested:** 96 follow-ups written to trigger the problem. v1.5.0 put tool-call text in 89 of
+  the answers and v1.5.1 in none. One of the 96 repeated itself until its 4,096-token limit, so set
+  `max_tokens` on these requests. All 8 feature checks and 2 to 12 prompts at once passed.
+
+Reported by shadownetX (#25).
+
 ## v1.5.0 (2026-12-31)
 
 Faster with several users at once, and an optional uncensored version. Same install steps,

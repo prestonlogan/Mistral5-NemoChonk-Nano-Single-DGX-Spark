@@ -21,7 +21,7 @@
   "engine": {
     "name": "Hibana",
     "version": "0.3.0",
-    "revision": "d527481b7e4cbf693830474d050ac9c2c178b7e9"
+    "revision": "5d68d22216fdc2ccd6c173018b210697fd40839f"
   },
   "needs": {
     "memory": 100,

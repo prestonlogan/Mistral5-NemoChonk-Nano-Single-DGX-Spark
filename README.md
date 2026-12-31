@@ -227,7 +227,7 @@ cache first. It skips that step otherwise.
 | Weights | `mistralai/NemoChonk-Nano-95B-A7B-Preview` @ `734979ee6f2e51b194a223139ce58b00f7a6dde2` |
 | Uncensored weights | 73 weights from `synthetic0x/NemoChonk-Nano-95B-A7B-Heretic` @ `10de1c683c072e9aa50965cd629faad8e1e76a1c`, only with `MODEL_VARIANT=uncensored` |
 | Smaller copies | `gdp5.safetensors` from this repo's [v1.4.0 release](https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Single-DGX-Spark/releases/tag/v1.4.0) and `mxfp6.safetensors` or `mxfp6-uncensored.safetensors` from [v1.5.0](https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Single-DGX-Spark/releases/tag/v1.5.0) (2.3 GB), checked by SHA-256 |
-| Engine | [prestonlogan/hibana](https://github.com/prestonlogan/hibana/tree/recipe/nemochonk-v1.5) @ `d527481b7e4cbf693830474d050ac9c2c178b7e9`, a fork of Hibana |
+| Engine | [prestonlogan/hibana](https://github.com/prestonlogan/hibana/tree/recipe/nemochonk-v1.5.1) @ `5d68d22216fdc2ccd6c173018b210697fd40839f`, a fork of Hibana |
 | Kernel library | [b12x](https://github.com/local-inference-lab/flashinfer) @ `5c93d1018ecea3faacf9feacf222daf058a4e535` plus the one-line fix in `patches/` |
 | PyTorch, CUDA | 2.13.0, 13.0 (every Python package is locked in the engine's `uv.lock`) |
 | Tested on | NVIDIA driver 580.196.07 |
