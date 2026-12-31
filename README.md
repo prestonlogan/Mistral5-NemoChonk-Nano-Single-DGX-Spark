@@ -133,6 +133,22 @@ build's by a mean KL of 0.0079 while writing and 0.0104 while reading the prompt
 (v1.3.0: 0.0089 and 0.0124; lower is closer).
 Two runs of the published build differ from each other by 0.010.
 
+**In long agent sessions**, v1.4.0 stays as close to the published build as that build is
+to itself. This is the mean KL on 21,989 tokens the model wrote in five real coding-agent
+sessions, each 32K to 39K tokens long (lower is closer):
+
+| Place in the session | Published build vs itself | v1.3.0 | v1.4.0 |
+|---|---:|---:|---:|
+| First 10K tokens | 0.0036 | 0.0042 | **0.0037** |
+| 10K to 20K | 0.0048 | 0.0051 | **0.0048** |
+| 20K to 30K | 0.0087 | 0.0103 | **0.0081** |
+| 30K to 39K | 0.0086 | 0.0099 | **0.0080** |
+| **All** | **0.0073** | **0.0086** | **0.0070** |
+
+The sessions were replayed, so this shows the difference at each token, not where a freely
+running session would end up. They contain local files, so only the
+[scores](bench/results/v1.4.0-agent-session-closeness.json) are published.
+
 Drafted and copied tokens are always checked exactly, so they do not change the
 output distribution. To use only 8-bit copies, put `HIBANA_NEMOCHONK_REQUANT_DIR=none`,
 `HIBANA_NEMOCHONK_MXFP6_FAMILIES=none` and `HIBANA_NEMOCHONK_Q8_6BIT=0` in `.env`.

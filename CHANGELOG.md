@@ -26,7 +26,8 @@ a little higher than before (agent turns 96.9, not 93.7).
 - **Smarter drafting:** the drafter stops early when its guesses are unlikely to all be
   right, instead of always guessing three tokens ahead. Drafts are still checked exactly.
 - **Closer to the published model:** the mean KL falls from 0.0089 to 0.0079 while writing
-  and from 0.0124 to 0.0104 while reading the prompt.
+  and from 0.0124 to 0.0104 while reading the prompt. Over five real agent sessions of up
+  to 39K tokens it falls from 0.0086 to 0.0070 (the published build against itself: 0.0073).
 - **Tested:** all feature checks, and 237 of 240 quality questions (Mistral's vLLM build:
   233), asked on the development build this release was made from. A 1,016,894-token prompt also worked, with a peak of 108 GiB of memory in use.
   None of 48 long answers got stuck in a loop (vLLM: 44/48 without one).
