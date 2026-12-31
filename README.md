@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="Mistral 5 Nano 95B on one DGX Spark: 104 tokens per second on agent turns, 3.9 times Mistral's vLLM build" src="media/header.jpg">
+  <img alt="Mistral 5 Nano 95B on one DGX Spark: 107 tokens per second on agent turns, 4 times Mistral's vLLM build" src="media/header.jpg">
 </p>
 
 <p align="center">
@@ -13,8 +13,8 @@
 # Mistral 5 Nano (NemoChonk 95B) on a Single NVIDIA DGX Spark
 
 Run Mistral's [NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
-(95B total, 7B active) on **one DGX Spark** at **104 tokens per second** on agent turns,
-3.9 times the speed of Mistral's own vLLM build. It serves
+(95B total, 7B active) on **one DGX Spark** at **107 tokens per second** on agent turns,
+4 times the speed of Mistral's own vLLM build. It serves
 an OpenAI-compatible API with the [Hibana](https://github.com/sharar-project/hibana)
 engine.
 
@@ -66,24 +66,20 @@ The Hibana dashboard can also install and update this recipe. It reads
 
 Measured with the same test scripts at the model card's sampling settings with high
 reasoning. Tokens per second, higher is better. Each number is the best run of each setup;
-every run is in [`bench/results`](bench/results). v1.5.0 ran on a second DGX Spark, which
-gave v1.4.0 numbers 0 to 7% lower than the Spark used for the vLLM column.
+every run is in [`bench/results`](bench/results). v1.5.0 ran on two DGX Sparks: the
+one used for the vLLM column, and a second one that gave v1.4.0 numbers 0 to 7% lower.
 
 | | Mistral's vLLM build | This recipe | Speedup |
 |---|---:|---:|---:|
-| **Agent turns** | 26.5 | **104.1** | 3.9× |
+| **Agent turns** | 26.5 | **106.9** | 4.0× |
 | Editing a file | 34.2 | **165.7** | 4.8× |
-| Prose* | not measured | **90.7** | |
-| Chat | 19.8 | **87.7** | 4.4× |
+| Prose | not measured | **91.6** | |
+| Chat | 19.8 | **90.7** | 4.6× |
 | Code | 20.9 | **96.2** | 4.6× |
 | Reasoning | 22.2 | **95.1** | 4.3× |
-| Four users at once, total | 66.1 | **167.6** | 2.5× |
+| Four users at once, total | 66.1 | **168.6** | 2.6× |
 | Twelve users at once, total | 119.9 | **203.1** | 1.7× |
 | Reading a long prompt (27K and 32K tokens) | 2,507 | **4,754** | 1.9× |
-
-\* The prose number is v1.4.0's, from the same Spark as the vLLM column. v1.5.0 has not been
-timed on prose there yet. On the second Spark it got 86.3 and v1.4.0 got 85.4 in the same
-test, so expect about the same.
 
 v1.5.0 mostly helps when several people or agents use the Spark together. Total tokens per
 second, both versions on the same Spark:
@@ -107,26 +103,27 @@ is the fastest case, because most of the text is copied from the original.
 <details><summary><b>How this was measured</b></summary>
 
 - **Agent turns:** `bench/bench_agent.py`, four coding tasks with tools, two turns each,
-  one at a time. A run is the median of 8 tasks (4 in the last one here). This recipe: 101.0
-  on the release build; 104.1 and 103.0 on two builds before it with the same settings and
+  one at a time. A run is the median of 8 tasks (4 in the last one here). This recipe: 106.0
+  and 106.9 on the first Spark, installed fresh from GitHub. On the second Spark, 101.0 on the
+  release build, and 104.1 and 103.0 on two builds before it with the same settings and
   weights. vLLM: one run.
 - **Prose:** `bench/bench_prose.py`, 10 essays, stories, letters and explanations, each
-  written to the end, one at a time. 86.3 on the release build, where one answer stopped at
-  the 6,000-token limit; 88.8 and 85.3 before it. The 90.7 in the table is v1.4.0 on the
-  first Spark.
+  written to the end, one at a time. 91.6 on the first Spark, and 86.3 on the second; in both
+  runs one answer stopped at the 6,000-token limit. 88.8 and 85.3 on the builds before it.
 - **Chat, code, reasoning:** `bench/eval_suite.py --mode bench`, two prompts of each
-  kind, 512 tokens each, averaged. This recipe: 5 runs (chat 85.2 to 87.7, code 92.6 to 96.2,
+  kind, 512 tokens each, averaged. This recipe: 7 runs (chat 85.2 to 90.7, code 92.6 to 96.2,
   reasoning 91.5 to 95.1). vLLM: two runs.
 - **Editing a file:** `bench/bench_extra.py edit`, four files with one small change
   each, the whole file written back. Median of the edits in a run. Every edit was correct.
 - **Four users:** part of `bench/eval_suite.py`, 384 tokens each, total output
-  divided by wall time. Five runs, 156.8 to 167.6.
+  divided by wall time. Seven runs, 156.8 to 168.6.
 - **The table by number of users:** 2 to 4 users write long prose, two waves each. 8 and 12
   are `bench/bench_extra.py users`, different requests started together, best of three waves.
 - **Prompt reading:** prompt tokens divided by time to first token, nothing cached. The
   vLLM prompt was 27K tokens and this recipe's was 32K.
-- **Setup:** v1.5.0, and v1.4.0 next to it, were measured on 2026-12-31 on a second DGX
-  Spark. The vLLM build is the one Mistral published, with its drafter on, on the first Spark
+- **Setup:** v1.5.0 was measured on 2026-12-31. Agent turns, prose, chat and four users in
+  the first table are from the first Spark. Editing, code, twelve users, prompt reading and
+  the table by number of users are from the second, where v1.4.0 ran next to it. The vLLM build is the one Mistral published, with its drafter on, on the first Spark
   (editing and twelve users measured 2026-12-22, agent turns 2026-12-19, the rest
   2026-12-17).
 - **Builds:** the release build has one fix that the builds before it lacked: those stopped
