@@ -73,13 +73,17 @@ gave v1.4.0 numbers 0 to 7% lower than the Spark used for the vLLM column.
 |---|---:|---:|---:|
 | **Agent turns** | 26.5 | **104.1** | 3.9× |
 | Editing a file | 34.2 | **165.7** | 4.8× |
-| Prose | not measured | **88.8** | |
+| Prose* | not measured | **90.7** | |
 | Chat | 19.8 | **87.7** | 4.4× |
 | Code | 20.9 | **96.2** | 4.6× |
 | Reasoning | 22.2 | **95.1** | 4.3× |
 | Four users at once, total | 66.1 | **167.6** | 2.5× |
 | Twelve users at once, total | 119.9 | **203.1** | 1.7× |
 | Reading a long prompt (27K and 32K tokens) | 2,507 | **4,754** | 1.9× |
+
+\* The prose number is v1.4.0's, from the same Spark as the vLLM column. v1.5.0 has not been
+timed on prose there yet. On the second Spark it got 86.3 and v1.4.0 got 85.4 in the same
+test, so expect about the same.
 
 v1.5.0 mostly helps when several people or agents use the Spark together. Total tokens per
 second, both versions on the same Spark:
@@ -108,7 +112,8 @@ is the fastest case, because most of the text is copied from the original.
   weights. vLLM: one run.
 - **Prose:** `bench/bench_prose.py`, 10 essays, stories, letters and explanations, each
   written to the end, one at a time. 86.3 on the release build, where one answer stopped at
-  the 6,000-token limit; 88.8 and 85.3 before it.
+  the 6,000-token limit; 88.8 and 85.3 before it. The 90.7 in the table is v1.4.0 on the
+  first Spark.
 - **Chat, code, reasoning:** `bench/eval_suite.py --mode bench`, two prompts of each
   kind, 512 tokens each, averaged. This recipe: 5 runs (chat 85.2 to 87.7, code 92.6 to 96.2,
   reasoning 91.5 to 95.1). vLLM: two runs.
