@@ -147,15 +147,16 @@ order. Both setups got the same questions with the same seeds:
 | Long answers without repetition loops | 31/32 | 32/32 |
 | JSON, 32K needle, images, reasoning levels | 30/32 | 31/32 |
 | **Total** | **233/240** | **234/240** |
-| 4,096-token answers without a loop | 44/48 | 48/48 (v1.4.0) |
+| 4,096-token answers without a loop | 44/48 | 45/48 |
 
 The 240 questions ran on the development build with the same settings and weights, before
-the fix for many prompts at once. The release build was not asked them again. The
-4,096-token answers were not repeated for v1.5.0.
+the fix for many prompts at once. The release build was not asked them again, but it wrote the
+4,096-token answers. The uncensored version got 238/240 on the release build.
 
 Gaps this small can easily be chance, in either direction, and tests this size
-cannot rule out a small real difference: v1.4.0 got 237. Repetition in very long
-answers varies from run to run: v1.2.0 had 47/48.
+cannot rule out a small real difference: v1.4.0 got 237 on the questions and 48/48 on the
+4,096-token answers. The three answers flagged for v1.5.0 repeat some code lines or a phrase,
+but they were not stuck and still made sense at the length limit.
 
 <p align="center">
   <img alt="Drift from Mistral's published model, lower is better. Writing: 0.0089 in v1.3, 0.0079 in v1.4, 12% closer. Reading: 0.0124 in v1.3, 0.0104 in v1.4, 16% closer." src="media/quality.png">
