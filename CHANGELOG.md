@@ -9,6 +9,7 @@ download. Tokens per second on one DGX Spark, best run of each version:
 |---|---:|---:|
 | **Agent turns** | 96.9 | **104.5** |
 | **Editing a file** | 144.6 | **150.5** |
+| Prose | 76.9 | 86.2 |
 | Chat | 73.1 | 88.8 |
 | Code | 79.1 | 92.7 |
 | Reasoning | 80.7 | 96.7 |
