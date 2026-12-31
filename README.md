@@ -56,6 +56,7 @@ is the best run of each setup; every run is in [`bench/results`](bench/results).
 |---|---:|---:|---:|
 | **Agent turns** | 26.5 | **104.5** | 3.9× |
 | Editing a file | 34.2 | **150.5** | 4.4× |
+| Prose | not measured | **86.2** | |
 | Chat | 19.8 | **88.8** | 4.5× |
 | Code | 20.9 | **92.7** | 4.4× |
 | Reasoning | 22.2 | **96.7** | 4.4× |
@@ -75,6 +76,9 @@ is the fastest case, because most of the text is copied from the original.
 
 - **Agent turns:** `bench/bench_agent.py`, four coding tasks with tools, two turns each,
   one at a time. A run is the median of 8 tasks. This recipe: 104.5, 103.4. vLLM: one run.
+- **Prose:** `bench/bench_prose.py`, 10 essays, stories, letters and explanations, each
+  written to the end, one at a time. One run, on the development build this release was
+  made from. v1.3.0 got 76.9 and 75.6.
 - **Chat, code, reasoning:** `bench/eval_suite.py --mode bench`, two prompts of each
   kind, 512 tokens each, averaged. This recipe: 2 runs (chat 85.6, 88.8; code 89.0, 92.7;
   reasoning 90.4, 96.7). vLLM: two runs.
