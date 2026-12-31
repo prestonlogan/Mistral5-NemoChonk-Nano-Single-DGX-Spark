@@ -43,8 +43,24 @@ The server listens on `http://127.0.0.1:8000/v1` and only on this machine. To
 change that, copy `.env.example` to `.env` and edit it. There is no password, so
 only open it to a network you trust. Already have the weights? Set `MODEL_PATH`.
 
+### The uncensored version
+
+The recipe can also run
+[NemoChonk-Nano-95B-A7B-Heretic](https://huggingface.co/synthetic0x/NemoChonk-Nano-95B-A7B-Heretic),
+synthetic0x's version of this model with most refusals removed. Put this in `.env` and
+run `./stop.sh`, then `./start.sh`:
+
+```bash
+MODEL_VARIANT=uncensored
+```
+
+Only 73 of the 60,861 weights differ from Mistral's, so it downloads those (0.8 GB) and
+its own smaller copies (1 GB) and shares the rest. The speed is the same. To go back, set
+`MODEL_VARIANT=mistral`. It will answer requests Mistral's model turns down, so you decide
+what is safe and legal to do with it.
+
 The Hibana dashboard can also install and update this recipe. It reads
-`hibana-recipe.json` and runs it behind llama-swap as `nemochonk-nano-95b-hibana`.
+`hibana-recipe.json` and runs it behind llama-swap as `nemochonk-nano-95b-hibana`, always with Mistral's model.
 
 ## Speed
 
@@ -191,8 +207,9 @@ cache first. It skips that step otherwise.
 | Part | Version |
 |---|---|
 | Weights | `mistralai/NemoChonk-Nano-95B-A7B-Preview` @ `734979ee6f2e51b194a223139ce58b00f7a6dde2` |
-| Smaller copies | `gdp5.safetensors` and `mxfp6.safetensors` (2.1 GB) from this repo's [v1.4.0 release](https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Single-DGX-Spark/releases/tag/v1.4.0), checked by SHA-256 |
-| Engine | [prestonlogan/hibana](https://github.com/prestonlogan/hibana/tree/recipe/nemochonk-v1.4) @ `a099362e7efbc36c66277c130166b7b969e2385d`, a fork of Hibana |
+| Uncensored weights | 73 weights from `synthetic0x/NemoChonk-Nano-95B-A7B-Heretic` @ `10de1c683c072e9aa50965cd629faad8e1e76a1c`, only with `MODEL_VARIANT=uncensored` |
+| Smaller copies | `gdp5.safetensors` from this repo's [v1.4.0 release](https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Single-DGX-Spark/releases/tag/v1.4.0) and `mxfp6.safetensors` or `mxfp6-uncensored.safetensors` from [v1.5.0](https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Single-DGX-Spark/releases/tag/v1.5.0) (2.3 GB), checked by SHA-256 |
+| Engine | [prestonlogan/hibana](https://github.com/prestonlogan/hibana/tree/recipe/nemochonk-v1.5) @ `d527481b7e4cbf693830474d050ac9c2c178b7e9`, a fork of Hibana |
 | Kernel library | [b12x](https://github.com/local-inference-lab/flashinfer) @ `5c93d1018ecea3faacf9feacf222daf058a4e535` plus the one-line fix in `patches/` |
 | PyTorch, CUDA | 2.13.0, 13.0 (every Python package is locked in the engine's `uv.lock`) |
 | Tested on | NVIDIA driver 580.196.07 |
@@ -202,7 +219,8 @@ separate fork with its own kernels.
 
 - `start.sh`, `stop.sh`: install, start and stop
 - `hibana-recipe.json`, `tools/dashboard-*.sh`: the same install and start for the Hibana dashboard
-- `.env.example`: address, port, folders and limits
+- `.env.example`: address, port, which model, folders and limits
+- `tools/fetch_uncensored.py`: gets the uncensored model's 73 weights
 - `tools/engine.env`: every engine setting, with what it does
 - `bench/`: the speed and quality tests and their results
 
@@ -214,6 +232,8 @@ separate fork with its own kernels.
 - [spark.cu](https://github.com/andginja/spark.cu) by André Ginja (MIT). Parts of the
   prompt-reading kernel are adapted from it, and running the experts beside the other
   layers is an idea from its writing path.
+- [NemoChonk-Nano-95B-A7B-Heretic](https://huggingface.co/synthetic0x/NemoChonk-Nano-95B-A7B-Heretic)
+  by synthetic0x, the uncensored version.
 - [b12x](https://github.com/local-inference-lab/flashinfer) by Luke Alonso.
 - The prediction-difference test is adapted from
   [tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark](https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark)
@@ -221,8 +241,8 @@ separate fork with its own kernels.
 
 The files in this repo are under the [MIT License](LICENSE), except the adapted parts of
 `bench/eval_kl_and_loops.py` and the b12x excerpt in `patches/`, which stay under
-Apache-2.0. The weights are downloaded from Mistral, and the two files of smaller copies are
-made from them. Both have
+Apache-2.0. The weights are downloaded from Mistral, and the files of smaller copies are made from them.
+Those, and the uncensored weights, all have
 [Mistral's own license](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md).
 Read it before commercial use: companies with over $1 billion in yearly revenue, and anyone
 selling access to the model itself, need a separate license from Mistral.

@@ -24,7 +24,7 @@ if [ "$MODE" = start ] && [ -f .env ]; then load_env .env; fi
 load_env tools/engine.env
 
 HIBANA_REPO="${HIBANA_REPO:-https://github.com/prestonlogan/hibana.git}"
-HIBANA_REV=202741f7029395da9917ba4c1114125fa03b9463
+HIBANA_REV=d527481b7e4cbf693830474d050ac9c2c178b7e9
 B12X_REPO=https://github.com/local-inference-lab/flashinfer.git
 B12X_REV=5c93d1018ecea3faacf9feacf222daf058a4e535
 MODEL_REPO=mistralai/NemoChonk-Nano-95B-A7B-Preview
@@ -37,7 +37,7 @@ RELEASES="${RELEASES:-https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Si
 GDP5="gdp5.safetensors v1.4.0 3de8c2101b94524ffbe187ed9340328279fec703d04f92505f9c158f35cff6e6"
 case "$VARIANT" in
   mistral) MXFP6="mxfp6.safetensors v1.5.0 1da8f8c7ee7140c23aa38775c6d854b41ad89bcfe8da74898a912565acedc711" ;;
-  uncensored) MXFP6="mxfp6-uncensored.safetensors v1.5.0 @UNCENSORED@" ;;
+  uncensored) MXFP6="mxfp6-uncensored.safetensors v1.5.0 8a32c3e243ee81f0f9a06436b74a6803846b950ad25769576d1127899b82552d" ;;
   *) die "MODEL_VARIANT is mistral or uncensored, not $VARIANT" ;;
 esac
 
