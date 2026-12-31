@@ -122,6 +122,10 @@ Gaps this small can easily be chance, in either direction, and tests this size
 cannot rule out a small real difference. Repetition in very long
 answers varies from run to run: v1.2.0 had 47/48.
 
+<p align="center">
+  <img alt="Drift from Mistral's published model, lower is better. Writing: 0.0089 in v1.3, 0.0079 in v1.4, 12% closer. Reading: 0.0124 in v1.3, 0.0104 in v1.4, 16% closer." src="media/quality.png">
+</p>
+
 On 3,072 fixed positions, next-token predictions differed from the published
 build's by a mean KL of 0.0079 while writing and 0.0104 while reading the prompt
 (v1.3.0: 0.0089 and 0.0124; lower is closer).
