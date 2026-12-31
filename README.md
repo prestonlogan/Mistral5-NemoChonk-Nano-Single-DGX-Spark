@@ -6,11 +6,11 @@
   <a href="#quickstart">Quickstart</a> · <a href="#speed">Speed</a> · <a href="#quality">Quality</a> · <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-# Mistral 5 Nano (NemoChonk 95B) on a Single NVIDIA DGX Spark
-
 <p align="center">
   <a href="https://x.com/iamprestonlogan"><img alt="Follow @iamprestonlogan on X" src="https://img.shields.io/badge/Follow-%40iamprestonlogan-000000?style=for-the-badge&logo=x&logoColor=white"></a>
 </p>
+
+# Mistral 5 Nano (NemoChonk 95B) on a Single NVIDIA DGX Spark
 
 Run Mistral's [NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
 (95B total, 7B active) on **one DGX Spark** at **104 tokens per second** on agent turns,
@@ -108,15 +108,15 @@ order. Both setups got the same questions with the same seeds:
 | Long answers without repetition loops | 31/32 | 31/32 |
 | JSON, 32K needle, images, reasoning levels | 30/32 | 32/32 |
 | **Total** | **233/240** | **237/240** |
-| 4,096-token answers without a loop | 44/48 | being tested |
+| 4,096-token answers without a loop | 44/48 | 48/48 |
 
 The 240 questions ran on the development build with the same settings and weights. The
 release build was not asked them again, but its prediction differences below match that
 build's exactly.
 
 Gaps this small can easily be chance, in either direction, and tests this size
-cannot rule out a small real difference. Both setups sometimes repeat themselves
-in very long answers. v1.4.0's 4,096-token answers are still running; v1.2.0 had 47/48.
+cannot rule out a small real difference. Repetition in very long
+answers varies from run to run: v1.2.0 had 47/48.
 
 On 3,072 fixed positions, next-token predictions differed from the published
 build's by a mean KL of 0.0079 while writing and 0.0104 while reading the prompt
