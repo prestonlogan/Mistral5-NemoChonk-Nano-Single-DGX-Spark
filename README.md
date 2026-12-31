@@ -56,11 +56,11 @@ is the best run of each setup; every run is in [`bench/results`](bench/results).
 |---|---:|---:|---:|
 | **Agent turns** | 26.5 | **104.5** | 3.9× |
 | Editing a file | 34.2 | **150.5** | 4.4× |
-| Prose | not measured | **86.2** | |
+| Prose | not measured | **90.7** | |
 | Chat | 19.8 | **88.8** | 4.5× |
 | Code | 20.9 | **92.7** | 4.4× |
 | Reasoning | 22.2 | **96.7** | 4.4× |
-| Four users at once, total | 66.1 | **155.7** | 2.4× |
+| Four users at once, total | 66.1 | **156.9** | 2.4× |
 | Twelve users at once, total | 119.9 | **200.8** | 1.7× |
 | Reading a 27K-token prompt | 2,507 | **5,026** | 2.0× |
 
@@ -75,13 +75,15 @@ is the fastest case, because most of the text is copied from the original.
 <details><summary><b>How this was measured</b></summary>
 
 - **Agent turns:** `bench/bench_agent.py`, four coding tasks with tools, two turns each,
-  one at a time. A run is the median of 8 tasks. This recipe: 104.5, 103.4. vLLM: one run.
+  one at a time. A run is the median of 8 tasks. This recipe: 104.5, 103.4,
+  and 102.5 on a fresh install from GitHub. vLLM: one run.
 - **Prose:** `bench/bench_prose.py`, 10 essays, stories, letters and explanations, each
-  written to the end, one at a time. One run, on the development build this release was
-  made from. v1.3.0 got 76.9 and 75.6.
+  written to the end, one at a time. 90.7 on a fresh install of v1.4.0, where one answer
+  stopped at the 6,000-token limit, and 86.2 on the development build. v1.3.0 got 76.9 and
+  75.6. A shorter test of only the first 640 tokens of 8 answers got 80.6.
 - **Chat, code, reasoning:** `bench/eval_suite.py --mode bench`, two prompts of each
-  kind, 512 tokens each, averaged. This recipe: 2 runs (chat 85.6, 88.8; code 89.0, 92.7;
-  reasoning 90.4, 96.7). vLLM: two runs.
+  kind, 512 tokens each, averaged. This recipe: 3 runs, the last on a fresh install (chat 85.6,
+  88.8, 84.2; code 89.0, 92.7, 91.0; reasoning 90.4, 96.7, 95.2). vLLM: two runs.
 - **Editing a file:** `bench/bench_extra.py edit`, four files with one small change
   each, the whole file written back. Median of the edits in a run. Every edit was correct.
 - **Four users:** part of `bench/eval_suite.py`, 384 tokens each, total output
