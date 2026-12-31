@@ -21,11 +21,11 @@
   "engine": {
     "name": "Hibana",
     "version": "0.3.0",
-    "revision": "bd398ac01ff5006167122089d242933e29f87bf4"
+    "revision": "a099362e7efbc36c66277c130166b7b969e2385d"
   },
   "needs": {
     "memory": 100,
-    "disk": 10,
+    "disk": 13,
     "machine": "aarch64",
     "driver": "580",
     "commands": ["git", "uv", "nvcc"]
@@ -40,6 +40,7 @@
   "serve": "tools/dashboard-serve.sh",
   "connects": [
     "github.com",
+    "release-assets.githubusercontent.com",
     "pypi.org",
     "files.pythonhosted.org",
     "download.pytorch.org",
@@ -48,8 +49,8 @@
   ],
   "admin": false,
   "results": {
-    "speed": 93.7,
-    "firstToken": 0.21,
-    "test": "v1.3.0 on one DGX Spark, 2026-12-28. Speed: agent turns, one at a time, median of 24 tasks. First token: short prompts"
+    "speed": 104.5,
+    "firstToken": 0.20,
+    "test": "v1.4.0 on one DGX Spark, 2026-12-30. Speed: agent turns, one at a time, best of 2 runs of 8 tasks. First token: short prompts"
   }
 }

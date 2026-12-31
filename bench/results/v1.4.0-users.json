@@ -1,0 +1,29 @@
+{
+ "mode": "users",
+ "result": {
+  "4": {
+   "tok_s": [
+    157.1,
+    155.0
+   ],
+   "median_ttft_ms": 313.25,
+   "max_ttft_ms": 320.99
+  },
+  "8": {
+   "tok_s": [
+    199.5,
+    201.3
+   ],
+   "median_ttft_ms": 396.385,
+   "max_ttft_ms": 400.47
+  },
+  "12": {
+   "tok_s": [
+    200.8,
+    198.6
+   ],
+   "median_ttft_ms": 472.625,
+   "max_ttft_ms": 559.89
+  }
+ }
+}

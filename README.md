@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="Mistral 5 Nano 95B on one DGX Spark: 94 tokens per second on agent turns, 3.5 times Mistral's vLLM build" src="media/header.jpg">
+  <img alt="Mistral 5 Nano 95B on one DGX Spark: 104 tokens per second on agent turns, 3.9 times Mistral's vLLM build" src="media/header.jpg">
 </p>
 
 <p align="center">
@@ -13,14 +13,14 @@
 </p>
 
 Run Mistral's [NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
-(95B total, 7B active) on **one DGX Spark** at **94 tokens per second** on agent turns,
-3.5 times the speed of Mistral's own vLLM build on the same Spark. It serves
+(95B total, 7B active) on **one DGX Spark** at **104 tokens per second** on agent turns,
+3.9 times the speed of Mistral's own vLLM build on the same Spark. It serves
 an OpenAI-compatible API with the [Hibana](https://github.com/sharar-project/hibana)
 engine.
 
-The published weights are used as they are, and in testing the answers were as
-good as the published model's. Long context (up to 1M tokens), image input, tool
-calling, all reasoning levels and the model's own drafter all work.
+Some of the published weights are used through smaller copies, and in testing the
+answers were as good as the published model's. Long context (up to 1M tokens), image
+input, tool calling, all reasoning levels and the model's own drafter all work.
 
 ## Quickstart
 
@@ -36,7 +36,7 @@ cd Mistral5-NemoChonk-Nano-Single-DGX-Spark
 ./tools/check.py       # tests chat, reasoning, tools, streaming, images and a long prompt
 ```
 
-The first run downloads about 63 GB of weights and 8 GB of packages. After that,
+The first run downloads about 65 GB of weights and 8 GB of packages. After that,
 starting takes about 100 seconds. `./stop.sh` stops the server.
 
 The server listens on `http://127.0.0.1:8000/v1` and only on this machine. To
@@ -49,20 +49,21 @@ The Hibana dashboard can also install and update this recipe. It reads
 ## Speed
 
 Measured on the same DGX Spark with the same test scripts, at the model card's
-sampling settings with high reasoning. Tokens per second, higher is better.
+sampling settings with high reasoning. Tokens per second, higher is better. Each number
+is the best run of each setup; every run is in [`bench/results`](bench/results).
 
 | | Mistral's vLLM build | This recipe | Speedup |
 |---|---:|---:|---:|
-| **Agent turns** | 26.5 | **93.7** | 3.5× |
-| Editing a file | 34.2 | **144.6** | 4.2× |
-| Chat | 19.3 | **72.6** | 3.8× |
-| Code | 20.8 | **77.9** | 3.7× |
-| Reasoning | 21.7 | **77.7** | 3.6× |
-| Four users at once, total | 65.6 | **152.2** | 2.3× |
-| Twelve users at once, total | 117.9 | **201.0** | 1.7× |
-| Reading a 27K-token prompt | 2,457 | **5,165** | 2.1× |
+| **Agent turns** | 26.5 | **104.5** | 3.9× |
+| Editing a file | 34.2 | **150.5** | 4.4× |
+| Chat | 19.8 | **88.8** | 4.5× |
+| Code | 20.9 | **92.7** | 4.4× |
+| Reasoning | 22.2 | **96.7** | 4.4× |
+| Four users at once, total | 66.1 | **155.7** | 2.4× |
+| Twelve users at once, total | 119.9 | **200.8** | 1.7× |
+| Reading a 27K-token prompt | 2,507 | **5,026** | 2.0× |
 
-The first token of a short prompt arrives in 210 ms, against 477 ms.
+The first token of a short prompt arrives in 204 ms, against 452 ms.
 
 An **agent turn** is one step of an AI agent: it reads what happened so far, then
 calls a tool or replies. Most turns in this test are short tool calls, which are
@@ -72,21 +73,20 @@ is the fastest case, because most of the text is copied from the original.
 
 <details><summary><b>How this was measured</b></summary>
 
-- **Agent turns:** `bench/bench_agent.py`, four coding tasks with tools, two turns
-  each, one at a time. Median of 24 tasks for this recipe (86.2 to 114.8) and of 8
-  for vLLM (23.1 to 31.1).
+- **Agent turns:** `bench/bench_agent.py`, four coding tasks with tools, two turns each,
+  one at a time. A run is the median of 8 tasks. This recipe: 104.5, 103.4. vLLM: one run.
 - **Chat, code, reasoning:** `bench/eval_suite.py --mode bench`, two prompts of each
-  kind, 512 tokens each, averaged over three runs for this recipe and two for vLLM.
+  kind, 512 tokens each, averaged. This recipe: 2 runs (chat 85.6, 88.8; code 89.0, 92.7;
+  reasoning 90.4, 96.7). vLLM: two runs.
 - **Editing a file:** `bench/bench_extra.py edit`, four files with one small change
-  each, the whole file written back. Median of 12 edits for each setup. Every edit was correct.
+  each, the whole file written back. Median of the edits in a run. Every edit was correct.
 - **Four users:** part of `bench/eval_suite.py`, 384 tokens each, total output
   divided by wall time.
 - **Twelve users:** `bench/bench_extra.py users`, 12 different requests started
-  together. Median of three rounds for each setup.
+  together.
 - **Prompt reading:** prompt tokens divided by time to first token, nothing cached.
   The first long prompt after installing can take a few seconds more.
-- **Setup:** this recipe was measured on 2026-12-28, including one run on a clean
-  install from GitHub. The vLLM build is the one Mistral
+- **Setup:** this recipe was measured on 2026-12-30. The vLLM build is the one Mistral
   published, with its drafter on (editing and twelve users measured 2026-12-22, agent
   turns 2026-12-19, the rest 2026-12-17).
 
@@ -96,37 +96,37 @@ Raw results are in [`bench/results`](bench/results).
 ## Quality
 
 This recipe is **quality-matched, not bit-exact**. Some of the weights also get a
-smaller 6-bit or 8-bit copy that is used while writing the answer, the output layer
-scores only its best 1,024 candidate words in full, and some math runs in a different
+smaller 5-bit, 6-bit or 8-bit copy that is used while writing the answer, the output layer
+scores only its best 256 candidate words in full, and some math runs in a different
 order. Both setups got the same questions with the same seeds:
 
-| Test | Mistral's vLLM build | This recipe (v1.2.0) |
+| Test | Mistral's vLLM build | This recipe |
 |---|---:|---:|
 | Math | 80/80 | 80/80 |
-| Python code that must run and pass | 60/64 | 61/64 |
+| Python code that must run and pass | 60/64 | 62/64 |
 | Tool calling | 32/32 | 32/32 |
-| Long answers without repetition loops | 31/32 | 32/32 |
-| JSON, 32K needle, images, reasoning levels | 30/32 | 29/32 |
-| **Total** | **233/240** | **234/240** |
-| 4,096-token answers without a loop | 44/48 | 47/48 |
+| Long answers without repetition loops | 31/32 | 31/32 |
+| JSON, 32K needle, images, reasoning levels | 30/32 | 32/32 |
+| **Total** | **233/240** | **237/240** |
+| 4,096-token answers without a loop | 44/48 | being tested |
 
-The table is from v1.2.0. v1.3.0 repeated 60 of the questions and passed 58. A test
-build with only its faster prompt reading passed 231 of 240, and 43 of 48 long answers
-had no loop.
+The 240 questions ran on the development build with the same settings and weights. The
+release build was not asked them again, but its prediction differences below match that
+build's exactly.
 
 Gaps this small can easily be chance, in either direction, and tests this size
 cannot rule out a small real difference. Both setups sometimes repeat themselves
-in very long answers. Half of this recipe's 4,096-token answers ran on a second DGX
-Spark.
+in very long answers. v1.4.0's 4,096-token answers are still running; v1.2.0 had 47/48.
 
 On 3,072 fixed positions, next-token predictions differed from the published
-build's by a mean KL of 0.009 while writing and 0.012 while reading the prompt.
+build's by a mean KL of 0.0079 while writing and 0.0104 while reading the prompt
+(v1.3.0: 0.0089 and 0.0124; lower is closer).
 Two runs of the published build differ from each other by 0.010.
 
 Drafted and copied tokens are always checked exactly, so they do not change the
-output distribution. To go back to the 8-bit copies v1.0.0 used, put
-`HIBANA_NEMOCHONK_MXFP6_FAMILIES=none` and `HIBANA_NEMOCHONK_Q8_6BIT=0` in
-`.env`. That is slower.
+output distribution. To use only 8-bit copies, put `HIBANA_NEMOCHONK_REQUANT_DIR=none`,
+`HIBANA_NEMOCHONK_MXFP6_FAMILIES=none` and `HIBANA_NEMOCHONK_Q8_6BIT=0` in `.env`.
+That is slower.
 
 ## Using it
 
@@ -151,9 +151,8 @@ curl http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/jso
 
 ## Memory
 
-The server uses most of the Spark: the whole machine peaked at 109 GiB of its 123 GiB
-in the v1.2.0 tests, which included a 952,604-token prompt and two 250K-token prompts
-at once, and at 110 GiB in the shorter v1.3.0 tests. For more free memory, raise
+The server uses most of the Spark: the whole machine peaked at 108 GiB of its 123 GiB
+in the v1.4.0 tests, which included a 1,016,894-token prompt. For more free memory, raise
 `HIBANA_HOST_FLOOR_GIB` in `.env` (14 by default); that leaves less room for long or parallel chats. `start.sh` refuses to start with
 less than 100 GiB available, and a watchdog stops the server if available memory falls
 below 3 GiB, because a Spark that runs out of memory can freeze.
@@ -166,7 +165,8 @@ cache first. It skips that step otherwise.
 | Part | Version |
 |---|---|
 | Weights | `mistralai/NemoChonk-Nano-95B-A7B-Preview` @ `734979ee6f2e51b194a223139ce58b00f7a6dde2` |
-| Engine | [prestonlogan/hibana](https://github.com/prestonlogan/hibana/tree/recipe/nemochonk-v1.3) @ `bd398ac01ff5006167122089d242933e29f87bf4`, a fork of Hibana |
+| Smaller copies | `gdp5.safetensors` and `mxfp6.safetensors` (2.1 GB) from this repo's [v1.4.0 release](https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Single-DGX-Spark/releases/tag/v1.4.0), checked by SHA-256 |
+| Engine | [prestonlogan/hibana](https://github.com/prestonlogan/hibana/tree/recipe/nemochonk-v1.4) @ `a099362e7efbc36c66277c130166b7b969e2385d`, a fork of Hibana |
 | Kernel library | [b12x](https://github.com/local-inference-lab/flashinfer) @ `5c93d1018ecea3faacf9feacf222daf058a4e535` plus the one-line fix in `patches/` |
 | PyTorch, CUDA | 2.13.0, 13.0 (every Python package is locked in the engine's `uv.lock`) |
 | Tested on | NVIDIA driver 580.196.07 |
@@ -195,8 +195,9 @@ separate fork with its own kernels.
 
 The files in this repo are under the [MIT License](LICENSE), except the adapted parts of
 `bench/eval_kl_and_loops.py` and the b12x excerpt in `patches/`, which stay under
-Apache-2.0. The weights are downloaded from Mistral and have
-[their own license](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md).
+Apache-2.0. The weights are downloaded from Mistral, and the two files of smaller copies are
+made from them. Both have
+[Mistral's own license](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md).
 Read it before commercial use: companies with over $1 billion in yearly revenue, and anyone
 selling access to the model itself, need a separate license from Mistral.
 

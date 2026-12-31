@@ -1,0 +1,11 @@
+{
+ "note": "prediction difference from the published build on 3,072 fixed positions, v1.4.0 engine a099362",
+ "writing": {
+  "mean_kl": 0.00787,
+  "top1_agree": 0.9608
+ },
+ "reading": {
+  "mean_kl": 0.01042,
+  "top1_agree": 0.95605
+ }
+}
