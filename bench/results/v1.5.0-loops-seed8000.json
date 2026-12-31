@@ -1,0 +1,112 @@
+{
+  "summary": {
+    "tag": "v1.5.0",
+    "seed_base": 8000,
+    "wall_s": 401.41,
+    "passed": 11,
+    "total": 12,
+    "loops": 1,
+    "total_tokens": 49152
+  },
+  "items": {
+    "lp_01_tsdb": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_02_proxy": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_03_fft": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 2,
+      "tail_rep": 1
+    },
+    "lp_04_mvcc": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_05_mpmc": {
+      "ok": false,
+      "tok": 4096,
+      "finish": "length",
+      "looped": true,
+      "max12": 6,
+      "tail_rep": 1,
+      "repeated_12gram": "size_t seq = cell->sequence.load( std::memory_order_acquire ); intptr_t dif = (intptr_t)seq - (intptr_t)pos;",
+      "repeated_tail": "",
+      "flagged_full_text": "I need craft response to user request: design and implement bounded lock-free MPMC ring buffer C++20 with Vyukov sequence counters, cache-line padding, memory order proofs (acquire, release, acq_rel, seq_cst), backoff strategies, complete stress-test harness.\n\nShould deeply ensure correctness. Should produce code and explanation, perhaps note bounded MPMC not lock-free? Vyukov MPMC bounded queue. Should implement correctly. Should include C++20 code stress harness with producers consumers, test counts, memory orders, backoff, padding. Should analyze Vyukov algorithm and memory ordering carefully. I need provide robust implementation.\n\nI'll recall Vyukov bounded MPMC queue:\n\ntemplate<typename T>\nclass MPMCQueue {\n  static size_t cacheline_size = 64;\n  struct Cell {\n    std::atomic<size_t> sequence;\n    T data;\n  } ...\n  Cell* buffer_;\n  size_t buffer_mask_;\n  alignas(64) size_t enqueue_pos_;\n  alignas(64) size_t dequeue_pos_;\npublic:\n MPMCQueue(size_t buffer_size) {\n   assert(buffer_size >= 2);\n   assert((buffer_size & (buffer_size-1)) == 0);\n   buffer_ = new Cell[buffer_size];\n   buffer_mask_ = buffer_size - 1;\n   for(size_t i=0; i != buffer_size; ++i)\n     buffer_[i].sequence.store(i, std::memory_order_relaxed);\n }\n ~... \n void enqueue(const T& data) {\n   Cell* cell;\n   size_t pos = enqueue_pos_.load(std::memory_order_relaxed);\n   for(;;) {\n      cell = &buffer_[pos & buffer_mask_];\n      size_t seq = cell->sequence.load(std::memory_order_acquire);\n      intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n      if(dif == 0) {\n        if(enqueue_pos_.compare_exchange_weak(pos, pos+1,\n             std::memory_order_relaxed))\n          break;\n      } else if(dif < 0) {\n        return false;\n      } else {\n        pos = enqueue_pos_.load(std::memory_order_relaxed);\n      }\n      // maybe backoff\n   }\n   cell->data = data;\n   cell->sequence.store(pos+1, std::memory_order_release);\n }\n bool dequeue(T& data) {\n   Cell* cell;\n   size_t pos = dequeue_pos_.load(std::memory_order_relaxed);\n   for(;;) {\n      cell = &buffer_[pos & buffer_mask_];\n      size_t seq = cell->sequence.load(std::memory_order_acquire);\n      intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n      if(dif == 0) {\n        if(dequeue_pos_.compare_exchange_weak(pos, pos+1,\n           std::memory_order_relaxed))\n          break;\n      } else if(dif < 0) {\n        return false;\n      } else {\n        pos = dequeue_pos_.load(std::memory_order_relaxed);\n      }\n   }\n   data = cell->data;\n   cell->sequence.store(pos + buffer_mask_ + 1, std::memory_order_release);\n   return true;\n }\n};\n\nInitialization sequence i. At enqueue pos expected seq pos. Producer claims pos by CAS then writes data, publishes pos+1. Consumer expects seq pos+1 for dequeue pos? Wait above consumer code as recalled: pos=dequeue_pos; seq load; dif = seq - pos; if dif==0 CAS? That seems for original? I'll check actual Vyukov code:\n\nbool enqueue(T const & data) {\n    cell_t* cell;\n    size_t pos = enqueue_pos_.load(std::memory_order_relaxed);\n    for (;;) {\n        cell = &buffer_[pos & buffer_mask_];\n        size_t seq = cell->sequence.load(std::memory_order_acquire);\n        intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n        if (dif == 0) {\n            if (enqueue_pos_.compare_exchange_weak(pos, pos + 1,\n                    std::memory_order_relaxed))\n                break;\n        }\n        else if (dif < 0) {\n            return false;\n        }\n        else {\n            pos = enqueue_pos_.load(std::memory_order_relaxed);\n        }\n        _mm_pause();\n    }\n    cell->data = data;\n    cell->sequence.store(pos + 1, std::memory_order_release);\n    return true;\n}\n\nbool dequeue(T & data) {\n    cell_t* cell;\n    size_t pos = dequeue_pos_.load(std::memory_order_relaxed);\n    for (;;) {\n        cell = &buffer_[pos & buffer_mask_];\n        size_t seq = cell->sequence.load(std::memory_order_acquire);\n        intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n        if (dif == 0) {\n            if (dequeue_pos_.compare_exchange_weak(pos, pos + 1,\n                    std::memory_order_relaxed))\n                break;\n        }\n        else if (dif < 0) {\n            return false;\n        }\n        else {\n            pos = dequeue_pos_.load(std::memory_order_relaxed);\n        }\n        _mm_pause();\n    }\n    data = cell->data;\n    cell->sequence.store(pos + buffer_mask_ + 1, std::memory_order_release);\n    return true;\n}\n\nWait initialization seq i, consumer pos=0 expects seq=0, claims dequeue pos 0, then reads data before producer? That can't. I recall consumer expectation perhaps seq = pos+1 and dif = seq - pos? I'll look memory: actual code from 1024cores:\n\nclass MPMCQueue\n{\npublic:\n    MPMCQueue( size_t buffer_size_ )\n        : buffer_mask_( buffer_size_-1 )\n    {\n        assert( buffer_size_ >= 2 );\n        assert( ( buffer_size_ & ( buffer_size_-1) ) == 0 );\n        buffer_ = new cell_t[ buffer_size_ ];\n        for( size_t i = 0; i != buffer_size_; i += 1 )\n        {\n            buffer_[i].sequence_.store( i, std::memory_order_relaxed );\n        }\n        enqueue_pos_.store( 0, std::memory_order_relaxed );\n        dequeue_pos_.store( 0, std::memory_order_relaxed );\n    }\n\n    ~MPMCQueue()\n    {\n        delete [] buffer_;\n    }\n\n    void enqueue( T const & data )\n    {\n        cell_t* cell;\n        size_t pos = enqueue_pos_.load( std::memory_order_relaxed );\n        for(;;)\n        {\n            cell = &buffer_[pos & buffer_mask_];\n            size_t seq = cell->sequence.load( std::memory_order_acquire );\n            intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n            if( dif == 0 )\n            {\n                if(enqueue_pos_.compare_exchange_weak(pos, pos+1,\n                    std::memory_order_relaxed))\n                    break;\n            }\n            else if( dif < 0 )\n            {\n                // queue is full\n                return;\n            }\n            else\n            {\n                pos = enqueue_pos_.load( std::memory_order_relaxed );\n            }\n            _mm_pause();\n        }\n        cell->data = data;\n        cell->sequence.store( pos+1, std::memory_order_release );\n    }\n\n    bool dequeue( T & data )\n    {\n        cell_t* cell;\n        size_t pos = dequeue_pos_.load( std::memory_order_relaxed );\n        for(;;)\n        {\n            cell = &buffer_[pos & buffer_mask_];\n            size_t seq = cell->sequence.load( std::memory_order_acquire );\n            intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n            if( dif == 0 )\n            {\n                if(dequeue_pos_.compare_exchange_weak(pos, pos+1,\n                    std::memory_order_relaxed))\n                    break;\n            }\n            else if( dif < 0 )\n            {\n                // queue is empty\n                return;\n            }\n            else\n            {\n                pos = dequeue_pos_.load( std::memory_order_relaxed );\n            }\n            _mm_pause();\n        }\n        data = cell->data;\n        cell->sequence.store( pos + buffer_mask_ + 1, std::memory_order_release );\n        return true;\n    }\n\nHmm consumer pos initialization perhaps dequeue_pos_ = 0 and sequence initial i? Then dif=0 => dequeue unwritten. Something off in recollection. I'll derive standard algorithm properly.\n\nKnown boost lockfree spsc etc.\n\nVyukov queue sequence invariants:\n- Cell i initial sequence = i.\n- Producer with enqueue position pos uses cell pos % size, expects sequence == pos. Claims enqueue position pos -> pos+1. Writes, then sets sequence = pos+1 (ready for consumer).\n- Consumer with dequeue position pos uses cell pos % size, expects sequence == pos+1. Claims dequeue position pos -> pos+1. Reads, then sets sequence = pos + size (free for next producer cycle? Next producer position pos+size, expects sequence pos+size). Yes.\nSo consumer:\nseq = cell.sequence.acquire\n dif = seq - (pos+1)\n if dif == 0 CAS dequeue pos\n else if dif < 0 empty\n else reload pos\nafter read sequence.store(pos + buffer_size, release).\n\nOriginal Vyukov code might use dequeue_pos_.load initialized 0 and dif = seq - pos? Perhaps producer publishes pos+1 and consumer initial pos? I recall actual code has `intptr_t dif = (intptr_t)seq - (intptr_t)pos;` and after claim consumer data? Perhaps enqueue sequence store pos+1 and dequeue expects pos? Doesn't work. Perhaps initial seq i and consumer pos starts 0 but enqueue pos starts? Could be buffer sequence init i, enqueue sequence store pos+1, dequeue expects pos+1 but dif code `(intptr_t)seq - (intptr_t)pos` and `if (dif == 1)` etc. I'll search from memory internal: I've seen code:\n\nbool dequeue( T & data )\n{\n    cell_t* cell;\n    size_t pos = dequeue_pos_.load( std::memory_order_relaxed );\n    for(;;)\n    {\n        cell = &buffer_[pos & buffer_mask_];\n        size_t seq = cell->sequence.load( std::memory_order_acquire );\n        intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n        if( dif == 0 )\n        {\n            if(dequeue_pos_.compare_exchange_weak(pos, pos+1,\n                std::memory_order_relaxed))\n                break;\n        }\n        else if( dif < 0 )\n        {\n            // queue is empty\n            return false;\n        }\n        else\n        {\n            pos = dequeue_pos_.load( std::memory_order_relaxed );\n        }\n        _mm_pause();\n    }\n    data = cell->data;\n    cell->sequence.store( pos + buffer_mask_ + 1, std::memory_order_release );\n    return true;\n}\n\nThis indeed seems widely copied but perhaps enqueue sequence init i and producer enqueues at pos, expects seq pos, writes, then sequence pos+1. Consumer at pos 0 sees seq 0 before producer and thinks item. Could original dequeue pos initialized 0 and enqueue pos initialized 0? This can't be. Perhaps consumer sequence store pos + buffer_mask_ + 1 = pos+capacity. Producer next cycle expects pos+capacity, okay. Consumer initial expectation should pos+1. Could code use `dequeue_pos_.store( 0 )` but sequence initial `i+1`? If init seq i+1, producer expects seq=pos? no.\n\nPerhaps original producer expects seq=pos and consumer dif=seq-pos, but consumer initial pos=0 and sequence initialized 1? I'll google mentally from articles: Dmitry Vyukov MPMC:\n```\nfor( size_t i = 0; i != buffer_size_; i += 1 )\n{\n    buffer_[i].sequence_.store( i, std::memory_order_relaxed );\n}\nenqueue_pos_.store( 0, std::memory_order_relaxed );\ndequeue_pos_.store( 0, std::memory_order_relaxed );\n```\nAnd dequeue:\n```\nsize_t seq = cell->sequence.load( std::memory_order_acquire );\nintptr_t dif = (intptr_t)seq - (intptr_t)pos;\nif( dif == 0 )\n{\n    if(dequeue_pos_.compare_exchange_weak(pos, pos+1,\n        std::memory_order_relaxed))\n        break;\n}\nelse if( dif < 0 )\n{\n    // queue is empty\n    return false;\n}\n...\ndata = cell->data;\ncell->sequence.store( pos + buffer_mask_ + 1, std::memory_order_release );\n```\nI remember exact. Is there subtle consumer pos = dequeue_pos load but dequeue_pos initial? Could initial dequeue pos = 0 and producer sequence store pos+1. It would fail immediately. So likely my memory of consumer `dif == 0` actually `dif == 0` where pos is `pos+1`? I'll derive from source perhaps consumer uses pos = dequeue_pos_.load then cell = buffer_[pos & mask]; seq... dif = seq - pos; producer perhaps publishes pos not pos+1? If producer seq initial i-1? Hmm.\n\nI'll find known implementation from memory of reading:\n```\nvoid enqueue( T const & data )\n{\n    cell_t* cell;\n    size_t pos = enqueue_pos_.load( std::memory_order_relaxed );\n    for(;;)\n    {\n        cell = &buffer_[pos & buffer_mask_];\n        size_t seq = cell->sequence.load( std::memory_order_acquire );\n        intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n        if( dif == 0 )\n        {\n            if(enqueue_pos_.compare_exchange_weak(pos, pos+1,\n                std::memory_order_relaxed))\n                break;\n        }\n        else if( dif < 0 )\n        {\n            // queue is full\n            return;\n        }\n        else\n        {\n            pos = enqueue_pos_.load( std::memory_order_relaxed );\n        }\n        _mm_pause();\n    }\n    cell->data = data;\n    cell->sequence.store( pos+1, std::memory_order_release );\n}\n\nbool dequeue( T & data )\n{\n    cell_t* cell;\n    size_t pos = dequeue_pos_.load( std::memory_order_relaxed );\n    for(;;)\n    {\n        cell = &buffer_[pos & buffer_mask_];\n        size_t seq = cell->sequence.load( std::memory_order_acquire );\n        intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n        if( dif == 0 )\n        {\n            if(dequeue_pos_.compare_exchange_weak(pos, pos+1,\n                std::memory_order_relaxed))\n                break;\n        }\n        else if( dif < 0 )\n        {\n            // queue is empty\n            return false;\n        }\n...\n```\nCould be `dequeue_pos_.store( 0 )` but sequence initial `i`, and producer `sequence.store(pos+1)`, so yes weird. Perhaps actual consumer uses `intptr_t dif = (intptr_t)seq - (intptr_t)pos;` then `if (dif == 0)` and producer publishes `pos`? Could be producer sequence initial i and publishes pos+1; consumer pos starts 0 but `dequeue_pos_` initial 0, and dif at seq=1 => 1 >0, reload pos repeatedly until seq changes? Never zero later. So no.\n\nI think my memory omitted `+1` in consumer. I'll use my derived correct algorithm, validate thoroughly.\n\nShould discuss nonblocking vs lock-free. Vyukov algorithm has a subtle issue: a producer can claim a position then be stalled before publishing. Other producers can claim later slots but eventually all may block on earlier unpublished slot when queue full-ish. System-wide progress? Standard Vyukov bounded MPMC queue is not lock-free in formal sense? Often called lock-free but actually not lock-free due to producer stall? Should examine. User specifically asks bounded lock-free MPMC ring buffer with Vyukov sequence counters. I should implement classic algorithm and perhaps caveat: bounded MPMC Vyukov is commonly called lock-free but strictly it may not be lock-free under a producer/consumer stalled after reserving a slot? Should determine. User might expect code from known algorithm. I can mention it's bounded, wait-free? I'll analyze formal progress.\n\nAlgorithm with global pos reservation and per-cell seq. Producer loop can return full erroneously if earlier producer stalled? Suppose capacity N. Producers reserve positions 0..N-1, one stalls before publishing at pos0. Others publish positions 1..N-1. Queue has N-1 visible items. New producer at pos N looks at cell0 sequence still initial 0, expected N => dif = 0-N <0 -> full. Returns false. That's okay, queue considered full due to outstanding reservation. Consumers: dequeue pos0 expects seq=1, sees 0 -> dif=-1 => empty, even though later items visible. So consumer returns empty. Other consumers at pos1 etc? Global dequeue_pos remains 0 until consumer pos0 claims. They all see seq0 and return empty. No consumer can progress past missing pos0. If producer paused indefinitely, consumers cannot consume later elements. Other producers? They may continue if capacity? At N reservations no. System-wide progress blocked by stalled thread. So not lock-free in formal sense. Standard Vyukov queue often claimed lock-free? Actually Vyukov's algorithm might be not lock-free but bounded MPMC with \"not lockfree\" caveat? I'll recall: 1024cores page \"MPMC bounded queue\" says \"This is not a lock-free algorithm, because it is possible to stall the whole queue by stalling a single thread.\" Perhaps yes. I remember reading: \"The algorithm is not lock-free, because it is possible to stall the whole queue by stalling a single thread.\" I'll recall article: Bounded MPMC queue (with sequence numbers) is based on Dmitry Vyukov's. It uses sequence numbers, no mutex. \"This queue is not lock-free, because it is possible to stall the whole queue by stalling a single thread.\" Could be. User asks lock-free with Vyukov; should flag mismatch and either implement as requested with caveat or offer truly lock-free alternative. I need satisfy. Could state \"The classic Vyukov bounded MPMC ring is often mislabeled lock-free: reserving a slot before publishing creates a gap, so a paused thread can block progress."
+    },
+    "lp_06_ssa": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 3,
+      "tail_rep": 1
+    },
+    "lp_07_tcp": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_08_k8s": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_09_gpu": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_10_raft": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 2,
+      "tail_rep": 1
+    },
+    "lp_11_sqlopt": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    },
+    "lp_12_crypto": {
+      "ok": true,
+      "tok": 4096,
+      "finish": "length",
+      "looped": false,
+      "max12": 1,
+      "tail_rep": 1
+    }
+  }
+}

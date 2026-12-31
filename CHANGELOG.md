@@ -34,10 +34,11 @@ this table. Agent turns, prose and prompt reading are too close to call.
 - **Tested:** all feature checks, 2 to 12 prompts at once, and a 984,749-token prompt, with a
   peak of 109 GiB of memory in use. The development build got 234 of 240 quality questions
   (v1.4.0: 237, Mistral's vLLM build: 233), and its mean KL is 0.0080 while writing and 0.0104
-  while reading (v1.4.0: 0.0079 and 0.0104). The 48 long answers were not repeated.
+  while reading (v1.4.0: 0.0079 and 0.0104). Of 48 long answers, 45 had no loop (v1.4.0: 48,
+  vLLM: 44); the three flagged ones repeat some lines but were not stuck.
 - **Uncensored version tested:** all 8 feature checks, 104.5 tokens per second on agent turns,
-  60 of 60 quality questions, and it refused 1 of 32 requests that a censored model may turn
-  down. Mistral's model refused 16 of the same 32. With v1.4.0's engine it got 234 of 240.
+  238 of 240 quality questions, and it refused 1 of 32 requests that a censored model may turn
+  down. Mistral's model refused 16 of the same 32.
 
 ## v1.4.0 (2026-12-30)
 
