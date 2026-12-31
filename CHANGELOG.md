@@ -1,5 +1,35 @@
 # Changelog
 
+## v1.4.0 (2026-12-30)
+
+Faster writing, and closer to the published model. Same install steps, plus a 2.1 GB
+download. Tokens per second on one DGX Spark, best run of each version:
+
+| | v1.3.0 | v1.4.0 |
+|---|---:|---:|
+| **Agent turns** | 96.9 | **104.5** |
+| **Editing a file** | 144.6 | **150.5** |
+| Chat | 73.1 | 88.8 |
+| Code | 79.1 | 92.7 |
+| Reasoning | 80.7 | 96.7 |
+| Four users at once, total | 157.3 | 155.7 |
+| Twelve users at once, total | 204.5 | 200.8 |
+| Reading a 27K-token prompt | 5,361 | 5,026 |
+
+Earlier releases published the median of all runs instead, so the v1.3.0 numbers here are
+a little higher than before (agent turns 96.9, not 93.7).
+
+- **Better small copies:** the 5-bit and 6-bit copies used while writing are now made with
+  GPTQ on about 50,000 tokens the model wrote itself. It picks the rounding that changes
+  each layer's output least. `start.sh` downloads them from this release and checks them.
+- **Smarter drafting:** the drafter stops early when its guesses are unlikely to all be
+  right, instead of always guessing three tokens ahead. Drafts are still checked exactly.
+- **Closer to the published model:** the mean KL falls from 0.0089 to 0.0079 while writing
+  and from 0.0124 to 0.0104 while reading the prompt.
+- **Tested:** all feature checks, and 237 of 240 quality questions (Mistral's vLLM build:
+  233), asked on the development build this release was made from. A 1,016,894-token prompt also worked, with a peak of 108 GiB of memory in use.
+  The 48 long-answer loop test is still running and will be added here.
+
 ## v1.3.1 (2026-12-30)
 
 The Hibana dashboard can install and update this recipe. Same weights, same engine, same

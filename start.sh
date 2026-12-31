@@ -24,23 +24,28 @@ if [ "$MODE" = start ] && [ -f .env ]; then load_env .env; fi
 load_env tools/engine.env
 
 HIBANA_REPO="${HIBANA_REPO:-https://github.com/prestonlogan/hibana.git}"
-HIBANA_REV=bd398ac01ff5006167122089d242933e29f87bf4
+HIBANA_REV=a099362e7efbc36c66277c130166b7b969e2385d
 B12X_REPO=https://github.com/local-inference-lab/flashinfer.git
 B12X_REV=5c93d1018ecea3faacf9feacf222daf058a4e535
 MODEL_REPO=mistralai/NemoChonk-Nano-95B-A7B-Preview
 MODEL_REV=734979ee6f2e51b194a223139ce58b00f7a6dde2
+# Smaller copies of some of the weights, used while writing. Made from the revision above.
+REQUANT_URL="${REQUANT_URL:-https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Single-DGX-Spark/releases/download/v1.4.0}"
+REQUANT_FILES="gdp5.safetensors:3de8c2101b94524ffbe187ed9340328279fec703d04f92505f9c158f35cff6e6
+mxfp6.safetensors:bb8047adaf014168ea4b4a51997cc8d5f13a7492e8cb3c8c98b433ab5f0d409a"
 
 export HOST="${HOST:-127.0.0.1}" PORT="${PORT:-8000}"
 export MAX_CONTEXT="${MAX_CONTEXT:-1048576}" MAX_BATCH="${MAX_BATCH:-12}"
 STATE="${STATE_DIR:-~/.cache/nemochonk-hibana}"; STATE="${STATE/#\~/$HOME}"
 MODEL_PATH="${MODEL_PATH:-}"; MODEL_PATH="${MODEL_PATH/#\~/$HOME}"
 CUDA_HOME="${CUDA_HOME:-/usr/local/cuda}"
-PIDFILE="$STATE/server.pid"; LOG="$STATE/server.log"
+PIDFILE="$STATE/server.pid"; LOG="$STATE/server.log"; REQUANT="$STATE/requant-v1.4.0"
 
 [ "$(uname -m)" = aarch64 ] || die "this recipe is for the DGX Spark (aarch64)"
 if [ "$MODE" != --serve ]; then
   command -v uv >/dev/null || die "uv is required: https://docs.astral.sh/uv/getting-started/installation/"
   command -v git >/dev/null || die "git is required"
+  command -v curl >/dev/null || die "curl is required"
 fi
 [ -x "$CUDA_HOME/bin/nvcc" ] || die "nvcc not found in $CUDA_HOME/bin (Hibana compiles its kernels on first start)"
 if [ "$MODE" = start ]; then
@@ -74,9 +79,19 @@ if [ "$MODE" != --serve ]; then
   ln -sfn ../flashinfer/_flashinfer_filelock.py "$STATE/b12x/_flashinfer_filelock.py"
   echo "start.sh: installing Python packages (about 8 GB the first time)"
   (cd "$STATE/hibana" && uv sync --quiet --frozen)
+  mkdir -p "$REQUANT"
+  for entry in $REQUANT_FILES; do
+    file="$REQUANT/${entry%%:*}"
+    [ -f "$file" ] && continue
+    echo "start.sh: downloading ${entry%%:*} (2.1 GB for both files, the first time)"
+    curl -fL --retry 5 --retry-connrefused -o "$file.part" "$REQUANT_URL/${entry%%:*}" || die "could not download ${entry%%:*}"
+    echo "${entry#*:}  $file.part" | sha256sum -c --quiet - || { rm -f "$file.part"; die "${entry%%:*} is damaged; run this again"; }
+    mv "$file.part" "$file"
+  done
 fi
 if [ "$MODE" = --install ]; then echo "start.sh: the engine is installed in $STATE"; exit 0; fi
 [ -x "$STATE/hibana/.venv/bin/python" ] || die "the engine is not installed in $STATE"
+for entry in $REQUANT_FILES; do [ -f "$REQUANT/${entry%%:*}" ] || die "$REQUANT/${entry%%:*} is missing"; done
 
 # 2. The weights.
 if [ -z "$MODEL_PATH" ]; then
@@ -106,6 +121,8 @@ avail=$(available)
 [ "$avail" -ge 100 ] || die "only $avail GiB of memory is available and this model needs 100; stop other models first"
 
 # 4. Serve.
+export HIBANA_NEMOCHONK_REQUANT_DIR="${HIBANA_NEMOCHONK_REQUANT_DIR:-$REQUANT}"
+if [ "$HIBANA_NEMOCHONK_REQUANT_DIR" = none ]; then HIBANA_NEMOCHONK_REQUANT_DIR=; fi
 export HIBANA_MODEL_PATH="$MODEL_PATH" HIBANA_MODEL_ALIAS="${SERVED_MODEL_NAME:-NemoChonk-Nano-95B}"
 export CUDA_HOME PATH="$CUDA_HOME/bin:$STATE/hibana/.venv/bin:$PATH" PYTHONUNBUFFERED=1
 # Without expandable segments, prompts past about 200K tokens fragment GPU memory until the Spark runs out.
